@@ -38,8 +38,6 @@ body {
   height: 260px;
   object-fit: cover;
   object-position: top center;
-  border-radius: 115px 115px 12px 12px;
-  background: #2f3640;
 }
 
 .name {
