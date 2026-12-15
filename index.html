@@ -3,64 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ideen – Junge Grüne Luzern</title>
-  <link rel="stylesheet" href="ideas/assets/style.css">
+  <title>Kandidatinnen – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <h1>Ideen</h1>
-    <p>Sammlung von Entwürfen und Elementen für die Website</p>
-  </header>
-
-  <main class="container">
-    <div class="grid" id="idea-grid">
-      <!-- Idea cards are rendered by the script below. -->
+  <main class="stage">
+    <div class="cards" id="cards">
+      <!-- Kandidatinnen-Karten werden per Script gerendert. -->
     </div>
-
-    <p class="hint">
-      Neue Idee hinzufügen: Unterordner in <code>ideas/</code> mit eigener
-      <code>index.html</code> anlegen und oben im Script in die Liste
-      <code>IDEAS</code> eintragen.
-    </p>
   </main>
 
   <script>
-    // Register every idea here. The folder must contain an index.html.
-    const IDEAS = [
+    // Alle Kandidatinnen hier erfassen. Foto: Datei in images/ ablegen.
+    const CANDIDATES = [
       {
-        dir: "kanton-karte",
-        title: "Kanton-Karte",
-        description: "Interaktive Karte «Junge Grüne in deinem Kanton» – jeder Kanton ist direkt klickbar, ohne Klick-Kästen.",
-        tag: "Karte"
+        photo: "images/portrait.svg",
+        firstName: "Marguerite",
+        lastName: "Sunflower",
+        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
       },
       {
-        dir: "karten-erstellung",
-        title: "Erstellung interaktiver Karten",
-        description: "Werkstatt: Karten-Generator für Kantone und Gemeinden plus Dokumentation des Workflows.",
-        tag: "Wissen"
+        photo: "images/portrait.svg",
+        firstName: "Marguerite",
+        lastName: "Sunflower",
+        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
       },
       {
-        dir: "malinezimmermann.ch",
-        title: "Maline Zimmermann",
-        description: "Kandidatinnen-Seite: Themen, Über mich, Unterstützen und Kontakt.",
-        tag: "Website"
+        photo: "images/portrait.svg",
+        firstName: "Marguerite",
+        lastName: "Sunflower",
+        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
       }
     ];
 
-    const grid = document.getElementById("idea-grid");
-    for (const idea of IDEAS) {
-      const card = document.createElement("a");
+    const cards = document.getElementById("cards");
+    for (const c of CANDIDATES) {
+      const card = document.createElement("div");
       card.className = "card";
-      card.href = idea.url || ("ideas/" + idea.dir + "/index.html");
-      if (idea.url) {
-        card.target = "_blank";
-        card.rel = "noopener";
-      }
       card.innerHTML =
-        '<span class="tag">' + idea.tag + "</span>" +
-        "<h2>" + idea.title + "</h2>" +
-        "<p>" + idea.description + "</p>";
-      grid.appendChild(card);
+        '<img class="portrait" src="' + c.photo + '" alt="Portrait ' + c.firstName + " " + c.lastName + '">' +
+        '<h2 class="name"><span>' + c.firstName + "</span><span>" + c.lastName + "</span></h2>" +
+        '<p class="subtitle">' + c.subtitle.replace(/\n/g, "<br>") + "</p>";
+      cards.appendChild(card);
     }
   </script>
 </body>
