@@ -21,7 +21,7 @@
       return "images/" + slug + ".webp";
     }
 
-    fetch("data/kandidaten.json")
+    fetch("data/kandidaten.json", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         const cards = document.getElementById("cards");
