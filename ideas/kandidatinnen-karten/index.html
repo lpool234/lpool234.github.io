@@ -8,9 +8,26 @@
 </head>
 <body>
   <main class="stage">
-    <div class="cards" id="cards">
-      <!-- Kandidat*innen-Karten werden per Script aus data/kandidaten.json gerendert. -->
-    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" id="tab-kandidaten" role="tab"
+              aria-selected="true" aria-controls="panel-kandidaten">Kandidat*innen</button>
+      <button class="tab" id="tab-karte" role="tab"
+              aria-selected="false" aria-controls="panel-karte">Karte Luzern</button>
+    </nav>
+
+    <section class="panel" id="panel-kandidaten" role="tabpanel" aria-labelledby="tab-kandidaten">
+      <div class="cards" id="cards">
+        <!-- Kandidat*innen-Karten werden per Script aus data/kandidaten.json gerendert. -->
+      </div>
+    </section>
+
+    <section class="panel" id="panel-karte" role="tabpanel" aria-labelledby="tab-karte" hidden>
+      <div class="map-card">
+        <svg class="lu-map" id="lu-map" role="group"
+             aria-label="Karte der Gemeinden des Kantons Luzern"></svg>
+        <p class="map-status" id="lu-status" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -20,6 +37,8 @@
       // Fotos liegen als images/<slug>.webp; ohne eigenes Foto gilt das Default-Bild.
       return "images/" + slug + ".webp";
     }
+
+    /* ---------- Tab 1: Kandidat*innen ---------- */
 
     fetch("data/kandidaten.json", { cache: "no-store" })
       .then((res) => res.json())
@@ -36,6 +55,57 @@
           cards.appendChild(card);
         }
       });
+
+    /* ---------- Tab 2: Karte Luzern (einmalig von der API geholt, persistiert in assets) ---------- */
+
+    fetch("assets/gemeinden-lu.json", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const map = document.getElementById("lu-map");
+        const status = document.getElementById("lu-status");
+        map.setAttribute("viewBox", "0 0 780 " + data.height);
+        let selected = null;
+
+        for (const f of data.features) {
+          const p = document.createElementNS(SVG_NS, "path");
+          p.setAttribute("d", f.d);
+          p.setAttribute("class", "gemeinde");
+          p.setAttribute("aria-label", "Gemeinde " + f.name);
+          const title = document.createElementNS(SVG_NS, "title");
+          title.textContent = f.name;
+          p.appendChild(title);
+          p.addEventListener("click", () => {
+            if (selected) selected.classList.remove("selected");
+            selected = p;
+            p.classList.add("selected");
+            status.textContent = f.name + (f.bfs ? " (BFS " + f.bfs + ")" : "");
+          });
+          map.appendChild(p);
+        }
+        status.textContent = data.features.length + " Gemeinden · Kanton Luzern · swissBOUNDARIES3D © swisstopo";
+      })
+      .catch(() => {
+        document.getElementById("lu-status").textContent =
+          "Karte konnte nicht geladen werden (assets/gemeinden-lu.json fehlt – tools/fetch_lu_gemeinden.py ausführen).";
+      });
+
+    /* ---------- Tab-Umschaltung ---------- */
+
+    const tabs = [
+      { button: document.getElementById("tab-kandidaten"), panel: document.getElementById("panel-kandidaten") },
+      { button: document.getElementById("tab-karte"), panel: document.getElementById("panel-karte") }
+    ];
+    for (const tab of tabs) {
+      tab.button.addEventListener("click", () => {
+        for (const t of tabs) {
+          const active = t.button === tab.button;
+          t.button.classList.toggle("active", active);
+          t.button.setAttribute("aria-selected", String(active));
+          t.panel.hidden = !active;
+        }
+      });
+    }
   </script>
 </body>
 </html>

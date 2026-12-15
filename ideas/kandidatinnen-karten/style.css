@@ -75,3 +75,67 @@ body {
     gap: 2.5rem;
   }
 }
+
+/* --- Tab-Panel --- */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #fff;
+  color: #d81b8c;
+  border-color: #fff;
+}
+
+/* --- Karte Luzern --- */
+.map-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.lu-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lu-map .gemeinde {
+  fill: #a7d99a;
+  stroke: #7fbe72;
+  stroke-width: 0.6;
+  cursor: pointer;
+  transition: fill 0.12s ease;
+}
+
+.lu-map .gemeinde:hover {
+  fill: #7cc46e;
+}
+
+.lu-map .gemeinde.selected {
+  fill: #d81b8c;
+  stroke: #a80f6d;
+  stroke-width: 1.2;
+}
+
+.map-status {
+  margin: 0.75rem 0 0;
+  color: #5a4a58;
+  font-weight: 600;
+  min-height: 1.4rem;
+}
