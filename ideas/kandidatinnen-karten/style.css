@@ -116,21 +116,21 @@ body {
 }
 
 .lu-map .gemeinde {
-  fill: #a7d99a;
-  stroke: #7fbe72;
-  stroke-width: 0.6;
+  fill: #90d988;
+  stroke: #6fbe66;
+  stroke-width: 0.8;
   cursor: pointer;
   transition: fill 0.12s ease;
 }
 
 .lu-map .gemeinde:hover {
-  fill: #7cc46e;
+  fill: #6fc463;
 }
 
 .lu-map .gemeinde.selected {
-  fill: #d81b8c;
-  stroke: #a80f6d;
-  stroke-width: 1.2;
+  fill: #4ea94a;
+  stroke: #3d8a3a;
+  stroke-width: 1.4;
 }
 
 .map-status {
