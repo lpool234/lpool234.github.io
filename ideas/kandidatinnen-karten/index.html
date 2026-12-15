@@ -134,7 +134,10 @@
           t.textContent = f.name;
           labels.push(t);
 
-          const grow = (on) => t.classList.toggle("big", on);
+          const grow = (on) => {
+            t.classList.toggle("big", on);
+            if (on) map.appendChild(t); // Label nach vorne holen, damit es nicht unter Nachbargemeinden verschwindet
+          };
           p.addEventListener("mouseenter", () => grow(true));
           p.addEventListener("mouseleave", () => grow(false));
           t.addEventListener("mouseenter", () => grow(true));
