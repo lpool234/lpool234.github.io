@@ -48,6 +48,11 @@ def main() -> None:
     overrides = load_overrides()
     highlighted = overrides.get("highlighted", {})
     descriptions = overrides.get("description", {})
+    order = overrides.get("order", [])
+
+    def rank(k: dict) -> int:
+        # Slugs aus 'order' pinnt an den Anfang, in der angegebenen Reihenfolge.
+        return order.index(k["slug"]) if k["slug"] in order else len(order)
 
     kandidaten = []
     seen = set()
@@ -85,6 +90,8 @@ def main() -> None:
     # Personen ohne Excel-Eintrag (z.B. manuell gepflegt)
     for extra in overrides.get("extra", []):
         add(extra.get("name", ""))
+
+    kandidaten.sort(key=rank)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(

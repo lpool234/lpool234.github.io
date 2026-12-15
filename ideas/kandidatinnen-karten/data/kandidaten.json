@@ -3,6 +3,12 @@
   "count": 25,
   "kandidaten": [
     {
+      "name": "Maline Zimmermann",
+      "slug": "maline-zimmermann",
+      "highlighted": true,
+      "description": "Kandidatin für die Junge Grüne Luzern"
+    },
+    {
       "name": "Billie Maude Schweizer",
       "slug": "billie-maude-schweizer",
       "highlighted": false,
@@ -145,12 +151,6 @@
       "slug": "carla-brentini",
       "highlighted": false,
       "description": ""
-    },
-    {
-      "name": "Maline Zimmermann",
-      "slug": "maline-zimmermann",
-      "highlighted": true,
-      "description": "Kandidatin für die Junge Grüne Luzern"
     }
   ]
 }

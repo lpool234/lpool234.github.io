@@ -1,5 +1,8 @@
 {
-  "_kommentar": "Manuelle Ergänzungen/Überschreibungen zu build_kandidaten.py. Schlüssel ist der slug der Person. 'extra' ist für Personen, die nicht in der Excel-Liste stehen.",
+  "_kommentar": "Manuelle Ergänzungen/Überschreibungen zu build_kandidaten.py. Schlüssel ist der slug der Person. 'extra' ist für Personen, die nicht in der Excel-Liste stehen. 'order' pinnt slugs an den Anfang, in dieser Reihenfolge.",
+  "order": [
+    "maline-zimmermann"
+  ],
   "highlighted": {
     "maline-zimmermann": true
   },
