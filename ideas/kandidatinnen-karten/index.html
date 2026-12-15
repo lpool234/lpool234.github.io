@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandidatinnen-Karten – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="cards" id="cards">
+      <!-- Kandidatinnen-Karten werden per Script gerendert. -->
+    </div>
+  </main>
+
+  <script>
+    // Alle Kandidatinnen hier erfassen. Foto: Datei in images/ ablegen.
+    const marguerite = {
+      photo: "images/portrait.svg",
+      firstName: "Marguerite",
+      lastName: "Sunflower",
+      subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
+    };
+
+    const maline = {
+      photo: "../malinezimmermann.ch/images/DSC_8469.webp",
+      firstName: "Maline",
+      lastName: "Zimmermann",
+      subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan",
+      nameColor: "#e6007e"
+    };
+
+    const CANDIDATES = [maline, marguerite];
+    while (CANDIDATES.length < 20) {
+      CANDIDATES.push(marguerite);
+    }
+
+    const cards = document.getElementById("cards");
+    for (const c of CANDIDATES) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML =
+        '<img class="portrait" src="' + c.photo + '" alt="Portrait ' + c.firstName + " " + c.lastName + '">' +
+        '<h2 class="name"' + (c.nameColor ? ' style="color:' + c.nameColor + '"' : "") + '><span>' + c.firstName + "</span><span>" + c.lastName + "</span></h2>" +
+        '<p class="subtitle"' + (c.subtitleColor ? ' style="color:' + c.subtitleColor + '"' : "") + ">" + c.subtitle.replace(/\n/g, "<br>") + "</p>";
+      cards.appendChild(card);
+    }
+  </script>
+</body>
+</html>
