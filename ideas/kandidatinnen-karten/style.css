@@ -19,10 +19,34 @@ body {
 }
 
 .cards {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, 260px);
   justify-content: center;
-  gap: 3rem;
+  gap: 3rem 2rem;
+}
+
+@media (max-width: 1500px) {
+  .cards {
+    grid-template-columns: repeat(4, 260px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(3, 260px);
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 260px);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 260px;
+  }
 }
 
 .card {
