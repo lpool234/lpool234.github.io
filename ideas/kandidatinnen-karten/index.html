@@ -15,27 +15,25 @@
 
   <script>
     // Alle Kandidatinnen hier erfassen. Foto: Datei in images/ ablegen.
-    const CANDIDATES = [
-      {
-        photo: "images/portrait.svg",
-        firstName: "Marguerite",
-        lastName: "Sunflower",
-        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
-      },
-      {
-        photo: "../malinezimmermann.ch/images/DSC_8469.webp",
-        firstName: "Maline",
-        lastName: "Zimmermann",
-        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan",
-        nameColor: "#e6007e"
-      },
-      {
-        photo: "images/portrait.svg",
-        firstName: "Marguerite",
-        lastName: "Sunflower",
-        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
-      }
-    ];
+    const marguerite = {
+      photo: "images/portrait.svg",
+      firstName: "Marguerite",
+      lastName: "Sunflower",
+      subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
+    };
+
+    const maline = {
+      photo: "../malinezimmermann.ch/images/DSC_8469.webp",
+      firstName: "Maline",
+      lastName: "Zimmermann",
+      subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan",
+      nameColor: "#e6007e"
+    };
+
+    const CANDIDATES = [marguerite, maline];
+    while (CANDIDATES.length < 20) {
+      CANDIDATES.push(marguerite);
+    }
 
     const cards = document.getElementById("cards");
     for (const c of CANDIDATES) {
