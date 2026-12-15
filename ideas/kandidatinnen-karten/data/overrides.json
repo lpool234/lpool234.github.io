@@ -1,0 +1,15 @@
+{
+  "_kommentar": "Manuelle Ergänzungen/Überschreibungen zu build_kandidaten.py. Schlüssel ist der slug der Person. 'extra' ist für Personen, die nicht in der Excel-Liste stehen.",
+  "highlighted": {
+    "maline-zimmermann": true
+  },
+  "description": {
+    "maline-zimmermann": "Kandidatin für die Junge Grüne Luzern"
+  },
+  "extra": [
+    {
+      "name": "Maline Zimmermann",
+      "status": "zugesagt"
+    }
+  ]
+}

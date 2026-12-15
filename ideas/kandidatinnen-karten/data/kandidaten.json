@@ -1,126 +1,156 @@
 {
   "stand": "2027Kandidaten.xlsx",
-  "count": 24,
+  "count": 25,
   "kandidaten": [
     {
       "name": "Billie Maude Schweizer",
       "slug": "billie-maude-schweizer",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Valiant",
       "slug": "valiant",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Flurin Koch",
       "slug": "flurin-koch",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Emma Berger",
       "slug": "emma-berger",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Carmen Domeisen",
       "slug": "carmen-domeisen",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Simine meyer",
       "slug": "simine-meyer",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Gian Gabriel",
       "slug": "gian-gabriel",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Lian Aeschlimann",
       "slug": "lian-aeschlimann",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Anouk Schindler Wright",
       "slug": "anouk-schindler-wright",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Leo Scherer",
       "slug": "leo-scherer",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Marilu Egli",
       "slug": "marilu-egli",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Noor Achermann",
       "slug": "noor-achermann",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Nil Urben",
       "slug": "nil-urben",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Gian Furrer",
       "slug": "gian-furrer",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Marla Neidhart",
       "slug": "marla-neidhart",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Samuel Asal",
       "slug": "samuel-asal",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Gianna Weingart",
       "slug": "gianna-weingart",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Sofia Grütter",
       "slug": "sofia-grutter",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "michelle",
       "slug": "michelle",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Tessa Korevaar",
       "slug": "tessa-korevaar",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Léna Bucher",
       "slug": "lena-bucher",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Meret Siebenhaar",
       "slug": "meret-siebenhaar",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Julian Gerber",
       "slug": "julian-gerber",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
     },
     {
       "name": "Carla Brentini",
       "slug": "carla-brentini",
-      "status": "zugesagt"
+      "highlighted": false,
+      "description": ""
+    },
+    {
+      "name": "Maline Zimmermann",
+      "slug": "maline-zimmermann",
+      "highlighted": true,
+      "description": "Kandidatin für die Junge Grüne Luzern"
     }
   ]
 }

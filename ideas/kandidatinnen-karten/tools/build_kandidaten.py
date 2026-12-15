@@ -2,6 +2,10 @@
 """Extrahiert Kandidat*innen mit Status «zugesagt» aus der Excel-Liste
 (assets/2027Kandidaten.xlsx) und schreibt data/kandidaten.json.
 
+Manuelle Angaben (highlighted, description, zusätzliche Personen ohne
+Excel-Eintrag) stehen in data/overrides.json und bleiben beim Neubau
+erhalten.
+
 Ausführen:  python tools/build_kandidaten.py
 """
 
@@ -14,6 +18,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 XLSX = BASE / "assets" / "2027Kandidaten.xlsx"
 OUT = BASE / "data" / "kandidaten.json"
+OVERRIDES = BASE / "data" / "overrides.json"
 
 
 def slugify(name: str) -> str:
@@ -22,6 +27,12 @@ def slugify(name: str) -> str:
     text = text.encode("ascii", "ignore").decode("ascii")
     text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
     return text
+
+
+def load_overrides() -> dict:
+    if OVERRIDES.exists():
+        return json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    return {}
 
 
 def main() -> None:
@@ -34,8 +45,26 @@ def main() -> None:
         for si in re.findall(r"<si>(.*?)</si>", shared, re.S)
     ]
 
+    overrides = load_overrides()
+    highlighted = overrides.get("highlighted", {})
+    descriptions = overrides.get("description", {})
+
     kandidaten = []
     seen = set()
+
+    def add(name: str) -> None:
+        name = name.strip()
+        if not name or name.lower() in seen:
+            return
+        seen.add(name.lower())
+        slug = slugify(name)
+        kandidaten.append({
+            "name": name,
+            "slug": slug,
+            "highlighted": bool(highlighted.get(slug, False)),
+            "description": descriptions.get(slug, ""),
+        })
+
     for row in re.findall(r"<row[^>]*>(.*?)</row>", sheet, re.S):
         cells = re.findall(r'<c([^>]*)>(?:<v>(.*?)</v>)?', row)
         values = []
@@ -51,10 +80,11 @@ def main() -> None:
         name, status = values[0].strip(), values[1].strip().lower()
         if not name or status != "zugesagt":
             continue
-        if name.lower() in seen:
-            continue
-        seen.add(name.lower())
-        kandidaten.append({"name": name, "slug": slugify(name), "status": "zugesagt"})
+        add(name)
+
+    # Personen ohne Excel-Eintrag (z.B. manuell gepflegt)
+    for extra in overrides.get("extra", []):
+        add(extra.get("name", ""))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
@@ -62,7 +92,7 @@ def main() -> None:
                     "kandidaten": kandidaten}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"{len(kandidaten)} Kandidat*innen mit Status «zugesagt» -> {OUT}")
+    print(f"{len(kandidaten)} Kandidat*innen -> {OUT}")
 
 
 if __name__ == "__main__":
