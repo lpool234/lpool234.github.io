@@ -67,9 +67,6 @@
         map.setAttribute("viewBox", "0 0 780 " + data.height);
         let selected = null;
 
-        // Kürzel des Kantons auf jeder Gemeinde anzeigen
-        const abbr = data.abbr || "LU";
-
         function ringsOf(d) {
           return d.split("Z").map(part => part.trim()).filter(Boolean).map(part => {
             const nums = part.match(/-?\d+(?:\.\d+)?/g).map(Number);
@@ -132,7 +129,7 @@
           t.setAttribute("x", pos[0].toFixed(1));
           t.setAttribute("y", pos[1].toFixed(1));
           t.setAttribute("class", "gemeinde-label");
-          t.textContent = abbr;
+          t.textContent = f.name;
           map.appendChild(t);
         }
         status.textContent = data.features.length + " Gemeinden · Kanton Luzern · swissBOUNDARIES3D © swisstopo";

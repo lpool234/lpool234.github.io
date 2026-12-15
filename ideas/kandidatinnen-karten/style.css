@@ -166,11 +166,11 @@ body {
 }
 
 .lu-map .gemeinde-label {
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   fill: #ffffff;
   stroke: #4e8a3f;
-  stroke-width: 0.5;
+  stroke-width: 0.4;
   paint-order: stroke fill;
   pointer-events: none;
   text-anchor: middle;
