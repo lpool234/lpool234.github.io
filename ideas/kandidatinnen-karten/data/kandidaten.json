@@ -1,0 +1,126 @@
+{
+  "stand": "2027Kandidaten.xlsx",
+  "count": 24,
+  "kandidaten": [
+    {
+      "name": "Billie Maude Schweizer",
+      "slug": "billie-maude-schweizer",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Valiant",
+      "slug": "valiant",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Flurin Koch",
+      "slug": "flurin-koch",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Emma Berger",
+      "slug": "emma-berger",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Carmen Domeisen",
+      "slug": "carmen-domeisen",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Simine meyer",
+      "slug": "simine-meyer",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Gian Gabriel",
+      "slug": "gian-gabriel",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Lian Aeschlimann",
+      "slug": "lian-aeschlimann",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Anouk Schindler Wright",
+      "slug": "anouk-schindler-wright",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Leo Scherer",
+      "slug": "leo-scherer",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Marilu Egli",
+      "slug": "marilu-egli",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Noor Achermann",
+      "slug": "noor-achermann",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Nil Urben",
+      "slug": "nil-urben",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Gian Furrer",
+      "slug": "gian-furrer",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Marla Neidhart",
+      "slug": "marla-neidhart",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Samuel Asal",
+      "slug": "samuel-asal",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Gianna Weingart",
+      "slug": "gianna-weingart",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Sofia Grütter",
+      "slug": "sofia-grutter",
+      "status": "zugesagt"
+    },
+    {
+      "name": "michelle",
+      "slug": "michelle",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Tessa Korevaar",
+      "slug": "tessa-korevaar",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Léna Bucher",
+      "slug": "lena-bucher",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Meret Siebenhaar",
+      "slug": "meret-siebenhaar",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Julian Gerber",
+      "slug": "julian-gerber",
+      "status": "zugesagt"
+    },
+    {
+      "name": "Carla Brentini",
+      "slug": "carla-brentini",
+      "status": "zugesagt"
+    }
+  ]
+}
