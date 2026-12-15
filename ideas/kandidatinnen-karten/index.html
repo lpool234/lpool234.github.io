@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandidatinnen-Karten – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back" href="../../index.html">&larr; Ideen</a>
+    <h1>Kandidatinnen-Karten</h1>
+    <p>Karten-Layout für Kandidatinnen: Foto, Name und Kurzvorstellung im Pink-Look.</p>
+  </header>
+
+  <main class="stage">
+    <div class="cards" id="cards">
+      <!-- Kandidatinnen-Karten werden per Script gerendert. -->
+    </div>
+  </main>
+
+  <script>
+    // Alle Kandidatinnen hier erfassen. Foto: Datei in images/ ablegen.
+    const CANDIDATES = [
+      {
+        photo: "images/portrait.svg",
+        firstName: "Marguerite",
+        lastName: "Sunflower",
+        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
+      },
+      {
+        photo: "images/portrait.svg",
+        firstName: "Marguerite",
+        lastName: "Sunflower",
+        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
+      },
+      {
+        photo: "images/portrait.svg",
+        firstName: "Marguerite",
+        lastName: "Sunflower",
+        subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
+      }
+    ];
+
+    const cards = document.getElementById("cards");
+    for (const c of CANDIDATES) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML =
+        '<img class="portrait" src="' + c.photo + '" alt="Portrait ' + c.firstName + " " + c.lastName + '">' +
+        '<h2 class="name"><span>' + c.firstName + "</span><span>" + c.lastName + "</span></h2>" +
+        '<p class="subtitle">' + c.subtitle.replace(/\n/g, "<br>") + "</p>";
+      cards.appendChild(card);
+    }
+  </script>
+</body>
+</html>
