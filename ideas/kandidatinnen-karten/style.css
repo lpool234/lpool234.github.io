@@ -127,9 +127,7 @@ body {
 
 /* --- Karte Luzern --- */
 .map-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 1.5rem;
+  padding: 0.5rem;
   max-width: 820px;
   margin: 0 auto;
 }
@@ -138,6 +136,13 @@ body {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.lu-map .outline {
+  fill: #000000;
+  stroke: #000000;
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 
 .lu-map .gemeinde {
@@ -176,4 +181,9 @@ body {
   text-anchor: middle;
   dominant-baseline: middle;
   font-family: "Segoe UI", system-ui, sans-serif;
+  transition: font-size 0.12s ease;
+}
+
+.lu-map .gemeinde-label.big {
+  font-size: 16px;
 }

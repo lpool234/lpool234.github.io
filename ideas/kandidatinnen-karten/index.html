@@ -109,6 +109,15 @@
         }
 
         for (const f of data.features) {
+          // Schwarze Kontur: untere Ebene, nur am Aussenrand sichtbar
+          const outline = document.createElementNS(SVG_NS, "path");
+          outline.setAttribute("d", f.d);
+          outline.setAttribute("class", "outline");
+          map.appendChild(outline);
+        }
+
+        const labels = [];
+        for (const f of data.features) {
           const p = document.createElementNS(SVG_NS, "path");
           p.setAttribute("d", f.d);
           p.setAttribute("class", "gemeinde");
@@ -116,13 +125,6 @@
           const title = document.createElementNS(SVG_NS, "title");
           title.textContent = f.name;
           p.appendChild(title);
-          p.addEventListener("click", () => {
-            if (selected) selected.classList.remove("selected");
-            selected = p;
-            p.classList.add("selected");
-            status.textContent = f.name + (f.bfs ? " (BFS " + f.bfs + ")" : "");
-          });
-          map.appendChild(p);
 
           const pos = labelPoint(f.d);
           const t = document.createElementNS(SVG_NS, "text");
@@ -130,6 +132,20 @@
           t.setAttribute("y", pos[1].toFixed(1));
           t.setAttribute("class", "gemeinde-label");
           t.textContent = f.name;
+          labels.push(t);
+
+          const grow = (on) => t.classList.toggle("big", on);
+          p.addEventListener("mouseenter", () => grow(true));
+          p.addEventListener("mouseleave", () => grow(false));
+          t.addEventListener("mouseenter", () => grow(true));
+          t.addEventListener("mouseleave", () => grow(false));
+          p.addEventListener("click", () => {
+            if (selected) selected.classList.remove("selected");
+            selected = p;
+            p.classList.add("selected");
+            status.textContent = f.name + (f.bfs ? " (BFS " + f.bfs + ")" : "");
+          });
+          map.appendChild(p);
           map.appendChild(t);
         }
         status.textContent = data.features.length + " Gemeinden · Kanton Luzern · swissBOUNDARIES3D © swisstopo";
