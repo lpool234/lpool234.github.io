@@ -38,6 +38,12 @@
         title: "Erstellung interaktiver Karten",
         description: "Werkstatt: Karten-Generator für Kantone und Gemeinden plus Dokumentation des Workflows.",
         tag: "Wissen"
+      },
+      {
+        url: "https://malinezimmermann.ch",
+        title: "Maline Zimmermann",
+        description: "Externe Website – malinezimmermann.ch.",
+        tag: "Externe Seite"
       }
     ];
 
@@ -45,7 +51,11 @@
     for (const idea of IDEAS) {
       const card = document.createElement("a");
       card.className = "card";
-      card.href = "ideas/" + idea.dir + "/index.html";
+      card.href = idea.url || ("ideas/" + idea.dir + "/index.html");
+      if (idea.url) {
+        card.target = "_blank";
+        card.rel = "noopener";
+      }
       card.innerHTML =
         '<span class="tag">' + idea.tag + "</span>" +
         "<h2>" + idea.title + "</h2>" +
