@@ -105,6 +105,49 @@
     .map-panel a.button:hover {
       background: var(--green-dark);
     }
+
+    /* --- Component: auto-generated Gemeinde map card --- */
+    .gemeinde-card {
+      margin-top: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .gemeinde-card .map-heading {
+      font-size: 1.4rem;
+    }
+
+    .gemeinde-map {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gemeinde-map .gemeinde {
+      fill: #a7d99a;
+      stroke: #7fbe72;
+      stroke-width: 0.6;
+      cursor: pointer;
+      transition: fill 0.12s ease;
+    }
+
+    .gemeinde-map .gemeinde:hover {
+      fill: #7cc46e;
+    }
+
+    .gemeinde-map .gemeinde.selected {
+      fill: #4ea94a;
+      stroke: #3d8a3a;
+      stroke-width: 1.2;
+    }
+
+    .gemeinde-status {
+      color: var(--muted);
+      margin: 0.75rem 0 0;
+      min-height: 1.4rem;
+    }
   </style>
 </head>
 <body>
@@ -129,6 +172,13 @@
       <div class="map-panel" id="map-panel" aria-live="polite">
         <p class="panel-hint">Klicke auf einen Kanton für mehr Informationen.</p>
       </div>
+
+      <div class="gemeinde-card" id="gemeinde-card" hidden>
+        <h3 class="map-heading" id="gemeinde-title"></h3>
+        <svg class="gemeinde-map" id="gemeinde-map" role="group"
+             aria-label="Karte der Gemeinden des gewählten Kantons"></svg>
+        <p class="gemeinde-status" id="gemeinde-status" aria-live="polite"></p>
+      </div>
     </div>
 
     <div class="placeholder" style="margin-top:2rem">
@@ -143,6 +193,74 @@
       const SVG_NS = "http://www.w3.org/2000/svg";
       const svg = document.getElementById("ch-map");
       const panel = document.getElementById("map-panel");
+      const gemeindeCard = document.getElementById("gemeinde-card");
+      const gemeindeMap = document.getElementById("gemeinde-map");
+      const gemeindeTitle = document.getElementById("gemeinde-title");
+      const gemeindeStatus = document.getElementById("gemeinde-status");
+
+      /* --- Auto-generated Gemeinde-Karte (Build-Zeit-Daten aus der Karten-Erstellung) --- */
+
+      let gemeindeSelected = null;
+
+      function loadGemeindenData(abbr) {
+        return new Promise((resolve) => {
+          const varName = "GEMEINDEN_" + abbr;
+          if (window[varName]) { resolve(window[varName]); return; }
+          const s = document.createElement("script");
+          s.src = "../karten-erstellung/data/gemeinden/" + abbr + ".js";
+          s.onload = () => resolve(window[varName] || null);
+          s.onerror = () => resolve(null);
+          document.head.appendChild(s);
+        });
+      }
+
+      function renderGemeinden(data, cantonName) {
+        gemeindeMap.setAttribute("viewBox", "0 0 780 " + data.height);
+        gemeindeMap.innerHTML = "";
+        gemeindeSelected = null;
+        for (const f of data.features) {
+          const p = el("path", {
+            d: f.d,
+            class: "gemeinde",
+            "aria-label": "Gemeinde " + f.name
+          });
+          const title = el("title", {});
+          title.textContent = f.name;
+          p.appendChild(title);
+          p.addEventListener("click", () => {
+            if (gemeindeSelected) gemeindeSelected.classList.remove("selected");
+            gemeindeSelected = p;
+            p.classList.add("selected");
+            gemeindeStatus.textContent = f.name + (f.bfs ? " (BFS " + f.bfs + ")" : "") +
+              " – hier könnten lokale JG-Infos stehen.";
+          });
+          gemeindeMap.appendChild(p);
+        }
+        gemeindeTitle.textContent = "GEMEINDEN IN " + cantonName.toUpperCase();
+        gemeindeStatus.textContent = data.features.length + " Gemeinden · swissBOUNDARIES3D " +
+          data.stand + " · © swisstopo – Gemeinde antippen für den Namen.";
+        gemeindeCard.hidden = false;
+      }
+
+      async function showGemeinden(canton) {
+        gemeindeCard.hidden = false;
+        gemeindeTitle.textContent = "GEMEINDEN IN " + canton.name.toUpperCase();
+        gemeindeStatus.textContent = "Gemeinden werden geladen …";
+        const data = await loadGemeindenData(canton.abbr);
+        if (data && data.features && data.features.length) {
+          renderGemeinden(data, canton.name);
+        } else {
+          gemeindeMap.innerHTML = "";
+          gemeindeStatus.textContent = "Keine Gemeindegrenzen für " + canton.name +
+            " verfügbar (data/gemeinden/" + canton.abbr + ".js fehlt).";
+        }
+      }
+
+      function hideGemeinden() {
+        gemeindeCard.hidden = true;
+        gemeindeMap.innerHTML = "";
+        gemeindeSelected = null;
+      }
 
       // Decorative lakes (stylized, in the same 780x500 space)
       const LAKES = [
@@ -226,12 +344,14 @@
           '<h3 class="panel-title">' + data.name + " (" + data.abbr + ")</h3>" +
           '<p class="panel-hint">Hier könnten Kontakt, Website und Aktuelles der JG-Kantonalsektion stehen.</p>' +
           '<a class="button" href="#" onclick="return false">Zur Sektion «' + data.abbr + "»</a>";
+        showGemeinden(data);
       }
 
       function clearSelection() {
         if (selected) selected.classList.remove("selected");
         selected = null;
         panel.innerHTML = '<p class="panel-hint">Klicke auf einen Kanton für mehr Informationen.</p>';
+        hideGemeinden();
       }
 
       // lakes first (below cantons), decorative
