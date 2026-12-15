@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ideen – Junge Grüne Luzern</title>
   <link rel="stylesheet" href="ideas/assets/style.css">
+  <style>
+    .section-title {
+      margin: 2.5rem 0 1rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--green-dark);
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 2.5rem 0;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -13,9 +32,20 @@
   </header>
 
   <main class="container">
-    <div class="grid" id="idea-grid">
-      <!-- Idea cards are rendered by the script below. -->
-    </div>
+    <section>
+      <h2 class="section-title">jungegruene</h2>
+      <div class="grid" id="grid-jungegruene">
+        <!-- Idea cards are rendered by the script below. -->
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section>
+      <h2 class="section-title">malinezimmermann.ch</h2>
+      <div class="grid" id="grid-malinezimmermann">
+      </div>
+    </section>
 
     <p class="hint">
       Neue Idee hinzufügen: Unterordner in <code>ideas/</code> mit eigener
@@ -29,26 +59,30 @@
     const IDEAS = [
       {
         dir: "kanton-karte",
+        section: "jungegruene",
         title: "Kanton-Karte",
         description: "Interaktive Karte «Junge Grüne in deinem Kanton»: Kanton antippen und die Gemeinde-Karte wird automatisch generiert.",
         tag: "Karte"
       },
       {
-        dir: "malinezimmermann.ch",
-        title: "Maline Zimmermann",
-        description: "Kandidatinnen-Seite: Themen, Über mich, Unterstützen und Kontakt.",
-        tag: "Website"
+        dir: "kandidatinnen-karten",
+        section: "jungegruene",
+        title: "Kandidat*innen-Karten",
+        description: "Karten-Layout für Kandidat*innen: Portrait, Name und Kurzvorstellung im Pink-Look.",
+        tag: "Design"
       },
       {
-        dir: "kandidatinnen-karten",
-        title: "Kandidatinnen-Karten",
-        description: "Karten-Layout für Kandidatinnen: Portrait, Name und Kurzvorstellung im Pink-Look.",
-        tag: "Design"
+        dir: "malinezimmermann.ch",
+        section: "malinezimmermann.ch",
+        title: "Maline Zimmermann",
+        description: "Kandidat*innen-Seite: Themen, Über mich, Unterstützen und Kontakt.",
+        tag: "Website"
       }
     ];
 
-    const grid = document.getElementById("idea-grid");
     for (const idea of IDEAS) {
+      const grid = document.getElementById("grid-" + idea.section) ||
+        document.getElementById("grid-jungegruene");
       const card = document.createElement("a");
       card.className = "card";
       card.href = idea.url || ("ideas/" + idea.dir + "/index.html");
