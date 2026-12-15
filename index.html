@@ -58,25 +58,22 @@
     // Register every idea here. The folder must contain an index.html.
     const IDEAS = [
       {
-        dir: "kanton-karte",
+        href: "ideas/kanton-karte/index.html",
         section: "jungegruene",
         title: "Kanton-Karte",
-        description: "Interaktive Karte «Junge Grüne in deinem Kanton»: Kanton antippen und die Gemeinde-Karte wird automatisch generiert.",
-        tag: "Karte"
+        description: "Interaktive Karte «Junge Grüne in deinem Kanton»: Kanton antippen und die Gemeinde-Karte wird automatisch generiert."
       },
       {
-        dir: "kandidatinnen-karten",
+        href: "ideas/kandidatinnen-karten/index.html",
         section: "jungegruene",
         title: "Kandidat*innen-Karten",
-        description: "Karten-Layout für Kandidat*innen: Portrait, Name und Kurzvorstellung im Pink-Look.",
-        tag: "Design"
+        description: "Karten-Layout für Kandidat*innen: Portrait, Name und Kurzvorstellung im Pink-Look."
       },
       {
-        dir: "malinezimmermann.ch",
+        href: "malinezimmermann.ch/index.html",
         section: "malinezimmermann.ch",
         title: "Maline Zimmermann",
-        description: "Kandidat*innen-Seite: Themen, Über mich, Unterstützen und Kontakt.",
-        tag: "Website"
+        description: "Kandidat*innen-Seite: Themen, Über mich, Unterstützen und Kontakt."
       }
     ];
 
@@ -85,13 +82,8 @@
         document.getElementById("grid-jungegruene");
       const card = document.createElement("a");
       card.className = "card";
-      card.href = idea.url || ("ideas/" + idea.dir + "/index.html");
-      if (idea.url) {
-        card.target = "_blank";
-        card.rel = "noopener";
-      }
+      card.href = idea.href || ("ideas/" + idea.dir + "/index.html");
       card.innerHTML =
-        '<span class="tag">' + idea.tag + "</span>" +
         "<h2>" + idea.title + "</h2>" +
         "<p>" + idea.description + "</p>";
       grid.appendChild(card);
