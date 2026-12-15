@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idee: Kanton-Karte</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* --- Component: interactive canton map --- */
+    .map-intro {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .map-heading {
+      color: #76b82a;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0 0 0.75rem;
+    }
+
+    .map-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .ch-map {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .ch-map .canton {
+      fill: #90d988;
+      stroke: #6fbe66;
+      stroke-width: 0.8;
+      cursor: pointer;
+      transition: fill 0.12s ease;
+      outline: none;
+    }
+
+    .ch-map .canton:hover,
+    .ch-map .canton:focus-visible {
+      fill: #6fc463;
+    }
+
+    .ch-map .canton:focus-visible {
+      stroke: #1a7a3c;
+      stroke-width: 2;
+    }
+
+    .ch-map .canton.selected {
+      fill: #4ea94a;
+      stroke: #3d8a3a;
+      stroke-width: 1.4;
+    }
+
+    .ch-map .canton-label {
+      font-size: 13px;
+      font-weight: 700;
+      fill: #37473c;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .ch-map .lake {
+      fill: #bcdcf5;
+      pointer-events: none;
+    }
+
+    .map-panel {
+      margin-top: 1.25rem;
+      border-top: 2px solid var(--border);
+      padding-top: 1rem;
+      min-height: 3.5rem;
+    }
+
+    .map-panel .panel-title {
+      margin: 0 0 0.25rem;
+      color: var(--green-dark);
+    }
+
+    .map-panel .panel-hint {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .map-panel a.button {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+    }
+
+    .map-panel a.button:hover {
+      background: var(--green-dark);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="../index.html">← Zurück zur Übersicht</a>
+
+    <header class="idea-header">
+      <span class="tag">Karte</span>
+      <h1>Interaktive Kanton-Karte</h1>
+    </header>
+
+    <p class="map-intro">
+      Nachbau der Karte «Junge Grüne in deinem Kanton» – ohne überlagerte
+      Klick-Kästen: Jeder Kanton ist selbst das Klickziel (echtes SVG).
+      Kanton antippen oder mit der Tastatur wählen.
+    </p>
+
+    <div class="map-wrapper">
+      <h2 class="map-heading">JUNGE GRÜNE IN DEINEM KANTON</h2>
+      <svg class="ch-map" id="ch-map" viewBox="0 0 780 500" role="group"
+           aria-label="Karte der Schweiz mit allen 26 Kantonen"></svg>
+      <div class="map-panel" id="map-panel" aria-live="polite">
+        <p class="panel-hint">Klicke auf einen Kanton für mehr Informationen.</p>
+      </div>
+    </div>
+
+    <div class="placeholder" style="margin-top:2rem">
+      <p>Verfeinerungsideen: Links zu den Kantonalsektionen, Farbmarkierung
+      aktiver Sektionen, Zoom für die Kleinkantone (BS, GE, AR/AI).</p>
+    </div>
+  </main>
+
+  <script src="cantons.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("ch-map");
+      const panel = document.getElementById("map-panel");
+
+      // Decorative lakes (stylized, in the same 780x500 space)
+      const LAKES = [
+        "M32 402Q70 383 110 365Q135 355 150 352Q156 360 142 366Q105 383 60 405Q42 414 32 402Z",                 // Genfersee
+        "M106 190Q118 196 120 222Q120 248 108 254Q99 247 98 220Q99 198 106 190Z",                               // Neuenburgersee
+        "M127 260Q137 265 138 282Q137 294 128 295Q121 287 121 271Q123 262 127 260Z",                            // Bielersee
+        "M151 250Q159 253 159 262Q158 270 151 269Q146 263 147 255Q148 251 151 250Z",                            // Murtensee
+        "M262 275Q272 281 274 305Q273 322 264 326Q256 318 256 296Q257 281 262 275Z",                            // Thunersee
+        "M284 262Q298 264 306 274Q310 282 304 286Q292 283 284 275Q280 267 284 262Z",                            // Brienzersee
+        "M437 222Q447 210 462 212Q470 200 480 202Q490 196 500 206Q508 214 502 224Q512 230 506 240Q496 250 484 246Q476 258 464 252Q452 250 448 240Q438 236 437 222Z", // Vierwaldstättersee
+        "M449 155Q457 158 457 172Q456 184 449 184Q445 176 445 165Q446 158 449 155Z",                            // Zugersee
+        "M489 103Q497 108 500 122Q502 140 496 150Q489 145 487 128Q487 112 489 103ZM497 155Q503 158 505 168Q505 176 499 175Q494 169 494 161Q495 156 497 155Z", // Zürichsee + Obersee
+        "M546 178Q565 172 582 176Q586 180 580 183Q562 184 548 183Q543 181 546 178Z",                            // Walensee
+        "M590 22Q650 20 700 45Q725 58 715 68Q695 75 660 62Q625 50 598 48Q575 45 570 35Q575 25 590 22Z",         // Bodensee
+        "M452 442Q462 450 464 468Q464 486 455 495Q446 488 445 468Q446 452 452 442Z",                            // Lago Maggiore
+        "M510 448Q522 446 530 456Q534 468 526 478Q516 482 510 474Q505 462 510 448Z"                             // Luganersee
+      ];
+
+      function polygonCentroid(pts) {
+        let a = 0, cx = 0, cy = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+          const cross = x1 * y2 - x2 * y1;
+          a += cross;
+          cx += (x1 + x2) * cross;
+          cy += (y1 + y2) * cross;
+        }
+        a /= 2;
+        return a === 0 ? pts[0] : [cx / (6 * a), cy / (6 * a)];
+      }
+
+      function ringsOf(d) {
+        // split "M...Z M...Z" into individual rings
+        return d.split("Z").map(part => part.trim()).filter(Boolean).map(part => {
+          const nums = part.match(/-?\d+(?:\.\d+)?|-?\.\d+/g).map(Number);
+          const pts = [];
+          for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
+          return pts;
+        });
+      }
+
+      function labelPoint(d) {
+        // centroid of the largest ring
+        const rings = ringsOf(d);
+        let best = rings[0], bestArea = -1;
+        for (const r of rings) {
+          const area = ringArea(r);
+          if (area > bestArea) { bestArea = area; best = r; }
+        }
+        return polygonCentroid(best);
+      }
+
+      function ringArea(pts) {
+        let a = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+          a += x1 * y2 - x2 * y1;
+        }
+        return Math.abs(a / 2);
+      }
+
+      // manual label positions for cantons too small for an inner label
+      const LABEL_OVERRIDE = {
+        BS: [249, 46],  // Basel-Stadt: label northwest of the canton
+        GE: [34, 434]   // Genf: label below the canton tip
+      };
+
+      function el(name, attrs) {
+        const node = document.createElementNS(SVG_NS, name);
+        for (const k in attrs) node.setAttribute(k, attrs[k]);
+        return node;
+      }
+
+      let selected = null;
+
+      function select(cantonPath, data) {
+        if (selected) selected.classList.remove("selected");
+        selected = cantonPath;
+        cantonPath.classList.add("selected");
+        panel.innerHTML =
+          '<h3 class="panel-title">' + data.name + " (" + data.abbr + ")</h3>" +
+          '<p class="panel-hint">Hier könnten Kontakt, Website und Aktuelles der JG-Kantonalsektion stehen.</p>' +
+          '<a class="button" href="#" onclick="return false">Zur Sektion «' + data.abbr + "»</a>";
+      }
+
+      function clearSelection() {
+        if (selected) selected.classList.remove("selected");
+        selected = null;
+        panel.innerHTML = '<p class="panel-hint">Klicke auf einen Kanton für mehr Informationen.</p>';
+      }
+
+      // lakes first (below cantons), decorative
+      for (const d of LAKES) svg.appendChild(el("path", { d: d, class: "lake", "aria-hidden": "true" }));
+
+      for (const data of window.CANTON_DATA) {
+        const p = el("path", {
+          d: data.d,
+          class: "canton",
+          tabindex: "0",
+          role: "button",
+          "aria-label": "Kanton " + data.name
+        });
+        const title = el("title", {});
+        title.textContent = data.name;
+        p.appendChild(title);
+
+        p.addEventListener("click", () => select(p, data));
+        p.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            select(p, data);
+          }
+        });
+        p.addEventListener("focus", () => select(p, data));
+        svg.appendChild(p);
+
+        // label
+        const pos = LABEL_OVERRIDE[data.abbr];
+        const centroid = pos || labelPoint(data.d);
+        const t = el("text", {
+          x: centroid[0].toFixed(1),
+          y: centroid[1].toFixed(1),
+          class: "canton-label"
+        });
+        t.textContent = data.abbr;
+        svg.appendChild(t);
+      }
+
+      // click on empty space clears the selection
+      svg.addEventListener("click", (e) => {
+        if (e.target === svg || e.target.classList.contains("lake")) clearSelection();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") clearSelection();
+      });
+    })();
+  </script>
+</body>
+</html>

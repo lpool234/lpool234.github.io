@@ -1,0 +1,6 @@
+# Build/scratch artifacts
+.tmp-build/
+
+# OS
+Thumbs.db
+.DS_Store

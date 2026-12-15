@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideen – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Ideen</h1>
+    <p>Sammlung von Entwürfen und Elementen für die Website</p>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="idea-grid">
+      <!-- Idea cards are rendered by the script below. -->
+    </div>
+
+    <p class="hint">
+      Neue Idee hinzufügen: Unterordner in <code>ideas/</code> mit eigener
+      <code>index.html</code> anlegen und oben im Script in die Liste
+      <code>IDEAS</code> eintragen.
+    </p>
+  </main>
+
+  <script>
+    // Register every idea here. The folder must contain an index.html.
+    const IDEAS = [
+      {
+        dir: "kanton-karte",
+        title: "Kanton-Karte",
+        description: "Interaktive Karte «Junge Grüne in deinem Kanton» – jeder Kanton ist direkt klickbar, ohne Klick-Kästen.",
+        tag: "Karte"
+      },
+      {
+        dir: "karten-erstellung",
+        title: "Erstellung interaktiver Karten",
+        description: "Werkstatt: Karten-Generator für Kantone und Gemeinden plus Dokumentation des Workflows.",
+        tag: "Wissen"
+      },
+      {
+        dir: "hero-varianten",
+        title: "Hero-Varianten",
+        description: "Entwürfe für den Kopfbereich der Startseite: Bild, Text und Call-to-Action.",
+        tag: "Startseite"
+      },
+      {
+        dir: "anlass-teaser",
+        title: "Anlass-Teaser",
+        description: "Karten für kommende Anlässe und Aktivitäten mit Datum und Anmeldung.",
+        tag: "Anlässe"
+      },
+      {
+        dir: "mitglied-cta",
+        title: "Mitmach-Aufruf",
+        description: "Call-to-Action-Elemente, um neue Mitglieder und Helfende zu gewinnen.",
+        tag: "Mitmachen"
+      }
+    ];
+
+    const grid = document.getElementById("idea-grid");
+    for (const idea of IDEAS) {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = idea.dir + "/index.html";
+      card.innerHTML =
+        '<span class="tag">' + idea.tag + "</span>" +
+        "<h2>" + idea.title + "</h2>" +
+        "<p>" + idea.description + "</p>";
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>

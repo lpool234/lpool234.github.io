@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idee: Erstellung interaktiver Karten</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .doc h2 {
+      color: var(--green-dark);
+      margin: 2rem 0 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .doc p, .doc li {
+      max-width: 720px;
+    }
+
+    .doc code {
+      background: #e8ede9;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    .doc pre {
+      background: #22332a;
+      color: #d7e8dc;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .doc pre code { background: none; padding: 0; }
+
+    .doc ol li, .doc ul li { margin-bottom: 0.35rem; }
+
+    .doc a { color: var(--green-dark); }
+
+    .doc table {
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .doc th, .doc td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      text-align: left;
+    }
+
+    .doc th { background: #e6f2ea; }
+
+    /* --- Karten-Generator --- */
+    .generator {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .gen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .gen-controls label {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .gen-controls select, .gen-controls button {
+      font: inherit;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .gen-controls button {
+      background: var(--green);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .gen-controls button:hover { background: var(--green-dark); }
+
+    #canton-select[hidden] { display: none; }
+
+    .map-heading {
+      color: #76b82a;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0 0 0.75rem;
+    }
+
+    .gen-map { width: 100%; height: auto; display: block; }
+
+    .gen-map .region {
+      fill: #90d988;
+      stroke: #6fbe66;
+      stroke-width: 0.8;
+      cursor: pointer;
+      transition: fill 0.12s ease;
+      outline: none;
+      fill-rule: evenodd;
+    }
+
+    .gen-map .region:hover,
+    .gen-map .region:focus-visible { fill: #6fc463; }
+
+    .gen-map .region:focus-visible { stroke: #1a7a3c; stroke-width: 2; }
+
+    .gen-map .region.selected { fill: #4ea94a; stroke: #3d8a3a; stroke-width: 1.4; }
+
+    .gen-map .region-label {
+      font-size: 13px;
+      font-weight: 700;
+      fill: #37473c;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .gen-map .lake { fill: #bcdcf5; pointer-events: none; }
+
+    .gen-status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; margin: 0.5rem 0 0; }
+
+    .gen-status.error { color: #b03a2e; }
+
+    .gen-panel {
+      margin-top: 1rem;
+      border-top: 2px solid var(--border);
+      padding-top: 0.75rem;
+      min-height: 2.5rem;
+    }
+
+    .gen-panel h3 { margin: 0 0 0.25rem; color: var(--green-dark); }
+
+    .gen-panel p { margin: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="container doc">
+    <a class="back-link" href="../index.html">← Zurück zur Übersicht</a>
+
+    <header class="idea-header">
+      <span class="tag">Wissen</span>
+      <h1>Erstellung interaktiver Karten</h1>
+    </header>
+
+    <p>
+      Werkstatt-Seite zur Idee <a href="../kanton-karte/index.html">Kanton-Karte</a>:
+      Unten generierst du die Karte direkt – auf Kantonsebene (Schweiz) oder auf
+      Gemeindeversion eines Kantons. Dokumentation des Workflows folgt weiter unten.
+    </p>
+
+    <div class="generator">
+      <div class="gen-controls">
+        <label><input type="radio" name="map-mode" value="kantone" checked> Kantone (Schweiz)</label>
+        <label><input type="radio" name="map-mode" value="gemeinden"> Gemeinden (Kanton wählen)</label>
+        <select id="canton-select" hidden></select>
+        <button id="gen-btn" type="button">Karte generieren</button>
+        <button id="cache-btn" type="button" title="Alle gespeicherten Karten löschen">Cache leeren</button>
+      </div>
+
+      <h2 class="map-heading" id="gen-title">JUNGE GRÜNE IN DEINEM KANTON</h2>
+      <svg class="gen-map" id="gen-map" viewBox="0 0 780 500" role="group"
+           aria-label="Interaktive Karte"></svg>
+      <p class="gen-status" id="gen-status" aria-live="polite"></p>
+      <div class="gen-panel" id="gen-panel" aria-live="polite">
+        <p>Klicke nach dem Generieren auf eine Region.</p>
+      </div>
+    </div>
+
+    <h2>Prinzip</h2>
+    <p>
+      Statt einem Bild mit unsichtbaren Klick-Kästen wird jede Region zu einem
+      echten SVG-<code>&lt;path&gt;</code>. Die Region <em>ist</em> das
+      Klickziel: Hover und Klick treffen exakt die Form, Tastatur- und
+      Touch-Bedienung kommen gratis dazu.
+    </p>
+
+    <h2>Workflow in 4 Schritten</h2>
+    <ol>
+      <li>
+        <strong>Geodaten beschaffen.</strong> Fertige, stark vereinfachte
+        Datensätze suchen – sie müssen klein genug zum Einbetten sein.
+        Kantone: eingebettet in <code>../kanton-karte/cantons.js</code>.
+        Gemeinden: werden zur Laufzeit vom GeoAdmin-API geladen.
+      </li>
+      <li>
+        <strong>Koordinaten in SVG-Pfade umrechnen.</strong> TopoJSON speichert
+        Arcs delta-kodiert; GeoJSON (Gemeinden) kommt direkt als Ring-Koordinaten.
+        Beides wird linear in die SVG-ViewBox skaliert (y-Achse nach unten):
+        <pre><code>const px = (E, N) =&gt; [                 // LV95 → SVG
+  (E - minE) * s + pad,
+  (maxN - N) * s + pad                 // Norden ist oben
+];</code></pre>
+      </li>
+      <li>
+        <strong>Interaktion verdrahten.</strong> Jeder Pfad bekommt
+        <code>tabindex="0"</code>, <code>role="button"</code>,
+        <code>aria-label</code> und ein <code>&lt;title&gt;</code> (Tooltip).
+        Hover, Fokus, Klick und Enter/Leertaste sind Events auf dem Pfad.
+      </li>
+      <li>
+        <strong>Beschriftung automatisieren.</strong> Label-Position =
+        Schwerpunkt (Centroid) des grössten Rings; zu kleine Regionen
+        (z.&nbsp;B. Basel-Stadt) bekommen manuelle Positionen.
+      </li>
+    </ol>
+
+    <h2>Gemeinden: STAC-Daten zur Build-Zeit</h2>
+    <p>
+      Die Gemeindegrenzen kommen nicht mehr live vom API, sondern aus
+      <strong>lokalen, vorbereiteten Datendateien</strong>
+      (<code>data/gemeinden/&lt;KANTON&gt;.js</code>). Pipeline: STAC-API
+      (swisstopo) → GeoPackage herunterladen → bei Build-Zeit dekodieren,
+      projizieren und vereinfachen (Douglas-Peucker) → fertige SVG-Pfade pro
+      Kanton. Quelle: STAC-Item <code>swissboundaries3d_2026-01</code> der
+      Collection <code>ch.swisstopo.swissboundaries3d</code>:
+    </p>
+    <pre><code>https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissboundaries3d/items?limit=5&amp;sortby=-properties.datetime
+→ Asset: …/swissboundaries3d_2026-01_2056_5728.gpkg.zip (37 MB, GeoPackage, LV95)</code></pre>
+    <p>
+      Nur wenn die lokale Datei fehlt, greift der Live-Fallback über das
+      GeoAdmin-API (<code>api3.geo.admin.ch</code>) – seitenweise
+      <code>identify</code>-Abfragen, max. 200 pro Anfrage:
+    </p>
+    <pre><code>https://api3.geo.admin.ch/rest/services/api/MapServer/identify
+  ?geometry=E1,N1,E2,N2
+  &amp;geometryType=esriGeometryEnvelope
+  &amp;tolerance=0
+  &amp;mapExtent=E1,N1,E2,N2&amp;imageDisplay=780,500,96
+  &amp;layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill
+  &amp;timeInstant=2026
+  &amp;geometryFormat=geojson&amp;sr=2056
+  &amp;limit=200&amp;offset=0,200,400,…
+</code></pre>
+    <div class="good-to-know">
+      <strong>Good to know:</strong> swisstopo empfiehlt für ganze Datensätze
+      ausdrücklich den STAC-Download statt vielen kleinen BBox-Abfragen an
+      Feature-Endpunkte («We block clients that do this»). Die STAC-Assets
+      (GeoPackage/Shapefile) enthalten keine GeoJSON-Variante – die
+      Konvertierung passiert im Build-Skript
+      (<code>.tmp-build/build_gemeinden.py</code>: GeoPackage-Binärgeometrie
+      dekodieren, projizieren, vereinfachen). Zeitaktive Layer brauchen am API
+      <code>timeInstant</code>, sonst kommt die ganze Historie seit 1850.
+      Geodaten: <strong>© swisstopo</strong> (Pflichtangabe).
+    </div>
+
+    <h2>Caching im Object Store</h2>
+    <p>
+      Die lokalen STAC-Daten brauchen keinen Cache – sie liegen als Dateien
+      neben der Seite und laden sofort. Der <strong>IndexedDB</strong>-Cache
+      (Datenbank <code>jg-ideen-karten</code>, Store <code>karten</code>)
+      greift nur noch im <em>Live-Fallback</em>: Dort werden per API geladene
+      Gemeindeversionen persistiert über Reloads hinweg gespeichert.
+      Schlüssel: <code>gemeinden:&lt;Kanton&gt;:v3</code>, Wert: GeoJSON-Features
+      plus Zeitstempel. Ohne IndexedDB (z.&nbsp;B. privater Modus) wird
+      einfach frisch geladen. «Cache leeren» löscht alle gespeicherten
+      Karten; die Version im Schlüssel invalidiert alte Einträge bei
+      Datenmodell-Änderungen.
+    </p>
+
+    <h2>Stolpersteine</h2>
+    <ul>
+      <li>
+        <strong>Identify-URL-Struktur:</strong> <code>identify</code> liegt
+        direkt unter <code>/MapServer/</code> – nicht unter der Layer-ID.
+        <code>/MapServer/{layer}/identify</code> ergibt den Fehler
+        «No feature with id identify»; der Layer gehört in den
+        <code>layers=all:…</code>-Parameter.
+      </li>
+      <li>
+        <strong>Falsche Kürzel:</strong> Datensätze verwenden teils
+        abweichende Codes (Highcharts: Obwalden = <code>NW</code>,
+        Nidwalden = <code>NI</code>). Gegen die offizielle Abkürzungsliste prüfen.
+      </li>
+      <li>
+        <strong>Mehrring-Polygone:</strong> Regionen mit Exklaven haben mehrere
+        Ringe – Centroid nur über den grössten Ring,
+        <code>fill-rule="evenodd"</code> für Löcher.
+      </li>
+      <li>
+        <strong>Deko unter Daten:</strong> Seen zuerst zeichnen, dann Regionen;
+        Deko-Elemente mit <code>pointer-events: none</code> sichern.
+      </li>
+      <li>
+        <strong>Historische Versionen:</strong> Gemeindeflächen-Layer enthalten
+        jede Gemeinde mehrfach (eine Version pro Jahr seit 1850) und sind
+        zeitaktiv: Ohne <code>timeInstant=&lt;Jahr&gt;</code> kommen Tausende
+        alte Gemeindegrenzen zurück (Luzern sah aus wie 3000+ Gemeinden –
+        real sind es 79). <code>timeInstant</code> auf das aktuelle Jahr
+        setzen löst das Problem an der Quelle; zusätzlich gegen Dubletten
+        per ID deduplizieren.
+      </li>
+      <li>
+        <strong>Grösse:</strong> Kantone-Geometrie ~24&nbsp;KB eingebettet;
+        Gemeindeversionen kommen zur Laufzeit (z.&nbsp;B. Bern ≈ 340 Gemeinden,
+        mehrere Seiten mit <code>offset</code>).
+      </li>
+    </ul>
+
+    <h2>Erweiterungsideen</h2>
+    <ul>
+      <li>Links zu Sektionen statt Platzhalter-Panel</li>
+      <li>Zustände einfärben (aktive Sektion, Events, Wahlergebnisse)</li>
+      <li>Zoom/Pan für Kleinkantone (BS, GE, AR/AI)</li>
+      <li>Generierte Karte als Standalone-HTML exportieren</li>
+    </ul>
+  </main>
+
+  <script src="../kanton-karte/cantons.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const map = document.getElementById("gen-map");
+      const title = document.getElementById("gen-title");
+      const status = document.getElementById("gen-status");
+      const panel = document.getElementById("gen-panel");
+      const select = document.getElementById("canton-select");
+      const genBtn = document.getElementById("gen-btn");
+
+      // abbr, name, BFS-Kantonsnummer, LV95 bbox [minE, minN, maxE, maxN]
+      const CANTONS = [
+        ["ZH", "Zürich", 1, [2669442, 1224325, 2716421, 1283552]],
+        ["BE", "Bern", 2, [2555208, 1131149, 2677033, 1243693]],
+        ["LU", "Luzern", 3, [2630506, 1180969, 2681183, 1237018]],
+        ["UR", "Uri", 4, [2673285, 1153935, 2714909, 1204727]],
+        ["SZ", "Schwyz", 5, [2672248, 1194391, 2717656, 1231031]],
+        ["OW", "Obwalden", 6, [2646039, 1178892, 2680801, 1203477]],
+        ["NW", "Nidwalden", 7, [2659958, 1180887, 2685478, 1207170]],
+        ["GL", "Glarus", 8, [2709065, 1184339, 2737336, 1226046]],
+        ["ZG", "Zug", 9, [2672632, 1215763, 2696133, 1233194]],
+        ["FR", "Freiburg", 10, [2548067, 1143771, 2595763, 1205924]],
+        ["SO", "Solothurn", 11, [2593154, 1213827, 2644894, 1260908]],
+        ["BS", "Basel-Stadt", 12, [2606222, 1264339, 2616770, 1271787]],
+        ["BL", "Basel-Landschaft", 13, [2592269, 1243127, 2639214, 1268089]],
+        ["SH", "Schaffhausen", 14, [2672230, 1268434, 2707511, 1295111]],
+        ["AR", "Appenzell Ausserrhoden", 15, [2732863, 1234934, 2764876, 1259608]],
+        ["AI", "Appenzell Innerrhoden", 16, [2741786, 1233913, 2764876, 1257685]],
+        ["SG", "St. Gallen", 17, [2701709, 1194273, 2768073, 1266684]],
+        ["GR", "Graubünden", 18, [2692426, 1114957, 2830259, 1214539]],
+        ["AG", "Aargau", 19, [2621917, 1221721, 2676577, 1274898]],
+        ["TG", "Thurgau", 20, [2698723, 1248745, 2754710, 1282213]],
+        ["TI", "Tessin", 21, [2671898, 1075563, 2730792, 1165518]],
+        ["VD", "Waadt", 22, [2494809, 1115463, 2585988, 1204378]],
+        ["VS", "Wallis", 23, [2547733, 1080566, 2678928, 1167629]],
+        ["NE", "Neuenburg", 24, [2523047, 1188461, 2573436, 1224307]],
+        ["GE", "Genf", 25, [2487482, 1109863, 2512218, 1132006]],
+        ["JU", "Jura", 26, [2554282, 1222735, 2609149, 1261039]]
+      ];
+
+      const LAKES = [
+        "M32 402Q70 383 110 365Q135 355 150 352Q156 360 142 366Q105 383 60 405Q42 414 32 402Z",
+        "M106 190Q118 196 120 222Q120 248 108 254Q99 247 98 220Q99 198 106 190Z",
+        "M127 260Q137 265 138 282Q137 294 128 295Q121 287 121 271Q123 262 127 260Z",
+        "M151 250Q159 253 159 262Q158 270 151 269Q146 263 147 255Q148 251 151 250Z",
+        "M262 275Q272 281 274 305Q273 322 264 326Q256 318 256 296Q257 281 262 275Z",
+        "M284 262Q298 264 306 274Q310 282 304 286Q292 283 284 275Q280 267 284 262Z",
+        "M437 222Q447 210 462 212Q470 200 480 202Q490 196 500 206Q508 214 502 224Q512 230 506 240Q496 250 484 246Q476 258 464 252Q452 250 448 240Q438 236 437 222Z",
+        "M449 155Q457 158 457 172Q456 184 449 184Q445 176 445 165Q446 158 449 155Z",
+        "M489 103Q497 108 500 122Q502 140 496 150Q489 145 487 128Q487 112 489 103ZM497 155Q503 158 505 168Q505 176 499 175Q494 169 494 161Q495 156 497 155Z",
+        "M546 178Q565 172 582 176Q586 180 580 183Q562 184 548 183Q543 181 546 178Z",
+        "M590 22Q650 20 700 45Q725 58 715 68Q695 75 660 62Q625 50 598 48Q575 45 570 35Q575 25 590 22Z",
+        "M452 442Q462 450 464 468Q464 486 455 495Q446 488 445 468Q446 452 452 442Z",
+        "M510 448Q522 446 530 456Q534 468 526 478Q516 482 510 474Q505 462 510 448Z"
+      ];
+
+      // manual label positions for tiny cantons (canton map)
+      const LABEL_OVERRIDE = { BS: [249, 46], GE: [34, 434] };
+
+      function el(name, attrs) {
+        const node = document.createElementNS(SVG_NS, name);
+        for (const k in attrs) node.setAttribute(k, attrs[k]);
+        return node;
+      }
+
+      function clearMap() {
+        while (map.firstChild) map.removeChild(map.firstChild);
+      }
+
+      function setStatus(text, isError) {
+        status.textContent = text;
+        status.classList.toggle("error", !!isError);
+      }
+
+      function setPanel(html) {
+        panel.innerHTML = html;
+      }
+
+      function attachRegion(path, tooltip, panelHtml) {
+        const t = el("title", {});
+        t.textContent = tooltip;
+        path.appendChild(t);
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        path.addEventListener("click", () => {
+          document.querySelectorAll("#gen-map .region.selected").forEach(r => r.classList.remove("selected"));
+          path.classList.add("selected");
+          setPanel(panelHtml);
+        });
+        path.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); path.click(); }
+        });
+      }
+
+      /* ---------- Kanton-Karte (eingebettete Daten) ---------- */
+
+      function ringsOf(d) {
+        return d.split("Z").map(p => p.trim()).filter(Boolean).map(part => {
+          const nums = part.match(/-?\d+(?:\.\d+)?|-?\.\d+/g).map(Number);
+          const pts = [];
+          for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
+          return pts;
+        });
+      }
+
+      function ringArea(pts) {
+        let a = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+          a += x1 * y2 - x2 * y1;
+        }
+        return Math.abs(a / 2);
+      }
+
+      function centroid(pts) {
+        let a = 0, cx = 0, cy = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+          const cross = x1 * y2 - x2 * y1;
+          a += cross; cx += (x1 + x2) * cross; cy += (y1 + y2) * cross;
+        }
+        a /= 2;
+        return a === 0 ? pts[0] : [cx / (6 * a), cy / (6 * a)];
+      }
+
+      function labelPoint(d) {
+        let best = null, bestArea = -1;
+        for (const r of ringsOf(d)) {
+          const area = ringArea(r);
+          if (area > bestArea) { bestArea = area; best = r; }
+        }
+        return centroid(best);
+      }
+
+      function generateCantonMap() {
+        clearMap();
+        title.textContent = "JUNGE GRÜNE IN DEINEM KANTON";
+        map.setAttribute("viewBox", "0 0 780 500");
+        setStatus("");
+
+        for (const d of LAKES) map.appendChild(el("path", { d, class: "lake", "aria-hidden": "true" }));
+
+        for (const data of window.CANTON_DATA) {
+          const p = el("path", { d: data.d, class: "region", "aria-label": "Kanton " + data.name });
+          attachRegion(p, data.name,
+            "<h3>" + data.name + " (" + data.abbr + ")</h3>" +
+            "<p>Hier könnten Kontakt, Website und Aktuelles der JG-Kantonalsektion stehen.</p>");
+          map.appendChild(p);
+        }
+        for (const data of window.CANTON_DATA) {
+          const pos = LABEL_OVERRIDE[data.abbr] || labelPoint(data.d);
+          const t = el("text", { x: pos[0].toFixed(1), y: pos[1].toFixed(1), class: "region-label" });
+          t.textContent = data.abbr;
+          map.appendChild(t);
+        }
+        setPanel('<p>Klicke auf einen Kanton für mehr Informationen.</p>');
+      }
+
+      /* ---------- Gemeinde-Karte (GeoAdmin-API) ---------- */
+
+      const API = "https://api3.geo.admin.ch/rest/services/api/MapServer/identify";
+      const LAYER = "ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill";
+      const LIMIT = 200;
+
+      /* ---------- Objekt-Speicher (IndexedDB) ---------- */
+
+      const DB_NAME = "jg-ideen-karten";
+      const STORE = "karten";
+      const CACHE_PREFIX = "gemeinden:";
+      const CACHE_VERSION = "v3"; // erhöhen, um alte Einträge zu invalidieren
+
+      function openDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function cacheGet(key) {
+        try {
+          const db = await openDb();
+          return await new Promise((resolve, reject) => {
+            const rq = db.transaction(STORE, "readonly").objectStore(STORE).get(key);
+            rq.onsuccess = () => resolve(rq.result);
+            rq.onerror = () => reject(rq.error);
+          });
+        } catch (e) { return null; } // ohne IndexedDB: einfach frisch laden
+      }
+
+      async function cachePut(key, value) {
+        try {
+          const db = await openDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, "readwrite");
+            tx.objectStore(STORE).put(value, key);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+          return true;
+        } catch (e) { return false; }
+      }
+
+      async function cacheClear() {
+        const db = await openDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).clear();
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function fetchGemeinden(canton) {
+        const [minE, minN, maxE, maxN] = canton[3];
+        const bbox = [minE, minN, maxE, maxN].join(",");
+        const seen = new Set();
+        const features = [];
+        let offset = 0;
+        for (let page = 0; page < 40; page++) {
+          const url = API +
+            "?geometry=" + encodeURIComponent(bbox) +
+            "&geometryType=esriGeometryEnvelope&tolerance=0" +
+            "&mapExtent=" + encodeURIComponent(bbox) +
+            "&imageDisplay=780,500,96" +
+            "&layers=all:" + LAYER +
+            "&timeInstant=" + new Date().getFullYear() + // Zeitreihen-Layer: nur aktuelle Grenzen
+            "&geometryFormat=geojson&sr=2056" +
+            "&limit=" + LIMIT + "&offset=" + offset;
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error("API-Antwort: HTTP " + resp.status);
+          const data = await resp.json();
+          const pageResults = data.results || [];
+          if (!pageResults.length) break;
+
+          let newOnes = 0;
+          for (const f of pageResults) {
+            const a = f.attributes || {};
+            // Historische Gemeindeversionen überspringen – nur aktuell gültige
+            if (a.is_current_jahr === false) continue;
+            // Kanton filtern (Attribut ist die Abkürzung, z.B. "LU")
+            const k = a.kanton ?? a.kantonsnum;
+            if (k !== undefined) {
+              const match = typeof k === "number"
+                ? k === canton[2]
+                : String(k).toUpperCase() === canton[0];
+              if (!match) continue;
+            }
+            const key = String(f.featureId ?? f.id ?? a.gde_hist_id ?? a.gde_nr ?? Math.random());
+            if (seen.has(key)) continue; // Duplikate (API ignoriert offset teils)
+            seen.add(key);
+            features.push(f);
+            newOnes++;
+          }
+          // API liefert trotz offset immer dieselben Daten → abbrechen
+          if (newOnes === 0) break;
+          if (pageResults.length < LIMIT) break;
+          offset += LIMIT;
+        }
+        return features;
+      }
+
+      function projectGemeinden(features) {
+        // Extrema über alle Ringe
+        let minE = Infinity, minN = Infinity, maxE = -Infinity, maxN = -Infinity;
+        const polysPerFeature = features.map(f => {
+          const g = f.geometry;
+          if (!g) return null;
+          const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+          const kept = polys.map(poly => poly.map(ring => ring.map(([E, N]) => {
+            if (E < minE) minE = E; if (E > maxE) maxE = E;
+            if (N < minN) minN = N; if (N > maxN) maxN = N;
+            return [E, N];
+          })));
+          return kept;
+        });
+        if (!isFinite(minE)) throw new Error("Keine Geometrien erhalten.");
+
+        const PAD = 20, W = 780;
+        const s = (W - 2 * PAD) / Math.max(maxE - minE, maxN - minN);
+        const H = Math.max(200, Math.round((maxN - minN) * s) + 2 * PAD);
+        const px = (E, N) => ((E - minE) * s + PAD).toFixed(1) + " " + ((maxN - N) * s + PAD).toFixed(1);
+        return { H, px, polysPerFeature };
+      }
+
+      /* Lokale STAC-Daten (Build-Zeit) laden, Live-API als Fallback */
+
+      function loadGemeindenData(abbr) {
+        return new Promise((resolve) => {
+          const varName = "GEMEINDEN_" + abbr;
+          if (window[varName]) { resolve(window[varName]); return; }
+          const s = document.createElement("script");
+          s.src = "data/gemeinden/" + abbr + ".js";
+          s.onload = () => resolve(window[varName] || null);
+          s.onerror = () => resolve(null);
+          document.head.appendChild(s);
+        });
+      }
+
+      function renderGemeinden(data, cantonName) {
+        map.setAttribute("viewBox", "0 0 780 " + data.height);
+        setStatus(data.features.length + " Gemeinden · swissBOUNDARIES3D " + data.stand + " · © swisstopo");
+        setPanel('<p>Klicke auf eine Gemeinde für mehr Informationen.</p>');
+        for (const f of data.features) {
+          const p = el("path", { d: f.d, class: "region", "aria-label": "Gemeinde " + f.name });
+          attachRegion(p, f.name,
+            "<h3>" + f.name + (f.bfs ? " (BFS " + f.bfs + ")" : "") + "</h3>" +
+            "<p>Gemeinde in " + cantonName + ". Hier könnten lokale JG-Infos stehen.</p>");
+          map.appendChild(p);
+        }
+      }
+
+      async function generateGemeindeMap(canton) {
+        clearMap();
+        title.textContent = "JUNGE GRÜNE IN " + canton[1].toUpperCase();
+        setPanel("");
+
+        // 1. lokale STAC-Daten (Build-Zeit, swissboundaries3d_2026-01)
+        const local = await loadGemeindenData(canton[0]);
+        if (local && local.features && local.features.length) {
+          renderGemeinden(local, canton[1]);
+          return;
+        }
+
+        // 2. Fallback: GeoAdmin-API live
+        setStatus("Keine lokalen Daten – lade Gemeinden von " + canton[1] + " live …");
+        const cacheKey = CACHE_PREFIX + canton[0] + ":" + CACHE_VERSION;
+
+        let features, fromCache = false;
+        const cached = await cacheGet(cacheKey);
+        if (cached && Array.isArray(cached.features) && cached.features.length) {
+          features = cached.features;
+          fromCache = true;
+        } else {
+          try {
+            features = await fetchGemeinden(canton);
+          } catch (e) {
+            setStatus("Laden fehlgeschlagen: " + e.message + " (Internetverbindung / api3.geo.admin.ch erreichbar?)", true);
+            return;
+          }
+          if (!features.length) {
+            setStatus("Keine Gemeinden erhalten.", true);
+            return;
+          }
+          const saved = await cachePut(cacheKey, { savedAt: Date.now(), features });
+          setStatus(features.length + " Gemeinden live geladen" + (saved ? " und im Cache gespeichert." : " (Cache nicht verfügbar)."));
+        }
+
+        const { H, px, polysPerFeature } = projectGemeinden(features);
+        map.setAttribute("viewBox", "0 0 780 " + H);
+        if (fromCache) {
+          const when = new Date(cached.savedAt).toLocaleString("de-CH");
+          setStatus(features.length + " Gemeinden aus dem Cache (gespeichert " + when + ").");
+        }
+        setPanel('<p>Klicke auf eine Gemeinde für mehr Informationen.</p>');
+
+        polysPerFeature.forEach((polys, i) => {
+          const attrs = features[i].attributes || {};
+          const name = attrs.gemname || attrs.gemeinde_name || "Gemeinde";
+          const bfs = attrs.gde_nr || attrs.gemcode || attrs.gemeinde_bfs || "";
+          if (!polys.length) return;
+          const d = polys.map(poly => poly.map((ring, ri) =>
+            ring.map((pt, pi) => (pi === 0 ? "M" : "L") + px(pt[0], pt[1])).join("") + "Z"
+          )).join("");
+          const p = el("path", { d, class: "region", "aria-label": "Gemeinde " + name });
+          attachRegion(p, name,
+            "<h3>" + name + (bfs ? " (BFS " + bfs + ")" : "") + "</h3>" +
+            "<p>Gemeinde in " + canton[1] + ". Hier könnten lokale JG-Infos stehen.</p>");
+          map.appendChild(p);
+        });
+      }
+
+      /* ---------- UI ---------- */
+
+      for (const c of [...CANTONS].sort((a, b) => a[1].localeCompare(b[1], "de"))) {
+        const opt = document.createElement("option");
+        opt.value = c[0];
+        opt.textContent = c[1] + " (" + c[0] + ")";
+        select.appendChild(opt);
+      }
+
+      function currentMode() {
+        return document.querySelector('input[name="map-mode"]:checked').value;
+      }
+
+      document.querySelectorAll('input[name="map-mode"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+          select.hidden = currentMode() !== "gemeinden";
+        });
+      });
+
+      genBtn.addEventListener("click", () => {
+        if (currentMode() === "kantone") {
+          generateCantonMap();
+        } else {
+          const c = CANTONS.find(c => c[0] === select.value) || CANTONS[0];
+          generateGemeindeMap(c);
+        }
+      });
+
+      document.getElementById("cache-btn").addEventListener("click", async () => {
+        try {
+          await cacheClear();
+          setStatus("Cache geleert – nächste Karte wird frisch geladen.");
+        } catch (e) {
+          setStatus("Cache konnte nicht geleert werden: " + e.message, true);
+        }
+      });
+
+      // Startzustand: Kanton-Karte direkt generieren
+      generateCantonMap();
+    })();
+  </script>
+</body>
+</html>
