@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ideen – Junge Grüne Luzern</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="ideas/assets/style.css">
 </head>
 <body>
   <header class="site-header">
@@ -38,24 +38,6 @@
         title: "Erstellung interaktiver Karten",
         description: "Werkstatt: Karten-Generator für Kantone und Gemeinden plus Dokumentation des Workflows.",
         tag: "Wissen"
-      },
-      {
-        dir: "hero-varianten",
-        title: "Hero-Varianten",
-        description: "Entwürfe für den Kopfbereich der Startseite: Bild, Text und Call-to-Action.",
-        tag: "Startseite"
-      },
-      {
-        dir: "anlass-teaser",
-        title: "Anlass-Teaser",
-        description: "Karten für kommende Anlässe und Aktivitäten mit Datum und Anmeldung.",
-        tag: "Anlässe"
-      },
-      {
-        dir: "mitglied-cta",
-        title: "Mitmach-Aufruf",
-        description: "Call-to-Action-Elemente, um neue Mitglieder und Helfende zu gewinnen.",
-        tag: "Mitmachen"
       }
     ];
 
@@ -63,7 +45,7 @@
     for (const idea of IDEAS) {
       const card = document.createElement("a");
       card.className = "card";
-      card.href = idea.dir + "/index.html";
+      card.href = "ideas/" + idea.dir + "/index.html";
       card.innerHTML =
         '<span class="tag">' + idea.tag + "</span>" +
         "<h2>" + idea.title + "</h2>" +
