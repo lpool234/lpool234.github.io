@@ -67,6 +67,50 @@
         map.setAttribute("viewBox", "0 0 780 " + data.height);
         let selected = null;
 
+        // Kürzel des Kantons auf jeder Gemeinde anzeigen
+        const abbr = data.abbr || "LU";
+
+        function ringsOf(d) {
+          return d.split("Z").map(part => part.trim()).filter(Boolean).map(part => {
+            const nums = part.match(/-?\d+(?:\.\d+)?/g).map(Number);
+            const pts = [];
+            for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
+            return pts;
+          });
+        }
+
+        function ringArea(pts) {
+          let a = 0;
+          for (let i = 0; i < pts.length; i++) {
+            const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+            a += x1 * y2 - x2 * y1;
+          }
+          return Math.abs(a / 2);
+        }
+
+        function centroid(pts) {
+          let a = 0, cx = 0, cy = 0;
+          for (let i = 0; i < pts.length; i++) {
+            const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+            const cross = x1 * y2 - x2 * y1;
+            a += cross;
+            cx += (x1 + x2) * cross;
+            cy += (y1 + y2) * cross;
+          }
+          a /= 2;
+          return a === 0 ? pts[0] : [cx / (6 * a), cy / (6 * a)];
+        }
+
+        function labelPoint(d) {
+          // Schwerpunkt des grössten Rings (Hauptfläche der Gemeinde)
+          let best = null, bestArea = -1;
+          for (const r of ringsOf(d)) {
+            const area = ringArea(r);
+            if (area > bestArea) { bestArea = area; best = r; }
+          }
+          return centroid(best);
+        }
+
         for (const f of data.features) {
           const p = document.createElementNS(SVG_NS, "path");
           p.setAttribute("d", f.d);
@@ -82,6 +126,14 @@
             status.textContent = f.name + (f.bfs ? " (BFS " + f.bfs + ")" : "");
           });
           map.appendChild(p);
+
+          const pos = labelPoint(f.d);
+          const t = document.createElementNS(SVG_NS, "text");
+          t.setAttribute("x", pos[0].toFixed(1));
+          t.setAttribute("y", pos[1].toFixed(1));
+          t.setAttribute("class", "gemeinde-label");
+          t.textContent = abbr;
+          map.appendChild(t);
         }
         status.textContent = data.features.length + " Gemeinden · Kanton Luzern · swissBOUNDARIES3D © swisstopo";
       })
