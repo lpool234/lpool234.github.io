@@ -3,48 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kandidatinnen-Karten – Junge Grüne Luzern</title>
+  <title>Kandidat*innen – Junge Grüne Luzern</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="stage">
     <div class="cards" id="cards">
-      <!-- Kandidatinnen-Karten werden per Script gerendert. -->
+      <!-- Kandidat*innen-Karten werden per Script aus data/kandidaten.json gerendert. -->
     </div>
   </main>
 
   <script>
-    // Alle Kandidat*innen hier erfassen. Foto: Datei in images/ ablegen.
-    const marguerite = {
-      photo: "images/portrait.svg",
-      firstName: "Marguerite",
-      lastName: "Sunflower",
-      subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan"
-    };
+    const DEFAULT_IMAGE = "images/default.png";
 
-    const maline = {
-      photo: "../malinezimmermann.ch/images/DSC_8469.webp",
-      firstName: "Maline",
-      lastName: "Zimmermann",
-      subtitle: "23, Beruf, Beruf\ndas ist mein tolles\nsuper slogan",
-      nameColor: "#e6007e"
-    };
-
-    const CANDIDATES = [maline, marguerite];
-    while (CANDIDATES.length < 20) {
-      CANDIDATES.push(marguerite);
+    function imageFor(slug) {
+      // Fotos liegen als images/<slug>.webp; ohne eigenes Foto gilt das Default-Bild.
+      return "images/" + slug + ".webp";
     }
 
-    const cards = document.getElementById("cards");
-    for (const c of CANDIDATES) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML =
-        '<img class="portrait" src="' + c.photo + '" alt="Portrait ' + c.firstName + " " + c.lastName + '">' +
-        '<h2 class="name"' + (c.nameColor ? ' style="color:' + c.nameColor + '"' : "") + '><span>' + c.firstName + "</span><span>" + c.lastName + "</span></h2>" +
-        '<p class="subtitle"' + (c.subtitleColor ? ' style="color:' + c.subtitleColor + '"' : "") + ">" + c.subtitle.replace(/\n/g, "<br>") + "</p>";
-      cards.appendChild(card);
-    }
+    fetch("data/kandidaten.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const cards = document.getElementById("cards");
+        for (const k of data.kandidaten) {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML =
+            '<img class="portrait" src="' + imageFor(k.slug) + '" alt="Portrait ' + k.name + '"' +
+            ' onerror="this.onerror=null;this.src=\'' + DEFAULT_IMAGE + '\'">' +
+            '<h2 class="name"' + (k.highlighted ? ' style="color:#e6007e"' : "") + '><span>' + k.name.replace(/ /g, "</span><span>") + "</span></h2>" +
+            (k.description ? '<p class="subtitle">' + k.description + "</p>" : "");
+          cards.appendChild(card);
+        }
+      });
   </script>
 </body>
 </html>
