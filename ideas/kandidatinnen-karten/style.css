@@ -150,22 +150,24 @@ body {
   line-height: 1.02;
   letter-spacing: 0.02em;
   text-transform: none; /* Referenz-Look: «Für Luzern Stadt in den Kantonsrat» in Mixed Case */
-  -webkit-text-stroke: 2px #ffffff;
-  /* Von innen nach aussen: Füllung -> weisse Kontur -> schwarze Aussenlinie
-     (text-shadow ersetzt den shared Wert, darum hier komplett inkl. weissen Offsets) */
-  text-shadow:
-    2px 2px 0 #ffffff,
-    -2px 2px 0 #ffffff,
-    2px -2px 0 #ffffff,
-    -2px -2px 0 #ffffff,
-    3px 3px 0 #000000,
-    -3px 3px 0 #000000,
-    3px -3px 0 #000000,
-    -3px -3px 0 #000000,
-    3px 0 0 #000000,
-    -3px 0 0 #000000,
-    0 3px 0 #000000,
-    0 -3px 0 #000000;
+}
+
+/* Dicke, glatte Kontur: weiss gestrichener Text über einer schwarzen Kopie (attr(data-text)).
+   text-shadow-Ringe werden bei dieser Grösse zu ausgefranst, darum die Ghost-Ebene. */
+.election-heading span {
+  position: relative;
+  display: inline-block;
+  -webkit-text-stroke: 3px #ffffff;
+}
+
+.election-heading span::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: -1;
+  -webkit-text-stroke: 11px #000000;
 }
 
 @media (max-width: 900px) {

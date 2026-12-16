@@ -104,6 +104,8 @@
             heading.style.color = "#e6007e";
           }
           span.textContent = ELECTION_SLOGANS[election] || election;
+          // data-text für die schwarze Kontur-Ebene (CSS ::before mit attr(data-text))
+          span.setAttribute("data-text", ELECTION_SLOGANS[election] || election);
           heading.appendChild(span);
           section.appendChild(heading);
 
