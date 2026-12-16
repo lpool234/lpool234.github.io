@@ -1,0 +1,129 @@
+{
+  "_kommentar": "Manuelle Ergänzungen/Überschreibungen zu build_kandidaten.py. 'elections' ordnet Personen (Name wie in der Excel) einem Wahl-Organ zu; nicht zugeordnete Personen laufen unter lucerne_country_legislative. 'municipality' und 'popup' gelten pro Person (Key = Slug). 'extra' ist für Personen, die nicht in der Excel-Liste stehen. 'order' pinnt slugs innerhalb ihrer Gruppe an den Anfang.",
+  "highlighted": {
+    "maline-zimmermann": true
+  },
+  "elections": {
+    "lucerne_executive": [
+      "Maline Zimmermann"
+    ],
+    "lucerne_city_legislative": [
+      "Anouk Schindler Wright",
+      "Emma Berger",
+      "Flurin Koch",
+      "Gian Furrer",
+      "Gianna Weingart",
+      "Julian Gerber",
+      "Lian Aeschlimann",
+      "Marla Neidhart",
+      "Meret Siebenhaar",
+      "Nil Urben",
+      "Simine meyer",
+      "michelle"
+    ],
+    "lucerne_country_legislative": [
+      "Billie Maude Schweizer",
+      "Carla Brentini",
+      "Carmen Domeisen",
+      "Gian Gabriel",
+      "Leo Scherer",
+      "Léna Bucher",
+      "Marilu Egli",
+      "Noor Achermann",
+      "Samuel Asal",
+      "Sofia Grütter",
+      "Tessa Korevaar",
+      "Valiant"
+    ]
+  },
+  "municipality": {
+    "maline-zimmermann": "Horw",
+    "billie-maude-schweizer": "Beromünster",
+    "valiant": "Udligenswil",
+    "flurin-koch": "Dagmersellen",
+    "emma-berger": "Ruswil",
+    "carmen-domeisen": "Sursee",
+    "simine-meyer": "Rothenburg",
+    "gian-gabriel": "Willisau",
+    "lian-aeschlimann": "Rain",
+    "anouk-schindler-wright": "Sempach",
+    "leo-scherer": "Triengen",
+    "marilu-egli": "Emmen",
+    "noor-achermann": "Neuenkirch",
+    "nil-urben": "Schüpfheim",
+    "gian-furrer": "Meggen",
+    "marla-neidhart": "Perlen",
+    "samuel-asal": "Kriens",
+    "gianna-weingart": "Escholzmatt-Marbach",
+    "sofia-grutter": "Adligenswil",
+    "michelle": "Zell",
+    "tessa-korevaar": "Root",
+    "lena-bucher": "Buchrain",
+    "meret-siebenhaar": "Luzern",
+    "julian-gerber": "Ebikon",
+    "carla-brentini": "Entlebuch"
+  },
+  "popup": {
+    "maline-zimmermann": "Einwohnerrätin Horw",
+    "billie-maude-schweizer": "Schulpräsident*in Beromünster",
+    "valiant": "Gemeinderat*in Udligenswil",
+    "flurin-koch": "Einwohnerrat*in Dagmersellen",
+    "emma-berger": "Parteivorstand Ruswil",
+    "carmen-domeisen": "Schulpräsident*in Sursee",
+    "simine-meyer": "Schulpräsident*in Rothenburg",
+    "gian-gabriel": "Einwohnerrat*in Willisau",
+    "lian-aeschlimann": "Einwohnerrat*in Rain",
+    "anouk-schindler-wright": "Schulpräsident*in Sempach",
+    "leo-scherer": "Gemeinderat*in Triengen",
+    "marilu-egli": "Gemeinderat*in Emmen",
+    "noor-achermann": "Parteivorstand Neuenkirch",
+    "nil-urben": "Gemeinderat*in Schüpfheim",
+    "gian-furrer": "Schulpräsident*in Meggen",
+    "marla-neidhart": "Schulpräsident*in Perlen",
+    "samuel-asal": "Schulpräsident*in Kriens",
+    "gianna-weingart": "Gemeinderat*in Escholzmatt-Marbach",
+    "sofia-grutter": "Parteivorstand Adligenswil",
+    "michelle": "Gemeinderat*in Zell",
+    "tessa-korevaar": "Parteivorstand Root",
+    "lena-bucher": "Gemeinderat*in Buchrain",
+    "meret-siebenhaar": "Schulpräsident*in Luzern",
+    "julian-gerber": "Schulpräsident*in Ebikon",
+    "carla-brentini": "Einwohnerrat*in Entlebuch"
+  },
+  "description": {
+    "maline-zimmermann": "Kandidatin für die Junge Grüne Luzern",
+    "simine-meyer": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    "michelle": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+    "julian-gerber": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+    "samuel-asal": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
+    "lian-aeschlimann": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
+    "marla-neidhart": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet consectetur.",
+    "carla-brentini": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam.",
+    "meret-siebenhaar": "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.",
+    "gian-gabriel": "Et harum quidem rerum facilis est et expedita distinctio nam libero tempore.",
+    "tessa-korevaar": "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.",
+    "gian-furrer": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    "gianna-weingart": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+    "anouk-schindler-wright": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+    "billie-maude-schweizer": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
+    "leo-scherer": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
+    "noor-achermann": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet consectetur.",
+    "emma-berger": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam.",
+    "sofia-grutter": "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.",
+    "flurin-koch": "Et harum quidem rerum facilis est et expedita distinctio nam libero tempore.",
+    "valiant": "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.",
+    "lena-bucher": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    "nil-urben": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+    "carmen-domeisen": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+    "marilu-egli": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium."
+  },
+  "order": [
+    "maline-zimmermann"
+  ],
+  "extra": [
+    {
+      "name": "Maline Zimmermann",
+      "status": "zugesagt"
+    }
+  ]
+}

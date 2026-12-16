@@ -5,25 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ideen – Junge Grüne Luzern</title>
   <link rel="stylesheet" href="ideas/assets/style.css">
-  <style>
-    .section-title {
-      margin: 2.5rem 0 1rem;
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--green-dark);
-    }
-
-    .section-title:first-child {
-      margin-top: 0;
-    }
-
-    .divider {
-      border: none;
-      border-top: 2px solid var(--border);
-      margin: 2.5rem 0;
-    }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -56,8 +37,10 @@
 
   <script>
     // Register every idea here. The folder must contain an index.html.
+    // hidden: true lässt die Karte aus der Gallerie weg, die Seite bleibt per URL erreichbar.
     const IDEAS = [
       {
+        hidden: true,
         href: "ideas/kanton-karte/index.html",
         section: "jungegruene",
         title: "Kanton-Karte",
@@ -78,6 +61,7 @@
     ];
 
     for (const idea of IDEAS) {
+      if (idea.hidden) continue;
       const grid = document.getElementById("grid-" + idea.section) ||
         document.getElementById("grid-jungegruene");
       const card = document.createElement("a");
@@ -89,5 +73,9 @@
       grid.appendChild(card);
     }
   </script>
+
+<footer class="ai-note">
+  <p>Die Webseite wurde mithilfe von Mistral Vibe erstellt. Dabei wurden bestehende, von Menschen entwickelte Designs übernommen. Die Texte der Kandidat*innen wurden von Menschen geschrieben. Dieser Hinweis folgt den <a href="https://gruene.ch/ki-leitlinien" target="_blank" rel="noopener">Grünen KI-Leitlinien</a>.</p>
+</footer>
 </body>
 </html>

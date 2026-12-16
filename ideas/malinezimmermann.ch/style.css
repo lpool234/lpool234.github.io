@@ -429,3 +429,22 @@
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
   footer a { color: #cfe0b8; }
+
+/* --- KI-Hinweis (Grünen KI-Leitlinien) --- */
+.ai-note {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.ai-note p {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.ai-note a {
+  color: inherit;
+}
