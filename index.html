@@ -37,8 +37,10 @@
 
   <script>
     // Register every idea here. The folder must contain an index.html.
+    // hidden: true lässt die Karte aus der Gallerie weg, die Seite bleibt per URL erreichbar.
     const IDEAS = [
       {
+        hidden: true,
         href: "ideas/kanton-karte/index.html",
         section: "jungegruene",
         title: "Kanton-Karte",
@@ -59,6 +61,7 @@
     ];
 
     for (const idea of IDEAS) {
+      if (idea.hidden) continue;
       const grid = document.getElementById("grid-" + idea.section) ||
         document.getElementById("grid-jungegruene");
       const card = document.createElement("a");
