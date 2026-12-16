@@ -127,6 +127,16 @@ body {
   object-position: top center;
 }
 
+/* --- Gemeinsame Kontur-Schrift für Abschnitts-Titel und Kandidat*innen-Namen --- */
+.election-heading,
+.candidate-name {
+  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #8bc34a;
+  paint-order: stroke fill;
+}
+
 /* --- Wahl-Abschnitte: Überschrift pro Wahl-Organ, darunter die Karten --- */
 .election-section + .election-section {
   margin-top: 4.5rem;
@@ -138,15 +148,10 @@ body {
   align-items: center;
   text-align: center;
   margin-bottom: 2.5rem;
-  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
   font-size: 2.6rem;
-  font-weight: 800;
   line-height: 1.02;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #8bc34a;
   -webkit-text-stroke: 2px #ffffff;
-  paint-order: stroke fill;
   text-shadow:
     2px 2px 0 #ffffff,
     -2px 2px 0 #ffffff,
@@ -291,15 +296,11 @@ body {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
   font-size: 1.5rem;
-  font-weight: 800;
   line-height: 1.05;
-  text-transform: uppercase;
-  color: #8bc34a;
   -webkit-text-stroke: 1.2px #ffffff;
-  paint-order: stroke fill;
-  /* Von innen nach aussen: Füllung (grün/pink) -> weisse Kontur -> schwarze Aussenlinie */
+  /* Von innen nach aussen: Füllung (grün/pink) -> weisse Kontur -> schwarze Aussenlinie
+     (text-shadow ersetzt den shared Wert, darum hier komplett inkl. weissen Offsets) */
   text-shadow:
     2px 2px 0 #ffffff,
     -2px 2px 0 #ffffff,

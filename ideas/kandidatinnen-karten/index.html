@@ -50,6 +50,12 @@
       return "images/" + slug + ".webp";
     }
 
+    // JSON-Inhalte sind selbst generiert, aber escaper schaden nicht (z.B. & in Namen).
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
     /* Stern-Burst für das Hover-Popup (12 Zacken) */
     function starBurstPoints(spikes, outerR, innerR) {
       const pts = [];
@@ -70,7 +76,15 @@
         const groups = {};
         for (const election of ELECTION_ORDER) groups[election] = [];
         for (const k of data.candidates) {
-          (groups[k.candidateFor] || groups.lucerne_country_legislative).push(k);
+          const g = groups[k.candidateFor];
+          if (g) {
+            g.push(k);
+          } else {
+            // Nicht verstummen lassen: ein Tippfehler in candidateFor würde sonst unauffällig ins Default-Gruppe rutschen.
+            console.warn("Unbekanntes Wahl-Organ «" + k.candidateFor + "» bei " + k.name +
+              " – landet vorläufig bei lucerne_country_legislative.");
+            groups.lucerne_country_legislative.push(k);
+          }
         }
 
         for (const election of ELECTION_ORDER) {
@@ -94,23 +108,24 @@
 
           const cards = document.createElement("div");
           cards.className = "cards";
+          const burst = starBurstPoints(12, 88, 62); // identisch für alle Karten, darum einmal berechnen
 
           for (const k of members) {
             const color = k.highlighted ? "#e6007e" : "#8bc34a";
             const card = document.createElement("div");
             card.className = "card";
-            const burst = starBurstPoints(12, 88, 62);
+            const nameHtml = escapeHtml(k.name);
             card.innerHTML =
-              '<img class="portrait" src="' + imageFor(k.slug) + '" alt="Portrait ' + k.name + '"' +
+              '<img class="portrait" src="' + imageFor(k.slug) + '" alt="Portrait ' + nameHtml + '"' +
               ' onerror="this.onerror=null;this.src=\'' + DEFAULT_IMAGE + '\'">' +
               (k.popup
                 ? '<div class="popup" aria-hidden="true">' +
                   '<svg viewBox="0 0 180 180" focusable="false">' +
                   '<polygon points="' + burst + '" /></svg>' +
-                  '<span>' + k.popup + "</span></div>"
+                  '<span>' + escapeHtml(k.popup) + "</span></div>"
                 : "") +
-              '<h3 class="candidate-name"' + (k.highlighted ? ' style="color:' + color + '"' : "") + '><span>' + k.name.replace(/ /g, "</span><span>") + "</span></h3>" +
-              (k.description ? '<p class="subtitle">' + k.description + "</p>" : "");
+              '<h3 class="candidate-name"' + (k.highlighted ? ' style="color:' + color + '"' : "") + '><span>' + nameHtml.replace(/ /g, "</span><span>") + "</span></h3>" +
+              (k.description ? '<p class="subtitle">' + escapeHtml(k.description) + "</p>" : "");
             cards.appendChild(card);
           }
 
