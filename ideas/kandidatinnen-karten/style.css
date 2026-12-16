@@ -135,8 +135,8 @@ body {
 }
 
 .election-heading {
-  font-family: "Conduit ITC", "Segoe UI", sans-serif;
-  font-weight: 700;
+  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  font-weight: 400; /* Bowlby One SC hat nur ein Gewicht (Regular) */
 }
 
 .candidate-name {
