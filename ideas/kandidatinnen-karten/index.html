@@ -180,7 +180,6 @@
           map.appendChild(outline);
         }
 
-        const labels = [];
         for (const f of data.features) {
           const p = document.createElementNS(SVG_NS, "path");
           p.setAttribute("d", f.d);
@@ -196,7 +195,6 @@
           t.setAttribute("y", pos[1].toFixed(1));
           t.setAttribute("class", "gemeinde-label");
           t.textContent = f.name;
-          labels.push(t);
 
           const grow = (on) => {
             t.classList.toggle("big", on);
