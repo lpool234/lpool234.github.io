@@ -91,9 +91,12 @@ body {
 /* --- Popup-Karte (natives Popover) --- */
 .maline-card {
   position: fixed;
-  right: 16px;
-  bottom: 92px;
+  inset: 0;
+  margin: auto;
   width: min(340px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   border: 0;
   border-radius: 16px;
   padding: 1.25rem;
@@ -105,14 +108,14 @@ body {
 .maline-card:popover-open {
   /* sanftes Ein-/Ausblenden aus display:none */
   opacity: 1;
-  transform: translateY(0);
+  transform: scale(1);
   transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
 }
 
 @starting-style {
   .maline-card:popover-open {
     opacity: 0;
-    transform: translateY(8px);
+    transform: scale(0.92);
   }
 }
 
@@ -123,7 +126,7 @@ body {
 
 .maline-card:not(:popover-open) {
   opacity: 0;
-  transform: translateY(8px);
+  transform: scale(0.92);
 }
 
 .maline-head {
