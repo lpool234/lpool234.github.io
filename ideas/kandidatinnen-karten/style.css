@@ -128,7 +128,7 @@ body {
 /* --- Gemeinsame Kontur-Schrift für Abschnitts-Titel und Kandidat*innen-Namen --- */
 .election-heading,
 .candidate-name {
-  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  font-family: "Bowlby One", "Bowlby One SC", "Segoe UI", sans-serif;
   font-weight: 800;
   text-transform: uppercase;
   color: #8bc34a;
@@ -149,6 +149,7 @@ body {
   font-size: 2.6rem;
   line-height: 1.02;
   letter-spacing: 0.02em;
+  text-transform: none; /* Referenz-Look: «Für Luzern Stadt in den Kantonsrat» in Mixed Case */
   -webkit-text-stroke: 2px #ffffff;
   /* Von innen nach aussen: Füllung -> weisse Kontur -> schwarze Aussenlinie
      (text-shadow ersetzt den shared Wert, darum hier komplett inkl. weissen Offsets) */
@@ -280,6 +281,12 @@ body {
 @font-face {
   font-family: "Bowlby One SC";
   src: url("assets/Fonts/BowlbyOneSC-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bowlby One";
+  src: url("assets/Fonts/BowlbyOne-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
