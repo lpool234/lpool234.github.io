@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e91e8c 0%, #f0559f 55%, #f472b6 100%);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2f1a2e;
+}
+
+@font-face {
+  font-family: "Bowlby One SC";
+  src: url("../kandidatinnen-karten/assets/Fonts/BowlbyOneSC-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mada";
+  src: url("../kandidatinnen-karten/assets/Fonts/Mada-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+.stage {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.page-title {
+  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.page-subtitle {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.filler {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.filler p {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  line-height: 1.6;
+}
+
+/* --- Floating Action Button --- */
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab:hover,
+.fab:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.35);
+}
+
+.fab img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* --- Popup-Karte (natives Popover) --- */
+.maline-card {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  width: min(340px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: #ffffff;
+  color: #2f1a2e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.maline-card:popover-open {
+  /* sanftes Ein-/Ausblenden aus display:none */
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+}
+
+@starting-style {
+  .maline-card:popover-open {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.maline-card,
+.maline-card::backdrop {
+  transition: opacity 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+}
+
+.maline-card:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.maline-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #e91e8c;
+}
+
+.maline-name {
+  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #e91e8c;
+  line-height: 1.15;
+}
+
+.maline-role {
+  font-family: "Mada", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5a4a58;
+}
+
+.close {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #5a4a58;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+}
+
+.close:hover {
+  background: #f6e7f1;
+}
+
+.card-heading {
+  margin: 1.1rem 0 0.5rem;
+  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7cb342;
+}
+
+.facts {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.facts li {
+  background: #f6e7f1;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+.topics {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic {
+  background: #eaf4dd;
+  color: #3f6b1e;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+/* --- KI-Hinweis --- */
+.ai-note {
+  width: 100%;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.ai-note p {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.ai-note a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab,
+  .maline-card,
+  .maline-card::backdrop {
+    transition: none;
+  }
+}
