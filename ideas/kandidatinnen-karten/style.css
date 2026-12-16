@@ -161,11 +161,12 @@ body {
 }
 
 /* Dicke, glatte Kontur: weiss gestrichener Text über einer schwarzen Kopie (attr(data-text)).
-   text-shadow-Ringe werden bei dieser Grösse zu ausgefranst, darum die Ghost-Ebene. */
+   text-shadow-Ringe werden bei dieser Grösse zu ausgefranst, darum die Ghost-Ebene.
+   Weisse Bandbreite = stroke/2, schwarze Bandbreite = (black-white)/2. */
 .election-heading span {
   position: relative;
   display: inline-block;
-  -webkit-text-stroke: 3px #ffffff;
+  -webkit-text-stroke: 7px #ffffff;
 }
 
 .election-heading span::before {
@@ -175,7 +176,7 @@ body {
   right: 0;
   top: 0;
   z-index: -1;
-  -webkit-text-stroke: 11px #000000;
+  -webkit-text-stroke: 14px #000000;
 }
 
 @media (max-width: 900px) {
