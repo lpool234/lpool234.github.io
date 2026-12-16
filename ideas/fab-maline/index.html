@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAB: Maline Zimmermann – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <h1 class="page-title">Maline einfach immer dabei</h1>
+    <p class="page-subtitle">
+      Scrolle ruhig – der runde Button unten rechts bleibt stehen. Ein Tipp darauf
+      öffnet Fakten und Themen. Erneut tippen (oder Esc) schliesst ihn wieder.
+    </p>
+    <div class="filler">
+      <p>Abschnitt 1 – Platzhalter-Inhalt, damit man das Scrollen und den
+      feststehenden Button sehen kann.</p>
+      <p>Abschnitt 2 – Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <p>Abschnitt 3 – Sed ut perspiciatis unde omnis iste natus error sit.</p>
+      <p>Abschnitt 4 – At vero eos et accusamus et iusto odio dignissimos ducimus.</p>
+      <p>Abschnitt 5 – Neque porro quisquam est, qui dolorem ipsum quia dolor sit.</p>
+      <p>Abschnitt 6 – Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+      <p>Abschnitt 7 – Duis aute irure dolor in reprehenderit in voluptate velit.</p>
+      <p>Abschnitt 8 – Excepteur sint occaecat cupidatat non proident, sunt in culpa.</p>
+      <p>Abschnitt 9 – Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</p>
+      <p>Abschnitt 10 – Quis autem vel eum iure reprehenderit qui in ea voluptate.</p>
+      <p>Abschnitt 11 – Et harum quidem rerum facilis est et expedita distinctio.</p>
+      <p>Abschnitt 12 – Temporibus autem quibusdam et aut officiis debitis aut rerum.</p>
+      <p>Abschnitt 13 – Itaque earum rerum hic tenetur a sapiente delectus ut aut.</p>
+      <p>Abschnitt 14 – Nam libero tempore, cum soluta nobis est eligendi optio.</p>
+      <p>Abschnitt 15 – Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.</p>
+    </div>
+  </main>
+
+  <!-- Floating Action Button: rund, mit Foto, unten rechts fixiert.
+       Das Popup ist ein natives Popover – kein JavaScript nötig. -->
+  <button class="fab" id="maline-fab" popovertarget="maline-popover"
+          aria-label="Maline Zimmermann: Fakten und Themen anzeigen">
+    <img src="images/maline-zimmermann.webp" alt="" width="64" height="64">
+  </button>
+
+  <div class="maline-card" id="maline-popover" popover>
+    <header class="maline-head">
+      <img class="avatar" src="images/maline-zimmermann.webp" alt="" width="64" height="64">
+      <div>
+        <h2 class="maline-name">Maline Zimmermann</h2>
+        <p class="maline-role">Kandidatin für die Junge Grüne Luzern</p>
+      </div>
+      <button class="close" popovertarget="maline-popover" aria-label="Schliessen">×</button>
+    </header>
+
+    <h3 class="card-heading">Lorem ipsum</h3>
+    <ul class="facts">
+      <li>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit</strong></li>
+      <li>Sed ut perspiciatis unde <strong>omnis iste natus error</strong></li>
+      <li>At vero eos et accusamus <strong>et iusto odio dignissimos</strong></li>
+      <!-- Platzhalter: echte Fakten vom Team einfügen -->
+    </ul>
+
+    <h3 class="card-heading">Lorem ipsum</h3>
+    <ul class="topics">
+      <li class="topic">Lorem</li>
+      <li class="topic">Ipsum</li>
+      <li class="topic">Dolor</li>
+      <li class="topic">Sit amet</li>
+      <!-- Platzhalter: echte Themen vom Team einfügen -->
+    </ul>
+  </div>
+
+  <footer class="ai-note">
+    <p>Die Webseite wurde mithilfe von Mistral Vibe erstellt. Dabei wurden bestehende, von Menschen entwickelte Designs übernommen. Die Texte der Kandidat*innen wurden von Menschen geschrieben. Dieser Hinweis folgt den <a href="https://gruene.ch/ki-leitlinien" target="_blank" rel="noopener">Grünen KI-Leitlinien</a>.</p>
+  </footer>
+</body>
+</html>
