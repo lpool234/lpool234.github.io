@@ -14,7 +14,8 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" id="tab-kandidaten" role="tab"
               aria-selected="true" aria-controls="panel-kandidaten">Kandidat*innen</button>
-      <button class="tab" id="tab-karte" role="tab"
+      <!-- Ausgeblendet: Karte Luzern. Zum Wiederanzeigen hidden entfernen. -->
+      <button class="tab" id="tab-karte" role="tab" hidden
               aria-selected="false" aria-controls="panel-karte">Karte Luzern</button>
     </nav>
 
@@ -136,6 +137,8 @@
       });
 
     /* ---------- Tab 2: Karte Luzern (einmalig von der API geholt, persistiert in assets) ---------- */
+    // Nur laden, wenn der Tab nicht ausgeblendet ist.
+    if (!document.getElementById("tab-karte").hidden) {
 
     fetch("assets/gemeinden-lu.json", { cache: "no-store" })
       .then((res) => res.json())
@@ -234,6 +237,8 @@
         document.getElementById("lu-status").textContent =
           "Karte konnte nicht geladen werden (assets/gemeinden-lu.json fehlt – tools/fetch_lu_gemeinden.py ausführen).";
       });
+
+    }
 
     /* ---------- Hintergrund: Grün bei der Exekutive, Pink bei den Legislative-Blöcken ---------- */
 
