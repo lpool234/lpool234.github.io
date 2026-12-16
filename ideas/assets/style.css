@@ -163,3 +163,22 @@ body {
   border-top: 2px solid var(--border);
   margin: 2.5rem 0;
 }
+
+/* --- KI-Hinweis (Grünen KI-Leitlinien) --- */
+.ai-note {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.ai-note p {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.ai-note a {
+  color: inherit;
+}
