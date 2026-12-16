@@ -318,6 +318,7 @@ body {
 
 /* --- KI-Hinweis (Grünen KI-Leitlinien) --- */
 .ai-note {
+  width: 100%; /* erzwingt im flex-zentrierten body eine eigene Zeile unter dem Inhalt */
   margin-top: 3rem;
   text-align: center;
 }
