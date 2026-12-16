@@ -118,9 +118,13 @@
             const color = k.highlighted ? "#e6007e" : "#8bc34a";
             const card = document.createElement("div");
             card.className = "card";
-            const nameHtml = escapeHtml(k.name);
+            // Pro Wort ein span, mit data-text für die schwarze Kontur-Ebene (CSS ::before)
+            const nameSpans = k.name.split(" ").map((w) => {
+              const e = escapeHtml(w);
+              return '<span data-text="' + e + '">' + e + "</span>";
+            }).join("");
             card.innerHTML =
-              '<img class="portrait" src="' + imageFor(k.slug) + '" alt="Portrait ' + nameHtml + '"' +
+              '<img class="portrait" src="' + imageFor(k.slug) + '" alt="Portrait ' + escapeHtml(k.name) + '"' +
               ' onerror="this.onerror=null;this.src=\'' + DEFAULT_IMAGE + '\'">' +
               (k.popup
                 ? '<div class="popup" aria-hidden="true">' +
@@ -128,7 +132,7 @@
                   '<polygon points="' + burst + '" /></svg>' +
                   '<span>' + escapeHtml(k.popup) + "</span></div>"
                 : "") +
-              '<h3 class="candidate-name"' + (k.highlighted ? ' style="color:' + color + '"' : "") + '><span>' + nameHtml.replace(/ /g, "</span><span>") + "</span></h3>" +
+              '<h3 class="candidate-name"' + (k.highlighted ? ' style="color:' + color + '"' : "") + ">" + nameSpans + "</h3>" +
               (k.description ? '<p class="subtitle">' + escapeHtml(k.description) + "</p>" : "");
             cards.appendChild(card);
           }
