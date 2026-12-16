@@ -1,188 +1,230 @@
 {
-  "stand": "2027Kandidaten.xlsx",
-  "count": 25,
-  "elections": {
-    "lucerne-executive": [
-      "Maline Zimmermann"
-    ],
-    "lucerne-city-legislative": [],
-    "lucerne-country-legislative": [
-      "Billie Maude Schweizer",
-      "Valiant",
-      "Flurin Koch",
-      "Emma Berger",
-      "Carmen Domeisen",
-      "Simine meyer",
-      "Gian Gabriel",
-      "Lian Aeschlimann",
-      "Anouk Schindler Wright",
-      "Leo Scherer",
-      "Marilu Egli",
-      "Noor Achermann",
-      "Nil Urben",
-      "Gian Furrer",
-      "Marla Neidhart",
-      "Samuel Asal",
-      "Gianna Weingart",
-      "Sofia Grütter",
-      "michelle",
-      "Tessa Korevaar",
-      "Léna Bucher",
-      "Meret Siebenhaar",
-      "Julian Gerber",
-      "Carla Brentini"
-    ]
-  },
-  "kandidaten": [
+  "source": "2027Kandidaten.xlsx",
+  "candidates": [
     {
       "name": "Maline Zimmermann",
       "slug": "maline-zimmermann",
       "highlighted": true,
-      "description": "Kandidatin für die Junge Grüne Luzern"
+      "description": "Kandidatin für die Junge Grüne Luzern",
+      "municipality": "Horw",
+      "popup": "Einwohnerrätin Horw",
+      "candidateFor": "lucerne_executive"
     },
     {
       "name": "Billie Maude Schweizer",
       "slug": "billie-maude-schweizer",
       "highlighted": false,
-      "description": ""
+      "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
+      "municipality": "Beromünster",
+      "popup": "Schulpräsident*in Beromünster",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Valiant",
       "slug": "valiant",
       "highlighted": false,
-      "description": ""
+      "description": "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.",
+      "municipality": "Udligenswil",
+      "popup": "Gemeinderat*in Udligenswil",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Flurin Koch",
       "slug": "flurin-koch",
       "highlighted": false,
-      "description": ""
+      "description": "Et harum quidem rerum facilis est et expedita distinctio nam libero tempore.",
+      "municipality": "Dagmersellen",
+      "popup": "Einwohnerrat*in Dagmersellen",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Emma Berger",
       "slug": "emma-berger",
       "highlighted": false,
-      "description": ""
+      "description": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam.",
+      "municipality": "Ruswil",
+      "popup": "Parteivorstand Ruswil",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Carmen Domeisen",
       "slug": "carmen-domeisen",
       "highlighted": false,
-      "description": ""
+      "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+      "municipality": "Sursee",
+      "popup": "Schulpräsident*in Sursee",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Simine meyer",
       "slug": "simine-meyer",
       "highlighted": false,
-      "description": ""
+      "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      "municipality": "Rothenburg",
+      "popup": "Schulpräsident*in Rothenburg",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Gian Gabriel",
       "slug": "gian-gabriel",
       "highlighted": false,
-      "description": ""
+      "description": "Et harum quidem rerum facilis est et expedita distinctio nam libero tempore.",
+      "municipality": "Willisau",
+      "popup": "Einwohnerrat*in Willisau",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Lian Aeschlimann",
       "slug": "lian-aeschlimann",
       "highlighted": false,
-      "description": ""
+      "description": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
+      "municipality": "Rain",
+      "popup": "Einwohnerrat*in Rain",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Anouk Schindler Wright",
       "slug": "anouk-schindler-wright",
       "highlighted": false,
-      "description": ""
+      "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+      "municipality": "Sempach",
+      "popup": "Schulpräsident*in Sempach",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Leo Scherer",
       "slug": "leo-scherer",
       "highlighted": false,
-      "description": ""
+      "description": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
+      "municipality": "Triengen",
+      "popup": "Gemeinderat*in Triengen",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Marilu Egli",
       "slug": "marilu-egli",
       "highlighted": false,
-      "description": ""
+      "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
+      "municipality": "Emmen",
+      "popup": "Gemeinderat*in Emmen",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Noor Achermann",
       "slug": "noor-achermann",
       "highlighted": false,
-      "description": ""
+      "description": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet consectetur.",
+      "municipality": "Neuenkirch",
+      "popup": "Parteivorstand Neuenkirch",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Nil Urben",
       "slug": "nil-urben",
       "highlighted": false,
-      "description": ""
+      "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+      "municipality": "Schüpfheim",
+      "popup": "Gemeinderat*in Schüpfheim",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Gian Furrer",
       "slug": "gian-furrer",
       "highlighted": false,
-      "description": ""
+      "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      "municipality": "Meggen",
+      "popup": "Schulpräsident*in Meggen",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Marla Neidhart",
       "slug": "marla-neidhart",
       "highlighted": false,
-      "description": ""
+      "description": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet consectetur.",
+      "municipality": "Perlen",
+      "popup": "Schulpräsident*in Perlen",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Samuel Asal",
       "slug": "samuel-asal",
       "highlighted": false,
-      "description": ""
+      "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
+      "municipality": "Kriens",
+      "popup": "Schulpräsident*in Kriens",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Gianna Weingart",
       "slug": "gianna-weingart",
       "highlighted": false,
-      "description": ""
+      "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+      "municipality": "Escholzmatt-Marbach",
+      "popup": "Gemeinderat*in Escholzmatt-Marbach",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Sofia Grütter",
       "slug": "sofia-grutter",
       "highlighted": false,
-      "description": ""
+      "description": "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.",
+      "municipality": "Adligenswil",
+      "popup": "Parteivorstand Adligenswil",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "michelle",
       "slug": "michelle",
       "highlighted": false,
-      "description": ""
+      "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+      "municipality": "Zell",
+      "popup": "Gemeinderat*in Zell",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Tessa Korevaar",
       "slug": "tessa-korevaar",
       "highlighted": false,
-      "description": ""
+      "description": "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.",
+      "municipality": "Root",
+      "popup": "Parteivorstand Root",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Léna Bucher",
       "slug": "lena-bucher",
       "highlighted": false,
-      "description": ""
+      "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      "municipality": "Buchrain",
+      "popup": "Gemeinderat*in Buchrain",
+      "candidateFor": "lucerne_country_legislative"
     },
     {
       "name": "Meret Siebenhaar",
       "slug": "meret-siebenhaar",
       "highlighted": false,
-      "description": ""
+      "description": "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.",
+      "municipality": "Luzern",
+      "popup": "Schulpräsident*in Luzern",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Julian Gerber",
       "slug": "julian-gerber",
       "highlighted": false,
-      "description": ""
+      "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+      "municipality": "Ebikon",
+      "popup": "Schulpräsident*in Ebikon",
+      "candidateFor": "lucerne_city_legislative"
     },
     {
       "name": "Carla Brentini",
       "slug": "carla-brentini",
       "highlighted": false,
-      "description": ""
+      "description": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam.",
+      "municipality": "Entlebuch",
+      "popup": "Einwohnerrat*in Entlebuch",
+      "candidateFor": "lucerne_country_legislative"
     }
   ]
 }

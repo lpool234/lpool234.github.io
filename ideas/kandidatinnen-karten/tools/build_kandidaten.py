@@ -20,13 +20,9 @@ XLSX = BASE / "assets" / "2027Kandidaten.xlsx"
 OUT = BASE / "data" / "kandidaten.json"
 OVERRIDES = BASE / "data" / "overrides.json"
 
-# Wahl-Organe mit Anzeige-Text auf der Karte (Reihenfolge = Anzeigereihenfolge)
-ELECTIONS = {
-    "lucerne-executive": "In den Regierungsrat",
-    "lucerne-city-legislative": "Für Luzern Stadt in den Kantonsrat",
-    "lucerne-country-legislative": "Für Luzern Land in den Kantonsrat",
-}
-DEFAULT_ELECTION = "lucerne-country-legislative"
+# Wahl-Organe (Reihenfolge = Anzeigereihenfolge auf der Seite)
+ELECTIONS = ["lucerne_executive", "lucerne_city_legislative", "lucerne_country_legislative"]
+DEFAULT_ELECTION = "lucerne_country_legislative"
 
 
 def slugify(name: str) -> str:
@@ -56,6 +52,8 @@ def main() -> None:
     overrides = load_overrides()
     highlighted = overrides.get("highlighted", {})
     descriptions = overrides.get("description", {})
+    municipalities = overrides.get("municipality", {})
+    popups = overrides.get("popup", {})
     election_groups = overrides.get("elections", {})
     order = overrides.get("order", [])
 
@@ -82,6 +80,8 @@ def main() -> None:
             "slug": slug,
             "highlighted": bool(highlighted.get(slug, False)),
             "description": descriptions.get(slug, ""),
+            "municipality": municipalities.get(slug, ""),
+            "popup": popups.get(slug, ""),
         })
 
     for row in re.findall(r"<row[^>]*>(.*?)</row>", sheet, re.S):
@@ -107,35 +107,31 @@ def main() -> None:
 
     kandidaten.sort(key=rank)
 
-    # Wahl-Gruppen: slug -> Liste von Namen. Nicht zugeordnete Personen landen
-    # unter DEFAULT_ELECTION. Namen in overrides, die niemandem entsprechen, sind ein Fehler.
-    by_slug = {k["slug"]: k["name"] for k in kandidaten}
-    assigned = set()
-    elections_out = {}
+    # Wahl-Zuordnung: slug -> Wahl-Organ. Nicht zugeordnete Personen laufen unter
+    # DEFAULT_ELECTION. Namen in overrides, die niemandem entsprechen, sind ein Fehler.
+    by_slug = {k["slug"] for k in kandidaten}
+    election_of = {}
     for election in ELECTIONS:
-        names = []
         for entry in election_groups.get(election, []):
             slug = slugify(entry)
             if slug not in by_slug:
                 raise SystemExit(f"«{entry}» (elections/{election}) ist keine zugesagte Kandidatin "
                                  "und fehlt auch in overrides/extra.")
-            if slug in assigned:
+            if slug in election_of:
                 raise SystemExit(f"«{entry}» ist mehreren Wahl-Organen zugeordnet.")
-            assigned.add(slug)
-            names.append(by_slug[slug])
-        elections_out[election] = names
+            election_of[slug] = election
     for k in kandidaten:
-        if k["slug"] not in assigned:
-            elections_out[DEFAULT_ELECTION].append(k["name"])
+        k["candidateFor"] = election_of.get(k["slug"], DEFAULT_ELECTION)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
-        json.dumps({"stand": "2027Kandidaten.xlsx", "count": len(kandidaten),
-                    "elections": elections_out, "kandidaten": kandidaten},
+        json.dumps({"source": "2027Kandidaten.xlsx", "candidates": kandidaten},
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    summary = ", ".join(f"{e}: {len(n)}" for e, n in elections_out.items())
+    summary = ", ".join(
+        f"{e}: {sum(1 for k in kandidaten if k['candidateFor'] == e)}" for e in ELECTIONS
+    )
     print(f"{len(kandidaten)} Kandidat*innen -> {OUT} ({summary})")
 
 
