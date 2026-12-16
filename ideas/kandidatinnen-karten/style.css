@@ -128,11 +128,18 @@ body {
 /* --- Gemeinsame Kontur-Schrift für Abschnitts-Titel und Kandidat*innen-Namen --- */
 .election-heading,
 .candidate-name {
-  font-family: "Bowlby One", "Bowlby One SC", "Segoe UI", sans-serif;
   font-weight: 800;
   text-transform: uppercase;
   color: #8bc34a;
   paint-order: stroke fill;
+}
+
+.election-heading {
+  font-family: "Magical Inks", "Bowlby One SC", "Segoe UI", sans-serif;
+}
+
+.candidate-name {
+  font-family: "Bowlby One SC", "Segoe UI", sans-serif;
 }
 
 /* --- Wahl-Abschnitte: Überschrift pro Wahl-Organ, darunter die Karten --- */
@@ -287,8 +294,8 @@ body {
 }
 
 @font-face {
-  font-family: "Bowlby One";
-  src: url("assets/Fonts/BowlbyOne-Regular.ttf") format("truetype");
+  font-family: "Magical Inks";
+  src: url("assets/Fonts/Magical Inks.otf") format("opentype");
   font-display: swap;
 }
 
