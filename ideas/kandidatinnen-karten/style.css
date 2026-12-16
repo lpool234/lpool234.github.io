@@ -8,9 +8,7 @@ body {
   min-height: 100vh;
   background: #e91e8c; /* Fallback, bis die Ebenen greifen */
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* Kein flex: der Inhalt (.stage) ist volle Breite, Abschnitte/Karten zentrieren sich selbst */
 }
 
 /* --- Hintergrund-Ebenen (Crossfade per Scroll) --- */
