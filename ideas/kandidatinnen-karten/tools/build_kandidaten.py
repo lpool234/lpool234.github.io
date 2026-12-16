@@ -20,6 +20,14 @@ XLSX = BASE / "assets" / "2027Kandidaten.xlsx"
 OUT = BASE / "data" / "kandidaten.json"
 OVERRIDES = BASE / "data" / "overrides.json"
 
+# Wahl-Organe mit Anzeige-Text auf der Karte
+ELECTIONS = {
+    "lucerne-city_legislative": "Für Luzern Stadt in den Kantonsrat",
+    "lucerne-country_legislative": "Für Luzern Land in den Kantonsrat",
+    "lucerne_executive": "In den Regierungsrat",
+}
+DEFAULT_ELECTION = "lucerne-country_legislative"
+
 
 def slugify(name: str) -> str:
     """Dateisicherer Slug für spätere Bildzuordnung, z.B. 'billie-maude-schweizer'."""
@@ -48,6 +56,7 @@ def main() -> None:
     overrides = load_overrides()
     highlighted = overrides.get("highlighted", {})
     descriptions = overrides.get("description", {})
+    elections = overrides.get("election", {})
     order = overrides.get("order", [])
 
     def rank(k: dict) -> int:
@@ -63,11 +72,16 @@ def main() -> None:
             return
         seen.add(name.lower())
         slug = slugify(name)
+        election = elections.get(slug, DEFAULT_ELECTION)
+        if election not in ELECTIONS:
+            raise SystemExit(f"Unbekanntes Wahl-Organ «{election}» für {name} "
+                             f"(erlaubt: {', '.join(ELECTIONS)})")
         kandidaten.append({
             "name": name,
             "slug": slug,
             "highlighted": bool(highlighted.get(slug, False)),
             "description": descriptions.get(slug, ""),
+            "election": election,
         })
 
     for row in re.findall(r"<row[^>]*>(.*?)</row>", sheet, re.S):

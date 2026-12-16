@@ -33,6 +33,13 @@
   <script>
     const DEFAULT_IMAGE = "images/default.png";
 
+    // Wahl-Organ -> Anzeige-Text (muss zu tools/build_kandidaten.py passen)
+    const ELECTION_SLOGANS = {
+      "lucerne-city_legislative": "Für Luzern Stadt in den Kantonsrat",
+      "lucerne-country_legislative": "Für Luzern Land in den Kantonsrat",
+      "lucerne_executive": "In den Regierungsrat"
+    };
+
     function imageFor(slug) {
       // Fotos liegen als images/<slug>.webp; ohne eigenes Foto gilt das Default-Bild.
       return "images/" + slug + ".webp";
@@ -45,12 +52,15 @@
       .then((data) => {
         const cards = document.getElementById("cards");
         for (const k of data.kandidaten) {
+          const color = k.highlighted ? "#e6007e" : "#8bc34a";
+          const slogan = ELECTION_SLOGANS[k.election] || "";
           const card = document.createElement("div");
           card.className = "card";
           card.innerHTML =
             '<img class="portrait" src="' + imageFor(k.slug) + '" alt="Portrait ' + k.name + '"' +
             ' onerror="this.onerror=null;this.src=\'' + DEFAULT_IMAGE + '\'">' +
-            '<h2 class="name"' + (k.highlighted ? ' style="color:#e6007e"' : "") + '><span>' + k.name.replace(/ /g, "</span><span>") + "</span></h2>" +
+            (slogan ? '<h2 class="name" style="color:' + color + '"><span>' + slogan + "</span></h2>" : "") +
+            '<h3 class="candidate-name"' + (k.highlighted ? ' style="color:' + color + '"' : "") + '><span>' + k.name.replace(/ /g, "</span><span>") + "</span></h3>" +
             (k.description ? '<p class="subtitle">' + k.description + "</p>" : "");
           cards.appendChild(card);
         }

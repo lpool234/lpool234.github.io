@@ -6,151 +6,176 @@
       "name": "Maline Zimmermann",
       "slug": "maline-zimmermann",
       "highlighted": true,
-      "description": "Kandidatin für die Junge Grüne Luzern"
+      "description": "Kandidatin für die Junge Grüne Luzern",
+      "election": "lucerne_executive"
     },
     {
       "name": "Billie Maude Schweizer",
       "slug": "billie-maude-schweizer",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Valiant",
       "slug": "valiant",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Flurin Koch",
       "slug": "flurin-koch",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Emma Berger",
       "slug": "emma-berger",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Carmen Domeisen",
       "slug": "carmen-domeisen",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Simine meyer",
       "slug": "simine-meyer",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Gian Gabriel",
       "slug": "gian-gabriel",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Lian Aeschlimann",
       "slug": "lian-aeschlimann",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Anouk Schindler Wright",
       "slug": "anouk-schindler-wright",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Leo Scherer",
       "slug": "leo-scherer",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Marilu Egli",
       "slug": "marilu-egli",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Noor Achermann",
       "slug": "noor-achermann",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Nil Urben",
       "slug": "nil-urben",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Gian Furrer",
       "slug": "gian-furrer",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Marla Neidhart",
       "slug": "marla-neidhart",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Samuel Asal",
       "slug": "samuel-asal",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Gianna Weingart",
       "slug": "gianna-weingart",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Sofia Grütter",
       "slug": "sofia-grutter",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "michelle",
       "slug": "michelle",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Tessa Korevaar",
       "slug": "tessa-korevaar",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Léna Bucher",
       "slug": "lena-bucher",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Meret Siebenhaar",
       "slug": "meret-siebenhaar",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Julian Gerber",
       "slug": "julian-gerber",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     },
     {
       "name": "Carla Brentini",
       "slug": "carla-brentini",
       "highlighted": false,
-      "description": ""
+      "description": "",
+      "election": "lucerne-country_legislative"
     }
   ]
 }
