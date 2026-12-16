@@ -1,17 +1,19 @@
 {
-  "_kommentar": "Manuelle Ergänzungen/Überschreibungen zu build_kandidaten.py. Schlüssel ist der slug der Person. 'extra' ist für Personen, die nicht in der Excel-Liste stehen. 'order' pinnt slugs an den Anfang, in dieser Reihenfolge.",
-  "order": [
-    "maline-zimmermann"
-  ],
+  "_kommentar": "Manuelle Ergänzungen/Überschreibungen zu build_kandidaten.py. 'elections' ordnet Personen (Name wie in der Excel) einem Wahl-Organ zu; nicht zugeordnete Personen laufen unter lucerne-country-legislative. 'extra' ist für Personen, die nicht in der Excel-Liste stehen. 'order' pinnt slugs innerhalb ihrer Gruppe an den Anfang.",
   "highlighted": {
     "maline-zimmermann": true
   },
-  "election": {
-    "maline-zimmermann": "lucerne_executive"
+  "elections": {
+    "lucerne-executive": ["Maline Zimmermann"],
+    "lucerne-city-legislative": [],
+    "lucerne-country-legislative": []
   },
   "description": {
     "maline-zimmermann": "Kandidatin für die Junge Grüne Luzern"
   },
+  "order": [
+    "maline-zimmermann"
+  ],
   "extra": [
     {
       "name": "Maline Zimmermann",
