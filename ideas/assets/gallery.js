@@ -23,8 +23,7 @@ const IDEAS = [
   {
     href: "ideas/lu-header-footer/index.html",
     section: "jungegruene",
-    title: "Header/Footer jungegruene.ch-Stil",
-    description: "Fallback ohne CMS: Header und Footer im Look von jungegruene.ch/lu, Navigation verlinkt auf die echte Seite."
+    title: "Design einer möglichen Integration in Webseite"
   },
   {
     href: "ideas/malinezimmermann.ch/index.html",
@@ -43,8 +42,11 @@ for (const idea of IDEAS) {
   card.href = idea.href;
   const title = document.createElement("h3");
   title.textContent = idea.title;
-  const description = document.createElement("p");
-  description.textContent = idea.description;
-  card.append(title, description);
+  card.appendChild(title);
+  if (idea.description) {
+    const description = document.createElement("p");
+    description.textContent = idea.description;
+    card.appendChild(description);
+  }
   grid.appendChild(card);
 }
