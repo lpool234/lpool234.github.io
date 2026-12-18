@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wahlen – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       Wahlen-Seite: gleicher Header/Footer wie index.html (jungegruene.ch-Stil).
+       Inhalt: zwei Buttons zu Maline Zimmermann und den Kandidat*innen-Karten.
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="https://jungegruene.ch/lu/" title="Homepage">
+        <img src="assets/logo-green-de.svg" alt="Logo Junge Grüne Luzern">
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main">
+        <a class="nav-link" href="https://jungegruene.ch/lu/luzern">Luzern</a>
+        <a class="nav-link nav-link-active" href="wahlen.html">Wahlen</a>
+
+        <div class="nav-item">
+          <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-controls="flyout-personen">Personen</button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-controls="flyout-aktuelles">Aktuelles</button>
+        </div>
+
+        <a class="nav-link" href="https://jungegruene.ch/lu/100er-club">Spenden</a>
+        <a class="nav-link" href="https://jungegruene.ch/lu/kontakt">Kontakt</a>
+      </nav>
+
+      <a class="cta" href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitmachen</a>
+    </div>
+
+    <!-- Desktop-Flyout: Personen (vollbreite Leiste unter dem Header) -->
+    <div class="flyout" id="flyout-personen" hidden>
+      <a href="https://jungegruene.ch/lu/ueber-uns/co-praesidium">Co-Präsidium</a>
+      <a href="https://jungegruene.ch/lu/vorstand">Vorstand</a>
+      <a href="https://jungegruene.ch/lu/parlamentarierinnen">Parlamentarier*innen</a>
+      <a href="https://jungegruene.ch/lu/ueber-uns/statuten">Statuten</a>
+    </div>
+
+    <!-- Desktop-Flyout: Aktuelles (vollbreite Leiste unter dem Header) -->
+    <div class="flyout" id="flyout-aktuelles" hidden>
+      <a href="https://jungegruene.ch/lu/aktuelles/agenda">Agenda</a>
+      <a href="https://jungegruene.ch/lu/parolen">Parolen</a>
+      <a href="https://jungegruene.ch/lu/blog">Blog</a>
+      <a href="https://jungegruene.ch/lu/medienmitteilungen">Medienmitteilungen</a>
+    </div>
+  </header>
+
+  <main class="demo-content wahlen-content">
+    <h1>Wahlen</h1>
+    <div class="wahlen-buttons">
+      <a class="wahlen-button" href="../malinezimmermann.ch/">
+        <strong>Maline Zimmermann</strong>
+        <span>Kandidatin für die Junge Grüne Luzern</span>
+      </a>
+      <a class="wahlen-button" href="../kandidatinnen-karten/">
+        <strong>Kandidat*innen-Karten</strong>
+        <span>Alle Kandidat*innen im Überblick</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <h2 class="visually-hidden">Footer</h2>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3>Junge Grüne Kanton Luzern</h3>
+            <p>sekretariat@jungegrueneluzern.ch</p>
+            <p>Brüggligasse 9<br>6004 Luzern</p>
+            <p>IBAN CH24 0839 0038 5598 1000 5</p>
+          </div>
+          <div class="footer-col">
+            <h3>Rechtliches</h3>
+            <ul>
+              <li><a href="https://jungegruene.ch/impressum">Impressum</a></li>
+              <li><a href="https://jungegruene.ch/datenschutz">Datenschutz</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Engagiere dich</h3>
+            <ul>
+              <li><a href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitglied werden</a></li>
+              <li><a href="https://jungegruene.ch/ueber-uns/mitmachen/spenden">Spenden</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© Junge Grüne</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Desktop-Flyouts: Panel tauschen, nur eines offen zugleich (wie im Original).
+    var toggles = document.querySelectorAll('.nav-toggle');
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasOpen = !panel.hidden;
+        // Alle Flyouts schliessen
+        document.querySelectorAll('.flyout').forEach(function (p) { p.hidden = true; });
+        toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+        if (!wasOpen) {
+          panel.hidden = false;
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Klick ausserhalb schliesst Flyouts
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.flyout') || event.target.closest('.nav-toggle')) return;
+      document.querySelectorAll('.flyout').forEach(function (p) { p.hidden = true; });
+      toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+    });
+  </script>
+</body>
+</html>
