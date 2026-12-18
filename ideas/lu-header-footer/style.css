@@ -299,32 +299,14 @@ body {
 }
 
 /* Eingebettete Kandidat*innen-Karten auf der Wahlen-Seite */
-.wahlen-sides[hidden],
-.kandidaten-view[hidden],
-.kandidaten-back[hidden] {
+.wahlen-content[hidden],
+.kandidaten-view[hidden] {
   display: none;
-}
-
-.kandidaten-back {
-  display: block;
-  margin: 0 auto 1rem;
-  padding: 0.5rem 1rem;
-  background: var(--magenta);
-  color: #ffffff;
-  border: 1px solid var(--magenta);
-  border-radius: 0.375rem;
-  font: inherit;
-  cursor: pointer;
-}
-
-.kandidaten-back:hover {
-  background: #ffffff;
-  color: var(--magenta);
 }
 
 .kandidaten-view {
   width: 100%;
-  height: 80vh;
+  height: calc(100vh - var(--header-height));
   border: 0;
   background: #ffffff;
 }

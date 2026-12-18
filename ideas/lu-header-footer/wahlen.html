@@ -53,7 +53,7 @@
     </div>
   </header>
 
-  <main class="demo-content wahlen-content">
+  <main class="demo-content wahlen-content" id="wahlen-content">
     <div class="wahlen-sides">
       <a class="wahlen-side" href="../malinezimmermann.ch/">
         <img src="images/DSC_8479.webp" alt="">
@@ -64,9 +64,8 @@
         <span class="wahlen-side-label">Junge Grüne in den Kantonsrat</span>
       </a>
     </div>
-    <button class="kandidaten-back" id="kandidaten-back" type="button" hidden>Zurück zu Wahlen</button>
-    <iframe class="kandidaten-view" id="kandidaten-view" data-src="../kandidatinnen-karten/" title="Kandidat*innen-Karten" hidden></iframe>
   </main>
+  <iframe class="kandidaten-view" id="kandidaten-view" data-src="../kandidatinnen-karten/" title="Kandidat*innen-Karten" hidden></iframe>
 
   <footer class="site-footer">
     <h2 class="visually-hidden">Footer</h2>
@@ -125,27 +124,18 @@
       toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
     });
 
-    // Kantonsrat: Kandidat*innen-Karten innerhalb der Wahlen-Seite einbetten.
-    var sides = document.querySelector('.wahlen-sides');
+    // Kantonsrat: Kandidat*innen-Karten vollbreit innerhalb der Wahlen-Seite einbetten.
+    var wahlenContent = document.getElementById('wahlen-content');
     var kantonsratLink = document.getElementById('kantonsrat-link');
     var kandidatenView = document.getElementById('kandidaten-view');
-    var kandidatenBack = document.getElementById('kandidaten-back');
 
     kantonsratLink.addEventListener('click', function (event) {
       event.preventDefault();
       if (!kandidatenView.getAttribute('src')) {
         kandidatenView.setAttribute('src', kandidatenView.getAttribute('data-src'));
       }
-      sides.hidden = true;
-      kandidatenBack.hidden = false;
+      wahlenContent.hidden = true;
       kandidatenView.hidden = false;
-      window.scrollTo(0, 0);
-    });
-
-    kandidatenBack.addEventListener('click', function () {
-      kandidatenView.hidden = true;
-      kandidatenBack.hidden = true;
-      sides.hidden = false;
       window.scrollTo(0, 0);
     });
   </script>
