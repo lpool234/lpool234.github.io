@@ -145,6 +145,12 @@ body {
   outline-offset: 2px;
 }
 
+/* Wrapper für Flyout-Trigger: als Flex füllt der innere Link die Balkenhöhe,
+   sonst sitzt er zu hoch (Welle in der Navigation) */
+.nav-item {
+  display: flex;
+}
+
 /* Mitmachen-CTA rechts: magenta, rounded-md, Hover invertiert */
 .cta {
   display: inline-flex;
