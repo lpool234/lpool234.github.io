@@ -256,14 +256,15 @@ body {
   gap: 2rem;
 }
 
+/* Ab sm: linke zwei Drittel tragen die drei Inhaltsspalten (wie im Original,
+   das rechte Drittel bliebe fuer die auskommentierten Social-Icons leer). */
 @media (min-width: 640px) {
   .footer-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 2fr 1fr;
   }
-}
 
-@media (min-width: 1024px) {
-  .footer-grid {
+  .footer-columns {
+    display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
   }
@@ -280,6 +281,7 @@ body {
   color: var(--gray-500);
   font-size: 1rem;
   line-height: 1.6;
+  margin-bottom: 0.5rem;
 }
 
 .footer-col ul {
