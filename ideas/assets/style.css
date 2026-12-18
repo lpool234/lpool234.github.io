@@ -72,7 +72,7 @@ body {
   box-shadow: 0 8px 20px rgba(15, 84, 40, 0.12);
 }
 
-.card h2 {
+.card h3 {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
   color: var(--green-dark);
@@ -145,7 +145,7 @@ body {
   text-align: center;
 }
 
-/* --- Gallerie: Abschnitte (jungegruene / malinezimmermann.ch) --- */
+/* --- Galerie: Abschnitte (jungegruene / malinezimmermann.ch) --- */
 .section-title {
   margin: 2.5rem 0 1rem;
   font-size: 1.3rem;
@@ -176,7 +176,7 @@ body {
   padding: 0 1rem;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: #ffffff;
+  color: var(--muted);
 }
 
 .ai-note a {
