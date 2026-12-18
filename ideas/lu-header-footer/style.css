@@ -74,7 +74,7 @@ body {
   padding: 0 0.5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start; /* Logo + Nav links gruppiert, CTA rechts */
   height: var(--header-height);
 }
 
@@ -102,12 +102,12 @@ body {
   width: auto;
 }
 
-/* --- Desktop-Navigation (ab 1024 px) --- */
+/* --- Desktop-Navigation (ab 1024 px): direkt neben dem Logo --- */
 .desktop-nav {
   display: none;
-  margin-left: 1.5rem;
+  margin-left: 2rem;
   gap: 2rem;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
 }
 
 .nav-link {
@@ -139,7 +139,7 @@ body {
 /* Mitmachen-CTA rechts: magenta, rounded-md, Hover invertiert */
 .cta {
   display: none;
-  margin-left: 1rem;
+  margin-left: auto; /* schiebt den CTA ganz nach rechts */
   padding: 0.5rem 1rem;
   background: var(--magenta);
   color: #ffffff;
