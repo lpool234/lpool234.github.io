@@ -347,7 +347,7 @@ body {
 }
 
 .topic-card {
-  width: 100%;
+  width: 75%;
   padding: 1.25rem 1.5rem;
   transition: width 0.2s ease;
 }
@@ -375,7 +375,7 @@ body {
 
 @media (hover: hover) {
   .topic-card:hover {
-    width: calc(100% + 1rem);
+    width: calc(75% + 1rem);
   }
 }
 
