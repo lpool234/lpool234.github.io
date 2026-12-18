@@ -227,6 +227,11 @@ body {
 }
 
 /* --- Wahlen-Seite: zwei grosse Buttons unter dem Titel --- */
+/* Aktuelle Seite in der Nav: schwarzer Text, magenta Unterstreichung (wie Referenz) */
+.nav-link-active {
+  border-bottom-color: var(--magenta);
+}
+
 .wahlen-content {
   text-align: center;
 }
