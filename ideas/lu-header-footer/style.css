@@ -73,8 +73,9 @@ body {
   margin: 0 auto;
   padding: 0 0.5rem;
   display: flex;
-  align-items: center;
   justify-content: flex-start; /* Logo + Nav links gruppiert, CTA rechts */
+  /* bewusst ohne align-items:center: Kinder strecken auf die Balkenhöhe,
+     damit die Nav-Unterstreichung an der Unterkante liegt (wie im Original) */
   height: var(--header-height);
 }
 
