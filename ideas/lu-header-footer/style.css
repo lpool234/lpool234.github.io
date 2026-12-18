@@ -120,8 +120,8 @@ body {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.25rem 0;
-  border-bottom: 2px solid transparent;
+  padding: 0 0 0.25rem; /* Unterstreichung direkt unter dem Text, in Textbreite */
+  border-bottom: 3px solid transparent;
   color: #000000;
   text-decoration: none;
   background: none;
