@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Idee: Header/Footer im Stil von https://jungegruene.ch/lu/
+   Statischer Nachbau des TYPO3-Auftritts ohne Tailwind/Alpine.
+   Design-Tokens aus research/jungegruene-lu-header-footer.md.
+   Reihenfolge: Tokens & Schriften → Basis → Header (Desktop) →
+   Flyouts → Mobilmenü → Demo-Inhalt → Footer
+   ========================================================================== */
+
+/* --- Design-Tokens --- */
+:root {
+  --green: #82b623;      /* Marken-Grün (Original .text-green) */
+  --magenta: #e10078;    /* Akzent / CTA (Original .text-magenta) */
+  --gray-900: #111827;
+  --gray-500: #6b7280;
+  --gray-400: #9ca3af;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --header-height: 4rem; /* 64 px wie im Original (h-16) */
+  --content-width: 90rem; /* Original max-w-8xl */
+}
+
+/* --- Schriften (lokal, aus dem Original übernommen) --- */
+@font-face {
+  font-family: "Mada";
+  src: url("assets/Mada-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mada";
+  src: url("assets/Mada-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* --- Basis --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Mada", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Header: sticky, weiss, 64 px, Inhalt max. 90 rem
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+@media (min-width: 640px) {
+  .header-inner {
+    padding: 0 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-inner {
+    padding: 0 2rem;
+  }
+}
+
+/* Logo links, 48 px hoch wie im Original (h-12) */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  display: block;
+  height: 3rem;
+  width: auto;
+}
+
+/* --- Desktop-Navigation (ab 1024 px) --- */
+.desktop-nav {
+  display: none;
+  margin-left: 1.5rem;
+  gap: 2rem;
+  font-size: 1.125rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: #000000;
+  text-decoration: none;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link[aria-expanded="true"] {
+  color: var(--magenta);
+  border-bottom-color: var(--magenta);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 2px;
+}
+
+/* Mitmachen-CTA rechts: magenta, rounded-md, Hover invertiert */
+.cta {
+  display: none;
+  margin-left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--magenta);
+  color: #ffffff;
+  border: 1px solid var(--magenta);
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #ffffff;
+  color: var(--magenta);
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav {
+    display: flex;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .burger {
+    display: none;
+  }
+}
+
+/* --- Desktop-Flyouts: fast vollflächiges Panel unter dem Header --- */
+.flyout {
+  position: fixed;
+  top: calc(var(--header-height) + 1.25rem);
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+}
+
+.flyout-inner {
+  display: flex;
+  gap: 3rem;
+}
+
+.flyout-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-right: 3rem;
+}
+
+.flyout-col a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--magenta);
+  text-decoration: none;
+}
+
+.flyout-col a:hover {
+  color: #a3005a;
+}
+
+/* --- Mobilmenü (unter 1024 px): vollflächiges weisses Panel --- */
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: #000000;
+  cursor: pointer;
+}
+
+.burger:focus-visible {
+  outline: 2px solid var(--magenta);
+}
+
+.burger .icon-close {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #ffffff;
+  font-size: 1.5rem;
+}
+
+.mobile-menu-top {
+  padding: 1rem;
+}
+
+.mobile-cta {
+  color: var(--magenta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mobile-rule {
+  border: 0;
+  border-top: 1px dashed var(--gray-300);
+}
+
+.mobile-link {
+  padding: 1rem;
+  color: #000000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mobile-link:hover {
+  color: var(--magenta);
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Demo-Inhalt (Platzhalter, nur für den Kontext)
+   ========================================================================== */
+.demo-content {
+  flex: 1;
+  max-width: var(--content-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.demo-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.demo-content p {
+  color: var(--gray-500);
+  line-height: 1.6;
+  max-width: 40rem;
+}
+
+.demo-content a {
+  color: var(--magenta);
+}
+
+/* ==========================================================================
+   Footer: weiss, 3 Spalten (mobil gestapelt), graue Links
+   ========================================================================== */
+.site-footer {
+  margin-top: 3rem;
+  background: #ffffff;
+}
+
+.footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    padding: 3rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-inner {
+    padding: 4rem 2rem;
+  }
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.footer-col h3 {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-col p {
+  color: var(--gray-500);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col ul a {
+  color: var(--gray-500);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.footer-col ul a:hover {
+  color: var(--gray-900);
+}
+
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.footer-bottom p {
+  color: var(--gray-400);
+  font-size: 1rem;
+}

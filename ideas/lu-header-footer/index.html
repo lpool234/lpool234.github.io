@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header/Footer im jungegruene.ch-Stil – Idee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       Header im Stil von https://jungegruene.ch/lu/ (TYPO3-Nachbau).
+       Navigation verlinkt auf die echte Seite (absolute URLs).
+       Kein Framework: reines HTML/CSS + kleines Vanilla-Script.
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="https://jungegruene.ch/lu/" title="Homepage">
+        <img src="assets/logo-green-de.svg" alt="Logo Junge Grüne Luzern">
+      </a>
+
+      <!-- Desktop-Navigation (ab 1024 px) -->
+      <nav class="desktop-nav" aria-label="Main">
+        <a class="nav-link" href="https://jungegruene.ch/lu/luzern">Luzern</a>
+
+        <div class="nav-item">
+          <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-controls="flyout-personen">Personen</button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-controls="flyout-aktuelles">Aktuelles</button>
+        </div>
+
+        <a class="nav-link" href="https://jungegruene.ch/lu/100er-club">Spenden</a>
+        <a class="nav-link" href="https://jungegruene.ch/lu/kontakt">Kontakt</a>
+      </nav>
+
+      <a class="cta" href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitmachen</a>
+
+      <!-- Mobile: Burger (unter 1024 px) -->
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Desktop-Flyout: Personen -->
+    <div class="flyout" id="flyout-personen" hidden>
+      <div class="flyout-inner">
+        <div class="flyout-col">
+          <a href="https://jungegruene.ch/lu/ueber-uns/co-praesidium">Co-Präsidium</a>
+          <a href="https://jungegruene.ch/lu/vorstand">Vorstand</a>
+          <a href="https://jungegruene.ch/lu/parlamentarierinnen">Parlamentarier*innen</a>
+          <a href="https://jungegruene.ch/lu/ueber-uns/statuten">Statuten</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop-Flyout: Aktuelles -->
+    <div class="flyout" id="flyout-aktuelles" hidden>
+      <div class="flyout-inner">
+        <div class="flyout-col">
+          <a href="https://jungegruene.ch/lu/aktuelles/agenda">Agenda</a>
+          <a href="https://jungegruene.ch/lu/parolen">Parolen</a>
+          <a href="https://jungegruene.ch/lu/blog">Blog</a>
+          <a href="https://jungegruene.ch/lu/medienmitteilungen">Medienmitteilungen</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobiles Menü (unter 1024 px) -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu-top">
+        <a class="mobile-cta" href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitglied werden</a>
+      </div>
+      <hr class="mobile-rule">
+      <a class="mobile-link" href="https://jungegruene.ch/lu/luzern">Luzern</a>
+      <hr class="mobile-rule">
+      <a class="mobile-link" href="https://jungegruene.ch/lu/vorstand">Personen</a>
+      <hr class="mobile-rule">
+      <a class="mobile-link" href="https://jungegruene.ch/lu/aktuelles/agenda">Aktuelles</a>
+      <hr class="mobile-rule">
+      <a class="mobile-link" href="https://jungegruene.ch/lu/100er-club">Spenden</a>
+      <hr class="mobile-rule">
+      <a class="mobile-link" href="https://jungegruene.ch/lu/kontakt">Kontakt</a>
+    </div>
+  </header>
+
+  <!-- Platzhalter-Inhalt: nur da, um Header und Footer im Kontext zu zeigen -->
+  <main class="demo-content">
+    <h1>Platzhalter-Inhalt</h1>
+    <p>
+      Diese Seite zeigt Header und Footer im Stil von
+      <a href="https://jungegruene.ch/lu/">jungegruene.ch/lu</a> als Fallback,
+      falls die CMS-Integration nicht klappt. Die Navigation verlinkt auf die
+      echte Seite — die Ziel-URLs stehen jeweils in absoluter Form im Markup.
+    </p>
+  </main>
+
+  <!-- ============================================================
+       Footer im Stil von https://jungegruene.ch/lu/ (TYPO3-Nachbau)
+       ============================================================ -->
+  <footer class="site-footer">
+    <h2 class="visually-hidden">Footer</h2>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Junge Grüne Kanton Luzern</h3>
+          <p>sekretariat@jungegrueneluzern.ch</p>
+          <p>Brüggligasse 9, 6004 Luzern</p>
+        </div>
+        <div class="footer-col">
+          <h3>Rechtliches</h3>
+          <ul>
+            <li><a href="https://jungegruene.ch/impressum">Impressum</a></li>
+            <li><a href="https://jungegruene.ch/datenschutz">Datenschutz</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Engagiere dich</h3>
+          <ul>
+            <li><a href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitglied werden</a></li>
+            <li><a href="https://jungegruene.ch/ueber-uns/mitmachen/spenden">Spenden</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© Junge Grüne</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Burger: mobil.Panel ein-/ausblenden, Body-Scroll sperren (wie im Original).
+    var burger = document.querySelector('.burger');
+    var mobileMenu = document.getElementById('mobile-menu');
+    burger.addEventListener('click', function () {
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      burger.setAttribute('aria-label', open ? 'Menü öffnen' : 'Menü schliessen');
+      mobileMenu.hidden = open;
+      document.body.style.overflow = open ? '' : 'hidden';
+    });
+
+    // Desktop-Flyouts: Panel tauschen, nur eines offen zugleich (wie im Original).
+    var toggles = document.querySelectorAll('.nav-toggle');
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasOpen = !panel.hidden;
+        // Alle Flyouts schliessen
+        document.querySelectorAll('.flyout').forEach(function (p) { p.hidden = true; });
+        toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+        if (!wasOpen) {
+          panel.hidden = false;
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Klick ausserhalb schliesst Flyouts
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.flyout') || event.target.closest('.nav-toggle')) return;
+      document.querySelectorAll('.flyout').forEach(function (p) { p.hidden = true; });
+      toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+    });
+  </script>
+</body>
+</html>
