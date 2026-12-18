@@ -48,8 +48,10 @@
     const ELECTION_ORDER = ["lucerne_executive", "lucerne_city_legislative", "lucerne_country_legislative"];
 
     function imageFor(slug) {
-      // Fotos liegen als images/<slug>.webp; ohne eigenes Foto gilt das Default-Bild.
-      return "images/" + slug + ".webp";
+      // Platzhalter: vorübergehend Malines Foto für alle Kandidat*innen,
+      // bis eigene Fotos als images/<slug>.webp vorliegen (Fallback: Default-Bild).
+      return "images/maline-zimmermann.webp";
+      // return "images/" + slug + ".webp";
     }
 
     // JSON-Inhalte sind selbst generiert, aber escaper schaden nicht (z.B. & in Namen).
