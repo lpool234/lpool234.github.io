@@ -187,6 +187,11 @@ body {
   box-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
 
+/* [hidden] soll trotz display:flex wirken */
+.flyout[hidden] {
+  display: none;
+}
+
 .flyout a {
   font-size: 1.25rem;
   font-weight: 700;
