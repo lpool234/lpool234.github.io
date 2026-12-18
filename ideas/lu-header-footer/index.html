@@ -36,15 +36,6 @@
 
       <a class="cta" href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitmachen</a>
 
-      <!-- Mobile: Burger (unter 1024 px) -->
-      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
-        </svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-        </svg>
-      </button>
     </div>
 
     <!-- Desktop-Flyout: Personen (vollbreite Leiste unter dem Header) -->
@@ -63,11 +54,6 @@
       <a href="https://jungegruene.ch/lu/medienmitteilungen">Medienmitteilungen</a>
     </div>
 
-    <!-- Mobiles Menü (unter 1024 px) -->
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <div class="mobile-menu-top">
-        <a class="mobile-cta" href="https://jungegruene.ch/ueber-uns/mitmachen/mitglied-werden">Mitglied werden</a>
-      </div>
       <hr class="mobile-rule">
       <a class="mobile-link" href="https://jungegruene.ch/lu/luzern">Luzern</a>
       <hr class="mobile-rule">
@@ -126,17 +112,6 @@
   </footer>
 
   <script>
-    // Burger: mobil.Panel ein-/ausblenden, Body-Scroll sperren (wie im Original).
-    var burger = document.querySelector('.burger');
-    var mobileMenu = document.getElementById('mobile-menu');
-    burger.addEventListener('click', function () {
-      var open = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', String(!open));
-      burger.setAttribute('aria-label', open ? 'Menü öffnen' : 'Menü schliessen');
-      mobileMenu.hidden = open;
-      document.body.style.overflow = open ? '' : 'hidden';
-    });
-
     // Desktop-Flyouts: Panel tauschen, nur eines offen zugleich (wie im Original).
     var toggles = document.querySelectorAll('.nav-toggle');
     toggles.forEach(function (toggle) {
