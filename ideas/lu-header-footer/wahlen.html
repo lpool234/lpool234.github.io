@@ -6,6 +6,7 @@
   <title>Wahlen – Junge Grüne Luzern</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="wahlen.css">
+  <link rel="stylesheet" href="fab.css">
   <script src="wahlen.js" defer></script>
 </head>
 <body>
@@ -110,6 +111,41 @@
     </section>
   </main>
   <iframe class="kandidaten-view" id="kandidaten-view" data-src="../kandidatinnen-karten/" title="Kandidat*innen-Karten" tabindex="0" hidden></iframe>
+
+  <!-- Floating Action Button: rund, mit Foto, unten rechts fixiert.
+       Das Popup ist ein natives Popover – kein JavaScript nötig. -->
+  <button class="fab" id="maline-fab" popovertarget="maline-popover"
+          aria-label="Maline Zimmermann: Fakten und Themen anzeigen">
+    <img src="images/maline-zimmermann.webp" alt="" width="64" height="64">
+  </button>
+
+  <div class="maline-card" id="maline-popover" popover>
+    <header class="maline-head">
+      <img class="avatar" src="images/maline-zimmermann.webp" alt="" width="64" height="64">
+      <div>
+        <h2 class="maline-name">Maline Zimmermann</h2>
+        <p class="maline-role">Kandidatin für die Junge Grüne Luzern</p>
+      </div>
+      <button class="close" popovertarget="maline-popover" aria-label="Schliessen">×</button>
+    </header>
+
+    <h3 class="card-heading">Lorem ipsum</h3>
+    <ul class="facts">
+      <li>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit</strong></li>
+      <li>Sed ut perspiciatis unde <strong>omnis iste natus error</strong></li>
+      <li>At vero eos et accusamus <strong>et iusto odio dignissimos</strong></li>
+      <!-- Platzhalter: echte Fakten vom Team einfügen -->
+    </ul>
+
+    <h3 class="card-heading">Lorem ipsum</h3>
+    <ul class="topics">
+      <li class="topic">Lorem</li>
+      <li class="topic">Ipsum</li>
+      <li class="topic">Dolor</li>
+      <li class="topic">Sit amet</li>
+      <!-- Platzhalter: echte Themen vom Team einfügen -->
+    </ul>
+  </div>
 
   <footer class="site-footer">
     <h2 class="visually-hidden">Footer</h2>
