@@ -292,8 +292,9 @@ body {
   bottom: 1.5rem;
   z-index: 1;
   color: var(--green);
+  font-family: "Bowlby One SC", "Mada", sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.1;
   text-align: left;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 1);
