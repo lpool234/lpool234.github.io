@@ -227,11 +227,6 @@ body {
 }
 
 /* --- Wahlen-Seite: zwei grosse Buttons unter dem Titel --- */
-.nav-link-active {
-  color: var(--magenta);
-  border-bottom-color: var(--magenta);
-}
-
 .wahlen-content {
   text-align: center;
 }
