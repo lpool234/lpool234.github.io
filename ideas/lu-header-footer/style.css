@@ -105,9 +105,10 @@ body {
 /* --- Navigation: direkt neben dem Logo, bei allen Breiten sichtbar --- */
 .desktop-nav {
   display: flex;
-  margin-left: 2rem;
-  gap: 2rem;
-  font-size: 1.0625rem;
+  margin-left: 1.5rem; /* Original ml-6 */
+  gap: 2rem;           /* Original space-x-8 */
+  font-size: 1.125rem; /* Original text-lg */
+  line-height: 1.75rem;
 }
 
 @media (max-width: 640px) {
@@ -120,8 +121,8 @@ body {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0 0 0.25rem; /* Unterstreichung direkt unter dem Text, in Textbreite */
-  border-bottom: 3px solid transparent;
+  padding: 0.25rem 0.25rem 0; /* Original px-1 pt-1 */
+  border-bottom: 2px solid transparent; /* Original border-b-2 */
   color: #000000;
   text-decoration: none;
   background: none;
