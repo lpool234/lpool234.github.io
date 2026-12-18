@@ -155,6 +155,7 @@ body {
 .cta {
   display: inline-flex;
   align-items: center;
+  align-self: center; /* nicht auf Balkenhöhe strecken (wie im Original) */
   margin-left: auto; /* schiebt den CTA ganz nach rechts */
   padding: 0.5rem 1rem;
   background: var(--magenta);
