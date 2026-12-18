@@ -40,31 +40,64 @@
 
   h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 1.25rem; }
 
-  /* ---------- Navigation ---------- */
+  /* ---------- Navigation: weisser sticky Balken wie jungegruene.ch ---------- */
   nav {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(250, 252, 245, 0.94);
-    backdrop-filter: blur(6px);
-    border-bottom: 3px solid var(--gruen);
+    background: #ffffff;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
   }
 
   nav .container {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
+    justify-content: flex-start;
+    max-width: 90rem;
+    height: 4rem;
+    padding: 0 2rem;
   }
 
-  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--tinte); }
-  .brand img { height: 2.2rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--tinte); }
+  .brand img { height: 3rem; width: auto; }
 
-  nav ul { list-style: none; display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  nav a.navlink { text-decoration: none; color: var(--tinte); font-weight: 600; }
-  nav a.navlink:hover { color: var(--gruen-dunkel); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+    margin-left: 2rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  nav ul li { display: flex; }
+
+  nav a.navlink {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 400;
+  }
+
+  nav a.navlink:hover,
+  nav a.navlink:focus-visible {
+    color: var(--magenta);
+    border-bottom-color: var(--magenta);
+  }
+
+  nav a.navlink:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 700px) {
+    nav .container { padding: 0 1rem; }
+    .brand span { display: none; }
+    nav ul { margin-left: 1rem; gap: 1rem; font-size: 1rem; }
+  }
 
   .btn {
     display: inline-block;
@@ -210,7 +243,7 @@
   .galerie-grid figcaption { font-size: 0.85rem; color: #5a6b4a; margin-top: 0.4rem; }
 
   /* ---------- Navigation: Icon-Link ---------- */
-  .nav-icon { display: inline-flex; align-items: center; color: var(--tinte); }
+  .nav-icon { display: inline-flex; align-items: center; align-self: center; margin-left: auto; color: var(--tinte); }
   .nav-icon svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
   .nav-icon:hover { color: var(--magenta); }
 
