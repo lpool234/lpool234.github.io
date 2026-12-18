@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Maline FAB: runder Button unten rechts mit nativem Popover.
+   Kein JavaScript nötig.
+   ========================================================================== */
+
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab:hover,
+.fab:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.35);
+}
+
+.fab img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.maline-card {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(500px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.maline-card:popover-open {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+}
+
+@starting-style {
+  .maline-card:popover-open {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.maline-card,
+.maline-card::backdrop {
+  transition: opacity 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+}
+
+.maline-card:not(:popover-open) {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.maline-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--magenta);
+}
+
+.maline-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--magenta);
+  line-height: 1.15;
+}
+
+.maline-role {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+.close {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--gray-500);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+}
+
+.close:hover {
+  background: #f6e7f1;
+}
+
+.card-heading {
+  margin: 1.1rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.facts {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.facts li {
+  background: #f6e7f1;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+.topics {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic {
+  background: #eaf4dd;
+  color: #3f6b1e;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab,
+  .maline-card,
+  .maline-card::backdrop {
+    transition: none;
+  }
+}

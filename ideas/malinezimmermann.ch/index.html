@@ -6,7 +6,8 @@
 <title>Maline Zimmermann – Kandidatin</title>
 <meta name="description" content="Platzhalter-Website: Inhalte folgen. Farbwelt nach den Jungen Grünen.">
 <link rel="icon" href="images/logo-green-de.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="maline.js" defer></script>
 </head>
 <body>
 
@@ -25,12 +26,10 @@
       <li><a class="navlink" href="#ueber-mich">Über mich</a></li>
       <li><a class="navlink" href="#unterstuetzen">Unterstützen</a></li>
       <li><a class="navlink" href="#kontakt">Kontakt</a></li>
-      <li>
-        <a class="nav-icon" href="#" aria-label="Instagram">
-          <svg aria-hidden="true"><use href="#i-instagram"/></svg>
-        </a>
-      </li>
     </ul>
+    <a class="nav-icon" href="#" aria-label="Instagram">
+      <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+    </a>
   </div>
 </nav>
 
@@ -54,22 +53,22 @@
     <h2>Lorem ipsum dolor sit amet</h2>
     <div class="themen-grid">
       <div class="thema">
-        <span class="emoji">🌱</span>
+        <span class="emoji" aria-hidden="true">🌱</span>
         <h3>Lorem ipsum</h3>
         <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris.</p>
       </div>
       <div class="thema">
-        <span class="emoji">🚲</span>
+        <span class="emoji" aria-hidden="true">🚲</span>
         <h3>Dolor sit amet</h3>
         <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
       </div>
       <div class="thema">
-        <span class="emoji">🏠</span>
+        <span class="emoji" aria-hidden="true">🏠</span>
         <h3>Consectetur elit</h3>
         <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
       </div>
       <div class="thema">
-        <span class="emoji">🤝</span>
+        <span class="emoji" aria-hidden="true">🤝</span>
         <h3>Eiusmod tempor</h3>
         <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
       </div>
@@ -97,8 +96,7 @@
 
 <section class="zitat">
   <div class="container">
-    <blockquote>«Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.»</blockquote>
-    <cite>— Maline Zimmermann</cite>
+    <blockquote>«Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.»<cite>— Maline Zimmermann</cite></blockquote>
   </div>
 </section>
 
@@ -140,7 +138,7 @@
       <div class="supporters">
         <div class="s-head">
           <span class="s-title">SIE SIND SCHON DABEI <span class="s-count" id="s-count">0</span></span>
-          <input type="search" id="s-search" placeholder="Name, Beruf oder Ort suchen" aria-label="Unterstützende durchsuchen">
+          <input type="search" id="s-search" placeholder="Name, Beruf oder Ort suchen" aria-label="Unterstützer*innen durchsuchen">
         </div>
         <div class="s-list" id="s-list">
           <div class="s-group">
@@ -243,19 +241,19 @@
     <form action="#" method="post">
       <div>
         <label for="name">Name</label><br>
-        <input id="name" type="text" name="name" placeholder="Lorem Ipsum" required style="width:100%">
+        <input id="name" type="text" name="name" placeholder="Lorem Ipsum" required>
       </div>
       <div>
         <label for="email">E-Mail</label><br>
-        <input id="email" type="email" name="email" placeholder="lorem@ipsum.ch" required style="width:100%">
+        <input id="email" type="email" name="email" placeholder="lorem@ipsum.ch" required>
       </div>
       <div>
         <label for="betreff">Betreff</label><br>
-        <input id="betreff" type="text" name="betreff" placeholder="Lorem ipsum dolor" style="width:100%">
+        <input id="betreff" type="text" name="betreff" placeholder="Lorem ipsum dolor">
       </div>
       <div>
         <label for="nachricht">Nachricht</label><br>
-        <textarea id="nachricht" name="nachricht" rows="5" placeholder="Lorem ipsum dolor sit amet…" style="width:100%"></textarea>
+        <textarea id="nachricht" name="nachricht" rows="5" placeholder="Lorem ipsum dolor sit amet…"></textarea>
       </div>
       <button class="btn magenta" type="submit">Nachricht senden</button>
     </form>
@@ -267,38 +265,9 @@
     <span>© <span id="jahr">2026</span> Maline Zimmermann</span>
     <span>Farbwelt: <a href="https://jungegruene.ch/" target="_blank" rel="noopener">Junge Grüne</a> · <a href="#top">nach oben ↑</a></span>
   </div>
-</footer>
-
-<script>
-  document.getElementById('jahr').textContent = new Date().getFullYear();
-
-  // Unterstützende-Liste: Live-Filter + Zähler
-  const sSearch = document.getElementById('s-search');
-  const sList = document.getElementById('s-list');
-  const sCount = document.getElementById('s-count');
-  if (sSearch && sList && sCount) {
-    const people = sList.querySelectorAll('.s-person');
-    sCount.textContent = people.length;
-    sSearch.addEventListener('input', () => {
-      const q = sSearch.value.trim().toLowerCase();
-      let visible = 0;
-      people.forEach(p => {
-        const show = p.textContent.toLowerCase().includes(q);
-        p.style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-      sCount.textContent = visible;
-      sList.querySelectorAll('.s-group').forEach(g => {
-        const any = Array.from(g.querySelectorAll('.s-person')).some(p => p.style.display !== 'none');
-        g.style.display = any ? '' : 'none';
-      });
-    });
-  }
-</script>
-
-
-<footer class="ai-note">
-  <p>Die Webseite wurde mithilfe von Mistral Vibe erstellt. Dabei wurden bestehende, von Menschen entwickelte Designs übernommen. Die Texte der Kandidat*innen wurden von Menschen geschrieben. Dieser Hinweis folgt den <a href="https://gruene.ch/ki-leitlinien" target="_blank" rel="noopener">Grünen KI-Leitlinien</a>.</p>
+  <div class="ai-note">
+    <p>Die Webseite wurde mithilfe von Mistral Vibe erstellt. Dabei wurden bestehende, von Menschen entwickelte Designs übernommen. Die Texte der Kandidat*innen wurden von Menschen geschrieben. Dieser Hinweis folgt den <a href="https://gruene.ch/ki-leitlinien" target="_blank" rel="noopener">Grünen KI-Leitlinien</a>.</p>
+  </div>
 </footer>
 </body>
 </html>
