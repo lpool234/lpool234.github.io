@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wahlen – Junge Grüne Luzern</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wahlen.css">
+  <script src="wahlen.js" defer></script>
 </head>
 <body>
 
   <!-- ============================================================
-       Wahlen-Seite: gleicher Header/Footer wie index.html (jungegruene.ch-Stil).
-       Inhalt: zwei Buttons zu Maline Zimmermann und den Kandidat*innen-Karten.
+       Wahlen-Seite: gleicher Header/Footer wie im jungegruene.ch-Stil.
+       Inhalt: zwei Bildkarten und eine Themen-Sektion.
        ============================================================ -->
   <header class="site-header">
     <div class="header-inner">
@@ -18,7 +20,7 @@
         <img src="assets/logo-green-de.svg" alt="Logo Junge Grüne Luzern">
       </a>
 
-      <nav class="desktop-nav" aria-label="Main">
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
         <a class="nav-link" href="https://jungegruene.ch/lu/luzern">Luzern</a>
         <a class="nav-link nav-link-active" href="wahlen.html">Wahlen</a>
 
@@ -53,7 +55,8 @@
     </div>
   </header>
 
-  <main class="demo-content wahlen-content" id="wahlen-content">
+  <main class="wahlen-content" id="wahlen-content">
+    <h1 class="visually-hidden">Wahlen</h1>
     <div class="wahlen-sides">
       <a class="wahlen-side" href="../malinezimmermann.ch/">
         <img src="images/DSC_8479.webp" alt="">
@@ -106,7 +109,7 @@
       </div>
     </section>
   </main>
-  <iframe class="kandidaten-view" id="kandidaten-view" data-src="../kandidatinnen-karten/" title="Kandidat*innen-Karten" hidden></iframe>
+  <iframe class="kandidaten-view" id="kandidaten-view" data-src="../kandidatinnen-karten/" title="Kandidat*innen-Karten" tabindex="0" hidden></iframe>
 
   <footer class="site-footer">
     <h2 class="visually-hidden">Footer</h2>
@@ -115,7 +118,7 @@
         <div class="footer-columns">
           <div class="footer-col">
             <h3>Junge Grüne Kanton Luzern</h3>
-            <p>sekretariat@jungegrueneluzern.ch</p>
+            <p><a href="mailto:sekretariat@jungegrueneluzern.ch">sekretariat@jungegrueneluzern.ch</a></p>
             <p>Brüggligasse 9<br>6004 Luzern</p>
             <p>IBAN CH24 0839 0038 5598 1000 5</p>
           </div>
@@ -141,44 +144,5 @@
     </div>
   </footer>
 
-  <script>
-    // Desktop-Flyouts: Panel tauschen, nur eines offen zugleich (wie im Original).
-    var toggles = document.querySelectorAll('.nav-toggle');
-    toggles.forEach(function (toggle) {
-      toggle.addEventListener('click', function () {
-        var panel = document.getElementById(toggle.getAttribute('aria-controls'));
-        var wasOpen = !panel.hidden;
-        // Alle Flyouts schliessen
-        document.querySelectorAll('.flyout').forEach(function (p) { p.hidden = true; });
-        toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
-        if (!wasOpen) {
-          panel.hidden = false;
-          toggle.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    // Klick ausserhalb schliesst Flyouts
-    document.addEventListener('click', function (event) {
-      if (event.target.closest('.flyout') || event.target.closest('.nav-toggle')) return;
-      document.querySelectorAll('.flyout').forEach(function (p) { p.hidden = true; });
-      toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
-    });
-
-    // Kantonsrat: Kandidat*innen-Karten vollbreit innerhalb der Wahlen-Seite einbetten.
-    var wahlenContent = document.getElementById('wahlen-content');
-    var kantonsratLink = document.getElementById('kantonsrat-link');
-    var kandidatenView = document.getElementById('kandidaten-view');
-
-    kantonsratLink.addEventListener('click', function (event) {
-      event.preventDefault();
-      if (!kandidatenView.getAttribute('src')) {
-        kandidatenView.setAttribute('src', kandidatenView.getAttribute('data-src'));
-      }
-      wahlenContent.hidden = true;
-      kandidatenView.hidden = false;
-      window.scrollTo(0, 0);
-    });
-  </script>
 </body>
 </html>

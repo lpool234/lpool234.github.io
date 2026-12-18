@@ -1,25 +1,26 @@
 /* ==========================================================================
-   Idee: Header/Footer im Stil von https://jungegruene.ch/lu/
-   Statischer Nachbau des TYPO3-Auftritts ohne Tailwind/Alpine.
+   Gemeinsames Stylesheet für die Idee «Header/Footer im jungegruene.ch-Stil».
    Design-Tokens aus research/jungegruene-lu-header-footer.md.
-   Reihenfolge: Tokens & Schriften → Basis → Header (Desktop) →
-   Flyouts → Mobilmenü → Demo-Inhalt → Footer
+   Reihenfolge: Tokens & Schriften → Basis → Header/Navigation → Flyouts → Footer
    ========================================================================== */
 
 /* --- Design-Tokens --- */
 :root {
-  --green: #82b623;      /* Marken-Grün (Original .text-green) */
-  --magenta: #e10078;    /* Akzent / CTA (Original .text-magenta) */
+  --green: #82b623;
+  --magenta: #e10078;
+  --magenta-dark: #a3005a;
+  --magenta-underline: #b80060;
+  --ink: #1d2b12;
   --gray-900: #111827;
   --gray-500: #6b7280;
   --gray-400: #9ca3af;
-  --gray-300: #d1d5db;
   --gray-200: #e5e7eb;
-  --header-height: 4rem; /* 64 px wie im Original (h-16) */
-  --content-width: 90rem; /* Original max-w-8xl */
+  --header-height: 4rem;
+  --content-width: 90rem;
+  --font-display: "Bowlby One SC", "Mada", sans-serif;
 }
 
-/* --- Schriften (lokal, aus dem Original übernommen) --- */
+/* --- Schriften (lokal) --- */
 @font-face {
   font-family: "Bowlby One SC";
   src: url("assets/BowlbyOneSC-Regular.ttf") format("truetype");
@@ -59,13 +60,11 @@ body {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* ==========================================================================
-   Header: sticky, weiss, 64 px, Inhalt max. 90 rem
-   ========================================================================== */
+/* --- Header: sticky, weiss, 64 px --- */
 .site-header {
   position: sticky;
   top: 0;
@@ -79,10 +78,11 @@ body {
   margin: 0 auto;
   padding: 0 0.5rem;
   display: flex;
-  justify-content: flex-start; /* Logo + Nav links gruppiert, CTA rechts */
-  /* bewusst ohne align-items:center: Kinder strecken auf die Balkenhöhe,
-     damit die Nav-Unterstreichung an der Unterkante liegt (wie im Original) */
+  justify-content: flex-start;
   height: var(--header-height);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
 @media (min-width: 640px) {
@@ -97,10 +97,10 @@ body {
   }
 }
 
-/* Logo links, 48 px hoch wie im Original (h-12) */
 .logo {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .logo img {
@@ -109,12 +109,13 @@ body {
   width: auto;
 }
 
-/* --- Navigation: direkt neben dem Logo, bei allen Breiten sichtbar --- */
+/* --- Navigation --- */
 .desktop-nav {
   display: flex;
-  margin-left: 1.5rem; /* Original ml-6 */
-  gap: 2rem;           /* Original space-x-8 */
-  font-size: 1.125rem; /* Original text-lg */
+  flex-shrink: 0;
+  margin-left: 1.5rem;
+  gap: 2rem;
+  font-size: 1.125rem;
   line-height: 1.75rem;
 }
 
@@ -128,15 +129,13 @@ body {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.25rem 0; /* Original px-1 pt-1 */
-  border-bottom: 2px solid transparent; /* Original border-b-2 */
-  color: #000000;
-  text-decoration: none;
+  padding: 0.25rem 0.25rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
   background: none;
-  border-top: 0;
-  border-left: 0;
-  border-right: 0;
+  color: #000000;
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -146,23 +145,26 @@ body {
   border-bottom-color: var(--magenta);
 }
 
+.nav-link-active {
+  border-bottom-color: var(--magenta);
+}
+
 .nav-link:focus-visible {
   outline: 2px solid var(--magenta);
   outline-offset: 2px;
 }
 
-/* Wrapper für Flyout-Trigger: als Flex füllt der innere Link die Balkenhöhe,
-   sonst sitzt er zu hoch (Welle in der Navigation) */
 .nav-item {
   display: flex;
 }
 
-/* Mitmachen-CTA rechts: magenta, rounded-md, Hover invertiert */
+/* Mitmachen-CTA rechts */
 .cta {
   display: inline-flex;
   align-items: center;
-  align-self: center; /* nicht auf Balkenhöhe strecken (wie im Original) */
-  margin-left: auto; /* schiebt den CTA ganz nach rechts */
+  align-self: center;
+  flex-shrink: 0;
+  margin-left: auto;
   padding: 0.5rem 1rem;
   background: var(--magenta);
   color: #ffffff;
@@ -179,8 +181,7 @@ body {
   color: var(--magenta);
 }
 
-/* --- Desktop-Flyouts: vollbreite weisse Leiste direkt unter dem Header,
-       Unterpunkte horizontal zentriert (wie im Original) --- */
+/* --- Flyouts: vollbreite weisse Leiste unter dem Header --- */
 .flyout {
   position: fixed;
   top: var(--header-height);
@@ -196,7 +197,6 @@ body {
   box-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
 
-/* [hidden] soll trotz display:flex wirken */
 .flyout[hidden] {
   display: none;
 }
@@ -209,179 +209,10 @@ body {
 }
 
 .flyout a:hover {
-  color: #a3005a;
+  color: var(--magenta-dark);
 }
 
-/* --- Mobilmenü (unter 1024 px): vollflächiges weisses Panel --- */
-/* ==========================================================================
-   Demo-Inhalt (Platzhalter, nur für den Kontext)
-   ========================================================================== */
-.demo-content {
-  flex: 1;
-  max-width: var(--content-width);
-  width: 100%;
-  margin: 0 auto;
-  padding: 3rem 1.5rem;
-}
-
-.demo-content h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.demo-content p {
-  color: var(--gray-500);
-  line-height: 1.6;
-  max-width: 40rem;
-}
-
-.demo-content a {
-  color: var(--magenta);
-}
-
-/* --- Wahlen-Seite: zwei grosse Buttons unter dem Titel --- */
-/* Aktuelle Seite in der Nav: schwarzer Text, magenta Unterstreichung (wie Referenz) */
-.nav-link-active {
-  border-bottom-color: var(--magenta);
-}
-
-.wahlen-content {
-  text-align: center;
-}
-
-.wahlen-sides {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-@media (max-width: 700px) {
-  .wahlen-sides {
-    grid-template-columns: 1fr;
-  }
-}
-
-.wahlen-side {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-  text-decoration: none;
-}
-
-.wahlen-side::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 100%);
-  pointer-events: none;
-}
-
-.wahlen-side img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.wahlen-side-label {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 1;
-  color: var(--green);
-  font-family: "Bowlby One SC", "Mada", sans-serif;
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  text-align: left;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 1);
-}
-
-.wahlen-side:hover .wahlen-side-label {
-  text-decoration: underline 5px #b80060;
-}
-
-/* Eingebettete Kandidat*innen-Karten auf der Wahlen-Seite */
-.wahlen-content[hidden],
-.kandidaten-view[hidden] {
-  display: none;
-}
-
-.kandidaten-view {
-  width: 100%;
-  height: calc(100vh - var(--header-height));
-  border: 0;
-  background: #ffffff;
-}
-
-/* --- Wofür wir stehen: linksbündige, volle Karten --- */
-.wahlen-themen {
-  margin-top: 4rem;
-  text-align: left;
-}
-
-.wahlen-themen h2 {
-  margin-bottom: 2rem;
-  color: #000000;
-  font-family: "Bowlby One SC", "Mada", sans-serif;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 400;
-}
-
-.wahlen-themen h2::after {
-  content: "";
-  display: block;
-  width: 4rem;
-  height: 3px;
-  margin: 0.75rem 0 0;
-  background: var(--magenta);
-}
-
-.topic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.topic-card {
-  width: 75%;
-  padding: 1.25rem 1.5rem;
-  transition: width 0.2s ease;
-}
-
-.topic-card:nth-child(odd) {
-  background: var(--green);
-  color: #1d2b12;
-}
-
-.topic-card:nth-child(even) {
-  background: var(--magenta);
-  color: #ffffff;
-}
-
-.topic-card h3 {
-  margin-bottom: 0.4rem;
-  font-size: 1.25rem;
-}
-
-.topic-card p {
-  color: #ffffff;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-@media (hover: hover) {
-  .topic-card:hover {
-    width: calc(75% + 1rem);
-  }
-}
-
-/* ==========================================================================
-   Footer: weiss, 3 Spalten (mobil gestapelt), graue Links
-   ========================================================================== */
+/* --- Footer --- */
 .site-footer {
   margin-top: 3rem;
   background: #ffffff;
@@ -410,8 +241,6 @@ body {
   gap: 2rem;
 }
 
-/* Ab sm: linke zwei Drittel tragen die drei Inhaltsspalten (wie im Original,
-   das rechte Drittel bliebe fuer die auskommentierten Social-Icons leer). */
 @media (min-width: 640px) {
   .footer-grid {
     grid-template-columns: 2fr 1fr;
@@ -436,6 +265,11 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   margin-bottom: 0.5rem;
+}
+
+.footer-col p a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .footer-col ul {
