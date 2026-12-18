@@ -102,12 +102,19 @@ body {
   width: auto;
 }
 
-/* --- Desktop-Navigation (ab 1024 px): direkt neben dem Logo --- */
+/* --- Navigation: direkt neben dem Logo, bei allen Breiten sichtbar --- */
 .desktop-nav {
-  display: none;
+  display: flex;
   margin-left: 2rem;
   gap: 2rem;
   font-size: 1.0625rem;
+}
+
+@media (max-width: 640px) {
+  .desktop-nav {
+    margin-left: 1rem;
+    gap: 1rem;
+  }
 }
 
 .nav-link {
@@ -138,7 +145,8 @@ body {
 
 /* Mitmachen-CTA rechts: magenta, rounded-md, Hover invertiert */
 .cta {
-  display: none;
+  display: inline-flex;
+  align-items: center;
   margin-left: auto; /* schiebt den CTA ganz nach rechts */
   padding: 0.5rem 1rem;
   background: var(--magenta);
@@ -148,22 +156,12 @@ body {
   font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .cta:hover {
   background: #ffffff;
   color: var(--magenta);
-}
-
-@media (min-width: 1024px) {
-  .desktop-nav {
-    display: flex;
-  }
-
-  .cta {
-    display: inline-flex;
-    align-items: center;
-  }
 }
 
 /* --- Desktop-Flyouts: vollbreite weisse Leiste direkt unter dem Header,
