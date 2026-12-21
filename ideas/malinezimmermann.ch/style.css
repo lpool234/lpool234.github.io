@@ -201,20 +201,20 @@
 
   .themen-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: 1fr;
     gap: 1.5rem;
     margin-top: 2rem;
   }
 
   .thema {
-    border-top: 5px solid var(--gruen);
+    border: 5px solid var(--gruen);
     background: var(--weiss);
-    border-radius: 0 0 0.75rem 0.75rem;
+    border-radius: 0;
     padding: 1.5rem;
     box-shadow: 0 4px 14px rgba(29, 43, 18, 0.08);
   }
 
-  .thema:nth-child(even) { border-top-color: var(--magenta); }
+  .thema:nth-child(even) { border-color: var(--magenta); }
 
   .thema .emoji { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
 
