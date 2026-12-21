@@ -220,6 +220,8 @@
 
   .thema h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
 
+  .thema p + p { margin-top: 0.75rem; }
+
   /* ---------- Zitat ---------- */
   .zitat { background: var(--gruen); color: var(--weiss); text-align: center; }
 

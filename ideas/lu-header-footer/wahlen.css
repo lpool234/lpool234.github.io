@@ -135,10 +135,6 @@
   line-height: 1.5;
 }
 
-.topic-card p + p {
-  margin-top: 0.75rem;
-}
-
 @media (hover: hover) {
   .topic-card:hover {
     width: calc(75% + 1rem);
