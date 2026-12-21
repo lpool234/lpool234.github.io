@@ -1,6 +1,16 @@
-# Project handoff for another Mistral instance
+# Junge Grüne Luzern – README
 
-## Project
+## Contribution and administration
+
+1. **Getting started:** A GitHub account is required. Send the email address associated with your GitHub account to the admin so you can be added to the project.
+2. **Merging:** Do not merge into `main` (or `master`) without the admin’s permission. Changes should be proposed as a pull request and merged only after admin approval.
+3. **Hosting and domain:** Hosting and domain linking are managed by the admin. Do not change hosting, DNS, or domain settings yourself.
+
+By default, anybody cannot push directly to `main`. Only collaborators with write access can push. Other users can fork the repository and open pull requests.
+
+## Project handoff for another Mistral instance
+
+### Project
 
 - Static GitHub Pages website for **Junge Grüne Luzern**.
 - Repository: `https://github.com/lpool234/lpool234.github.io`
@@ -8,16 +18,15 @@
 - Git Bash path: `/d/Projects/jg/jungegrueneluzern.ch`
 - No build step, backend, CMS, or framework. Plain HTML, CSS, and JavaScript.
 - Default branch: `main`.
-- Current branch: `maline-themen` (created from `main` for the Maline Themen work).
 
-## Conventions
+### Conventions
 
 - Read `AGENTS.md` first. German visible text and user-visible comments must use the Stern for gendering, e.g. `Kandidat*innen`.
 - Keep each idea under `ideas/` self-contained where practical: own `index.html`, CSS, JS, and assets.
 - Use local assets rather than hotlinking TYPO3 asset URLs.
 - The root gallery is rendered from `ideas/assets/gallery.js`; add new ideas there.
 
-## Development server
+### Development server
 
 Start the no-cache development server with:
 
@@ -35,16 +44,16 @@ Useful URLs:
 
 The server was responding with HTTP 200 at the last check.
 
-## Repository map
+### Repository map
 
-### Root gallery
+#### Root gallery
 
 - `index.html`
 - `ideas/assets/gallery.js` — idea registry and card rendering.
 - `ideas/assets/style.css` — gallery styles.
 - The lu-header-footer gallery card reads **“Design einer möglichen Integration in Webseite”**.
 
-### `ideas/lu-header-footer/`
+#### `ideas/lu-header-footer/`
 
 Fallback header/footer in the style of `https://jungegruene.ch/lu/`.
 
@@ -67,7 +76,7 @@ Important Wahlen behavior:
 - Fonts: Bowlby One SC for display text, Mada for body text.
 - The Maline FAB is fixed at the bottom right and uses the native Popover API without JavaScript. Its facts/topics are still lorem ipsum placeholders.
 
-### `ideas/malinezimmermann.ch/`
+#### `ideas/malinezimmermann.ch/`
 
 Candidate page for Maline Zimmermann.
 
@@ -82,7 +91,7 @@ Candidate page for Maline Zimmermann.
 - The four lorem ipsum Themen cards were removed. Other lorem ipsum content on the page remains placeholder content.
 - The AI note is inside the single page footer.
 
-### `ideas/kandidatinnen-karten/`
+#### `ideas/kandidatinnen-karten/`
 
 Candidate card view.
 
@@ -93,20 +102,19 @@ Candidate card view.
 - Layout is centered, maximum four cards per row.
 - The map tab is hidden; map loading code remains in `kandidaten.js`.
 
-### Other ideas
+#### Other ideas
 
 - `ideas/fab-maline/` — original standalone FAB demo.
 - `ideas/kanton-karte/` — hidden from the gallery.
 - `ideas/karten-erstellung/` — existing idea.
 
-## Git state
+### Git state
 
-- `main` was at `2629d7d` at the last check.
-- `maline-themen` was at `92b0737`, one commit ahead of `main`.
+- Check `git status` and `git log` for the current branch and commits.
 - Local uncommitted change: `.gitignore` adds `infrastructure.md` to the ignore list.
 - Untracked local file: `ideas/lu-header-footer/images/IMG_3173-min.png` (original PNG source; the converted WebP is committed). Do not commit it unless explicitly requested.
 
-## Explicit user preferences to preserve
+### Explicit user preferences to preserve
 
 - No visible “Wahlen” heading; a visually hidden `<h1>` is used for accessibility.
 - No back button for the embedded candidate cards.
