@@ -24,6 +24,7 @@ By default, anybody cannot push directly to `main`. Only collaborators with writ
 - Read `AGENTS.md` first. German visible text and user-visible comments must use the Stern for gendering, e.g. `Kandidat*innen`.
 - Keep each idea under `ideas/` self-contained where practical: own `index.html`, CSS, JS, and assets.
 - Use local assets rather than hotlinking TYPO3 asset URLs.
+- Present all images on websites only as WebP (`.webp`).
 - The root gallery is rendered from `ideas/assets/gallery.js`; add new ideas there.
 
 ### Development server
