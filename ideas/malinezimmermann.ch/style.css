@@ -216,7 +216,33 @@
 
   .thema:nth-child(even) { border-color: var(--magenta); }
 
-  .thema h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .thema summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .thema summary::-webkit-details-marker { display: none; }
+
+  .thema summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .thema[open] summary::after { content: "−"; }
+
+  .thema summary:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 2px;
+  }
+
+  .thema h3 { font-size: 1.15rem; margin: 0; }
+
+  .thema-content { margin-top: 0.75rem; }
 
   .thema p + p { margin-top: 0.75rem; }
 
