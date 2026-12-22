@@ -106,13 +106,12 @@ class JgLuPledgeApi extends PluginBase
     public function handleApiRequest()
     {
         $request = Yii::app()->request;
-        // Exakter Routen-Match (kein Substring), damit keine fremden Routen hijackt werden.
+        // Exakter Routen-Match (kein Substring): weder ?r= noch der Pfad dürfen
+        // auf unseren Endpunkt zeigen, sonst fremdgehen – egal ob r oder pathinfo.
         $route = (string) $request->getParam('r', '');
-        if ($route !== '' && $route !== self::ROUTE) {
-            $path = (string) $request->getPathInfo();
-            if (trim($path, '/') !== self::ROUTE) {
-                return;
-            }
+        $path = trim((string) $request->getPathInfo(), '/');
+        if ($route !== self::ROUTE && $path !== self::ROUTE) {
+            return;
         }
 
         // 1. Survey-ID (int-cast: kann nicht in SQL injiziert werden)
@@ -170,10 +169,9 @@ class JgLuPledgeApi extends PluginBase
                 $this->jsonResponse(['error' => 'none of the configured fields exist in the response table'], 500);
             }
 
-            // Spalten werden zusätzlich gequotet; der Wert kommt ohnehin nur aus SHOW COLUMNS.
-            $selectCols = array_map(function ($c) use ($db) { return $db->quoteColumnName($c); }, $allowed);
+            // select() quotet die Spalten selbst; die Namen kommen nur aus SHOW COLUMNS.
             $query = $db->createCommand()
-                ->select(implode(',', $selectCols))
+                ->select(implode(',', $allowed))
                 ->from('{{responses_' . $sid . '}}')
                 ->where('submitdate IS NOT NULL');
 
@@ -200,6 +198,10 @@ class JgLuPledgeApi extends PluginBase
         $value = $this->get($key, 'Survey', $sid, null);
         if ($value === null || $value === '') {
             $value = $this->get($key, null, null, '');
+        }
+        // Falls mehrere Setting-Zeilen existieren, liefert DbStorage ein Array – erstes Element nehmen.
+        if (is_array($value)) {
+            $value = $value[0] ?? '';
         }
         return (string) $value;
     }
