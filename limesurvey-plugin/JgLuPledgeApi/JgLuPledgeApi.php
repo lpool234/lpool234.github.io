@@ -106,11 +106,14 @@ class JgLuPledgeApi extends PluginBase
     public function handleApiRequest()
     {
         $request = Yii::app()->request;
-        // Exakter Routen-Match (kein Substring): weder ?r= noch der Pfad dürfen
-        // auf unseren Endpunkt zeigen, sonst fremdgehen – egal ob r oder pathinfo.
-        $route = (string) $request->getParam('r', '');
+        // Exakter Routen-Match (kein Substring). Massgeblich ist die effektiv
+        // aufgelöste Route: bei pathinfo-URLs der Pfad, sonst der r-Parameter.
+        // Damit feuert der Handler NICHT auf Admin-Routen, wenn bloss
+        // ?r=jglupledgeapi/data angehängt wird (beforeControllerAction läuft vor der Admin-Auth).
         $path = trim((string) $request->getPathInfo(), '/');
-        if ($route !== self::ROUTE && $path !== self::ROUTE) {
+        $route = (string) $request->getParam('r', '');
+        $effectiveRoute = $path !== '' ? $path : $route;
+        if ($effectiveRoute !== self::ROUTE) {
             return;
         }
 
