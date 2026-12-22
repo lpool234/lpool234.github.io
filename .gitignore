@@ -1,6 +1,9 @@
 # Build/scratch artifacts
 .tmp-build/
 
+# Local infrastructure notes
+infrastructure.md
+
 # OS
 Thumbs.db
 .DS_Store
