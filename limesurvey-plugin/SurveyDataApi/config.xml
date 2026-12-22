@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <metadata>
+        <name>SurveyDataApi</name>
+        <type>plugin</type>
+        <creationDate>2026-12-22</creationDate>
+        <lastUpdate>2026-12-22</lastUpdate>
+        <author>Junge Grüne Luzern</author>
+        <license>GPL-2.0-or-later</license>
+        <version>1.0.0</version>
+        <description>Read-only, field-whitelisted public JSON endpoint for survey responses.</description>
+    </metadata>
+    <compatibility>
+        <version>6</version>
+        <version>7</version>
+    </compatibility>
+</config>

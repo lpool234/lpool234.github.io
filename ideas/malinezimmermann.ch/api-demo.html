@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API-Demo – LimeSurvey JSON-RPC direkt aus dem Browser</title>
+  <style>
+    body { font-family: sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f3f3f3; }
+    #status { color: #666; }
+    .warn { color: #b80060; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Survey-Daten live von der LimeSurvey-API</h1>
+  <p class="warn">Demo only: credentials in client-side JS are visible to anyone — never do this in production.</p>
+  <p id="status">lädt …</p>
+  <div id="output"></div>
+
+  <script>
+    const API = "http://localhost:8080/index.php/admin/remotecontrol";
+    const USER = "apiuser@test.com";
+    const PASS = "ctBSudj0JDZf";
+    const SURVEY = "335547";
+
+    function rpc(method, params) {
+      return fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+      }).then((r) => r.json()).then((j) => {
+        if (j.error) throw new Error(j.error.message);
+        return j.result;
+      });
+    }
+
+    (async () => {
+      const status = document.getElementById("status");
+      try {
+        const key = await rpc("get_session_key", [USER, PASS]);
+        status.textContent = "Session-Key erhalten, lade Antworten …";
+        // Nur ausgewählte Felder anfordern (Bankkonto-Feld ausgeschlossen)
+        const raw = await rpc("export_responses", [key, SURVEY, "json", null, "all", "code", "short", null, null, ["id", "submitdate", SURVEY + "X2X7"]]);
+        const data = JSON.parse(atob(raw));
+        const rows = data.responses || [];
+        status.textContent = "Antworten: " + rows.length;
+
+        const table = document.createElement("table");
+        const keys = rows.length ? Object.keys(rows[0]) : [];
+        const head = document.createElement("tr");
+        keys.forEach((k) => { const th = document.createElement("th"); th.textContent = k; head.appendChild(th); });
+        table.appendChild(head);
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          keys.forEach((k) => { const td = document.createElement("td"); td.textContent = row[k]; tr.appendChild(td); });
+          table.appendChild(tr);
+        });
+        document.getElementById("output").appendChild(table);
+      } catch (err) {
+        status.textContent = "Fehler: " + err.message;
+      }
+    })();
+  </script>
+</body>
+</html>
