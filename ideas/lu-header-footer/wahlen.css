@@ -71,6 +71,37 @@
   outline-offset: 2px;
 }
 
+/* --- Spenden-Button --- */
+.donation-cta {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.donation-button {
+  display: inline-block;
+  padding: 0.75rem 2.5rem;
+  background: var(--magenta);
+  color: #ffffff;
+  border: 1px solid var(--magenta);
+  border-radius: 0.375rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.donation-button:hover {
+  background: #ffffff;
+  color: var(--magenta);
+}
+
+.donation-button:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 2px;
+}
+
 /* --- Vollbreites Embedded-Ansicht --- */
 .kandidaten-view {
   width: 100%;
