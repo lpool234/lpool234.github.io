@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LimeSurvey-Client-Test – JgLuPledgeApi</title>
+  <style>
+    body { font-family: sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 700; }
+    input { font: inherit; padding: 0.4rem 0.6rem; width: 100%; max-width: 30rem; box-sizing: border-box; }
+    button { margin-top: 1rem; font: inherit; padding: 0.5rem 1.2rem; cursor: pointer; }
+    #status { margin-top: 1rem; color: #666; }
+    #output {
+      margin-top: 1rem; padding: 1rem; background: #1e1e1e; color: #d4d4d4;
+      border-radius: 0.4rem; overflow-x: auto; display: none;
+    }
+    #output pre { margin: 0; font-size: 0.85rem; }
+    .__json-key { color: #9cdcfe; }
+    .__json-string { color: #ce9178; }
+    .__json-number { color: #b5cea8; }
+    .__json-bool { color: #569cd6; }
+    .__json-null { color: #569cd6; }
+    .__json-mark { color: #d4d4d4; }
+  </style>
+</head>
+<body>
+  <h1>LimeSurvey-Client-Test</h1>
+  <p>Testet den JgLuPledgeApi-Endpunkt eines LimeSurvey-Servers.</p>
+
+  <label for="host">Server-Host (z.B. <code>localhost:8080</code> oder <code>survey.buchon.ch</code>)</label>
+  <input id="host" type="text" value="localhost:8080" placeholder="localhost:8080">
+
+  <label for="survey">Survey-ID</label>
+  <input id="survey" type="text" inputmode="numeric" placeholder="z.B. 161924">
+
+  <button id="go" type="button">Anfrage senden</button>
+
+  <p id="status"></p>
+  <div id="output"><pre id="json"></pre></div>
+
+  <script src="vendor/pretty-print-json.min.js"></script>
+  <script>
+    document.getElementById("go").addEventListener("click", async () => {
+      const host = document.getElementById("host").value.trim().replace(/\/+$/, "");
+      const survey = document.getElementById("survey").value.trim();
+      const status = document.getElementById("status");
+      const output = document.getElementById("output");
+      const pre = document.getElementById("json");
+
+      if (!host || !survey) {
+        status.textContent = "Bitte Host und Survey-ID eingeben.";
+        return;
+      }
+
+      const proto = host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https";
+      const url = `${proto}://${host}/index.php?r=jglupledgeapi/data&survey=${encodeURIComponent(survey)}`;
+
+      status.textContent = "Anfrage: " + url;
+      output.style.display = "none";
+      pre.textContent = "";
+
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        let body;
+        try { body = JSON.parse(text); } catch { body = text; }
+        pre.innerHTML = typeof body === "string" ? body : prettyPrintJson.toHtml(body);
+        output.style.display = "block";
+        status.textContent = `HTTP ${res.status} – ${url}`;
+      } catch (err) {
+        status.textContent = "Fehler: " + err.message + " (CORS? Server erreichbar?)";
+      }
+    });
+  </script>
+</body>
+</html>
