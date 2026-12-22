@@ -284,7 +284,7 @@
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 3rem;
-    align-items: start;
+    align-items: stretch;
   }
 
   @media (max-width: 860px) { .u-grid { grid-template-columns: 1fr; } }
@@ -357,48 +357,17 @@
   .s-person strong { display: block; }
   .s-person span { font-size: 0.85rem; opacity: 0.85; }
 
-  /* Formular-Karte */
-  .u-card {
-    background: var(--weiss);
-    color: var(--tinte);
+  /* Eingebettete Umfrage (ersetzt das frühere Formular).
+     So hoch wie die linke Spalte (min-height als Fallback auf schmalen Screens). */
+  .u-survey {
+    width: 100%;
+    height: 100%;
+    min-height: 42rem;
+    border: 0;
     border-radius: 0.35rem;
-    padding: 2rem 1.75rem;
-    display: grid;
-    gap: 0.35rem;
+    background: var(--weiss);
     box-shadow: 0 12px 30px rgba(29, 43, 18, 0.25);
   }
-
-  .u-card h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 0.75rem; }
-
-  .u-card label { font-weight: 700; font-size: 0.9rem; margin-top: 0.5rem; }
-
-  .u-card input[type="text"], .u-card input[type="email"], .u-card input[type="tel"] {
-    font: inherit;
-    padding: 0.6rem 0.8rem;
-    border: 2px solid var(--tinte);
-    border-radius: 0.25rem;
-    background: var(--weiss);
-  }
-
-  .u-card input:focus { outline: 2px solid var(--magenta); outline-offset: 1px; }
-
-  .u-card fieldset {
-    border: none;
-    margin-top: 1.25rem;
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .u-card legend { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
-
-  .u-check { display: flex; align-items: baseline; gap: 0.5rem; font-weight: 400; font-size: 0.95rem; }
-  .u-check input { accent-color: var(--magenta); }
-  .u-check small { color: #5a6b4a; }
-
-  .u-datenschutz { font-size: 0.85rem; margin-top: 1rem; }
-  .u-datenschutz a { color: var(--tinte); }
-
-  .u-submit { margin-top: 0.75rem; width: 100%; }
 
   /* ---------- Spenden ---------- */
   .spende { background: var(--weiss); }
