@@ -10,9 +10,9 @@
  *
  * Einstellungen pro Umfrage (Survey-Einstellungen → Plugin-Einstellungen),
  * mit Fallback auf die globalen Plugin-Einstellungen:
- *   allowedFields – kommagetrennte Spaltennamen der Antwort-Tabelle (z.B. "Q7,Q8")
+ *   allowedFields – kommagetrennte Fragecodes/Systemspalten (z.B. "Q001,Q002,submitdate")
  *   filterField   – optional: nur Antworten mit diesem Feld …
- *   filterValue   – … = diesem Wert werden ausgegeben (z.B. Q9="A")
+ *   filterValue   – … = diesem Wert werden ausgegeben (z.B. Q003="A")
  */
 class JgLuPledgeApi extends PluginBase
 {
@@ -28,20 +28,29 @@ class JgLuPledgeApi extends PluginBase
     protected $settings = [
         'allowedFields' => [
             'type' => 'string',
-            'label' => 'Erlaubte Felder (Spaltennamen der Antwort-Tabelle, kommagetrennt, z.B. "Q7,Q8")',
+            'label' => 'Erlaubte Felder (Fragecodes/Systemspalten, kommagetrennt, z.B. "Q001,Q002,submitdate")',
             'default' => '',
         ],
         'filterField' => [
             'type' => 'string',
-            'label' => 'Filter-Feld (Spaltenname, leer = kein Filter)',
+            'label' => 'Filter-Feld (Fragecode/Spaltenname, leer = kein Filter)',
             'default' => '',
         ],
         'filterValue' => [
             'type' => 'string',
-            'label' => 'Filter-Wert (nur Antworten mit filterField = filterValue werden ausgegeben)',
+            'label' => 'Filter-Wert (nur Antworten mit filterField = filterValue)',
             'default' => '',
         ],
     ];
+
+    /** Endpunkt-Route, auf die reagiert wird. */
+    const ROUTE = 'jglupledgeapi/data';
+
+    /**
+     * Systemspalten der Antwort-Tabelle, die freigegeben werden dürfen.
+     * Achtung: token/seed sind bewusst NICHT enthalten – der Endpunkt ist öffentlich.
+     */
+    const SYSTEM_COLS = ['id', 'submitdate', 'lastpage', 'startlanguage', 'startdate', 'datestamp', 'quota_exit'];
 
     public function init()
     {
@@ -61,35 +70,31 @@ class JgLuPledgeApi extends PluginBase
     {
         $event = $this->getEvent();
         $sid = (int) $event->get('survey');
+        $settings = [];
+        foreach (array_keys($this->settings) as $key) {
+            $settings[$key] = [
+                'type' => $this->settings[$key]['type'],
+                'label' => $this->gT($this->settings[$key]['label']),
+                'current' => $this->get($key, 'Survey', $sid, ''),
+            ];
+        }
         $event->set("surveysettings.{$this->id}", [
             'name' => get_class($this),
-            'settings' => [
-                'allowedFields' => [
-                    'type' => 'string',
-                    'label' => $this->gT('Erlaubte Felder (Spaltennamen, kommagetrennt, z.B. "Q7,Q8")'),
-                    'current' => $this->get('allowedFields', 'Survey', $sid, ''),
-                ],
-                'filterField' => [
-                    'type' => 'string',
-                    'label' => $this->gT('Filter-Feld (Spaltenname, leer = kein Filter)'),
-                    'current' => $this->get('filterField', 'Survey', $sid, ''),
-                ],
-                'filterValue' => [
-                    'type' => 'string',
-                    'label' => $this->gT('Filter-Wert (nur Antworten mit filterField = filterValue)'),
-                    'current' => $this->get('filterValue', 'Survey', $sid, ''),
-                ],
-            ],
+            'settings' => $settings,
         ]);
     }
 
     /**
-     * Speichert die umfrage-spezifischen Einstellungen (Survey-Modell).
+     * Speichert die umfrage-spezifischen Einstellungen (Survey-Modell) –
+     * nur die deklarierten Einstellungsnamen werden übernommen.
      */
     public function newSurveySettings()
     {
         $event = $this->getEvent();
         foreach ((array) $event->get('settings') as $name => $value) {
+            if (!array_key_exists($name, $this->settings)) {
+                continue;
+            }
             $this->set($name, $value, 'Survey', $event->get('survey'));
         }
     }
@@ -101,30 +106,25 @@ class JgLuPledgeApi extends PluginBase
     public function handleApiRequest()
     {
         $request = Yii::app()->request;
-        $route = (string) $request->getParam('r', '') . ' ' . (string) $request->getPathInfo();
-        if (stripos($route, 'jglupledgeapi/data') === false) {
-            return;
+        // Exakter Routen-Match (kein Substring), damit keine fremden Routen hijackt werden.
+        $route = (string) $request->getParam('r', '');
+        if ($route !== '' && $route !== self::ROUTE) {
+            $path = (string) $request->getPathInfo();
+            if (trim($path, '/') !== self::ROUTE) {
+                return;
+            }
         }
 
-        // 1. Survey-ID
+        // 1. Survey-ID (int-cast: kann nicht in SQL injiziert werden)
         $sid = (int) $request->getParam('survey', 0);
         if ($sid <= 0) {
             $this->jsonResponse(['error' => 'missing survey'], 400);
         }
 
         // 2. Einstellungen: pro Umfrage (Survey-Modell), Fallback global
-        $allowedFields = (string) $this->get('allowedFields', 'Survey', $sid, null);
-        if ($allowedFields === null || $allowedFields === '') {
-            $allowedFields = (string) $this->get('allowedFields', null, null, '');
-        }
-        $filterField = (string) $this->get('filterField', 'Survey', $sid, null);
-        if ($filterField === null) {
-            $filterField = (string) $this->get('filterField', null, null, '');
-        }
-        $filterValue = (string) $this->get('filterValue', 'Survey', $sid, null);
-        if ($filterValue === null) {
-            $filterValue = (string) $this->get('filterValue', null, null, '');
-        }
+        $allowedFields = $this->resolveSetting('allowedFields', $sid);
+        $filterFieldRaw = $this->resolveSetting('filterField', $sid);
+        $filterValue = $this->resolveSetting('filterValue', $sid);
 
         $allowed = array_values(array_filter(array_map('trim', explode(',', $allowedFields))));
         if (!$allowed) {
@@ -133,13 +133,16 @@ class JgLuPledgeApi extends PluginBase
 
         // 3. Nur Whitelist-Spalten aus der Antwort-Tabelle lesen (read-only)
         $db = Yii::app()->db;
-        $table = '{{responses_' . $sid . '}}';
         try {
             $exists = $db->createCommand("SHOW TABLES LIKE 'lime_responses_" . $sid . "'")->queryScalar();
             if (!$exists) {
                 $this->jsonResponse(['error' => 'unknown survey'], 404);
             }
+
+            // Fragecodes und Filter-Feld in einem Durchlauf auflösen
             $allowed = $this->mapFields($allowed, $sid);
+            $filterMapped = $filterFieldRaw !== '' ? $this->mapFields([$filterFieldRaw], $sid) : [];
+            $filterField = $filterMapped[0] ?? '';
             if (!$allowed) {
                 $this->jsonResponse(['error' => 'no valid fields configured'], 500);
             }
@@ -152,15 +155,14 @@ class JgLuPledgeApi extends PluginBase
             // falls die Frage Subquestions hat und keine eigene Spalte existiert.
             $expanded = [];
             foreach ($allowed as $col) {
-                if (preg_match('/^Q\d+$/', $col) && !in_array($col, $existingCols, true)) {
+                if (in_array($col, $existingCols, true)) {
+                    $expanded[] = $col;
+                } elseif (preg_match('/^Q\d+$/', $col)) {
                     foreach ($existingCols as $ec) {
                         if (strpos($ec, $col . '_S') === 0) {
                             $expanded[] = $ec;
                         }
                     }
-                }
-                if (in_array($col, $existingCols, true)) {
-                    $expanded[] = $col;
                 }
             }
             $allowed = array_values(array_unique($expanded));
@@ -168,17 +170,15 @@ class JgLuPledgeApi extends PluginBase
                 $this->jsonResponse(['error' => 'none of the configured fields exist in the response table'], 500);
             }
 
+            // Spalten werden zusätzlich gequotet; der Wert kommt ohnehin nur aus SHOW COLUMNS.
+            $selectCols = array_map(function ($c) use ($db) { return $db->quoteColumnName($c); }, $allowed);
             $query = $db->createCommand()
-                ->select(implode(',', $allowed))
-                ->from($table)
+                ->select(implode(',', $selectCols))
+                ->from('{{responses_' . $sid . '}}')
                 ->where('submitdate IS NOT NULL');
 
-            // 4. Optionaler Filter: nur Antworten, bei denen filterField = filterValue
-            if ($filterField !== '') {
-                $mapped = $this->mapFields([$filterField], $sid);
-                $filterField = $mapped[0] ?? '';
-            }
-            // Filter nur anwenden, wenn die Spalte in der Antwort-Tabelle existiert
+            // 4. Optionaler Filter: nur Antworten, bei denen filterField = filterValue.
+            //    Spaltenname gequotet, Wert als bound parameter.
             if ($filterField !== '' && in_array($filterField, $existingCols, true)) {
                 $query->andWhere($db->quoteColumnName($filterField) . ' = :filterValue')
                       ->bindValue(':filterValue', $filterValue);
@@ -193,15 +193,24 @@ class JgLuPledgeApi extends PluginBase
     }
 
     /**
+     * Liefert eine Einstellung: zuerst pro Umfrage (Survey-Modell), dann global.
+     */
+    protected function resolveSetting($key, $sid)
+    {
+        $value = $this->get($key, 'Survey', $sid, null);
+        if ($value === null || $value === '') {
+            $value = $this->get($key, null, null, '');
+        }
+        return (string) $value;
+    }
+
+    /**
      * Übersetzt Fragecodes (z.B. "Q001") in Tabellenspalten (z.B. "Q7").
-     * Systemspalten (id, submitdate, token, …) bleiben unverändert.
-     * Ungültige Eingaben werden verworfen.
+     * Erlaubte Systemspalten bleiben unverändert; ungültige/unbekannte
+     * Eingaben werden verworfen, damit die Abfrage nicht fehlschlägt.
      */
     protected function mapFields(array $fields, $sid)
     {
-        // Bekannte Systemspalten der Antwort-Tabelle – alles andere muss ein Fragecode sein.
-        $systemCols = ['id', 'token', 'submitdate', 'lastpage', 'startlanguage', 'seed', 'startdate', 'datestamp', 'quota_exit'];
-
         $map = [];
         $codes = [];
         foreach ($fields as $f) {
@@ -209,10 +218,10 @@ class JgLuPledgeApi extends PluginBase
             if ($f === '' || !preg_match('/^[A-Za-z0-9_]+$/', $f)) {
                 continue; // ungültig -> wird verworfen
             }
-            if (in_array($f, $systemCols, true)) {
+            if (in_array($f, self::SYSTEM_COLS, true)) {
                 $map[$f] = $f;
             } else {
-                $codes[] = $f; // Fragecode -> wird unten nachgeschlagen
+                $codes[] = $f; // Fragecode -> wird unten per bound param nachgeschlagen
             }
         }
         if ($codes) {
@@ -230,8 +239,6 @@ class JgLuPledgeApi extends PluginBase
             if (isset($map[$f])) {
                 $out[] = $map[$f];
             }
-            // Unbekannte Einträge (z.B. "Q00" ohne passende Frage) werden fallengelassen,
-            // damit die Abfrage nicht an einer nicht existierenden Spalte scheitert.
         }
         return array_values(array_unique($out));
     }
@@ -239,9 +246,10 @@ class JgLuPledgeApi extends PluginBase
     protected function jsonResponse(array $data, $status = 200)
     {
         http_response_code($status);
-        header('Content-Type: application/json');
+        header('Content-Type: application/json; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
         header('Access-Control-Allow-Origin: *');
-        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+        echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         Yii::app()->end();
     }
 }
