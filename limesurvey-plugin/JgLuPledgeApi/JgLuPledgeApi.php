@@ -1,11 +1,11 @@
 <?php
 /**
- * SurveyDataApi – LimeSurvey-Plugin
+ * JgLuPledgeApi – LimeSurvey-Plugin
  *
  * Schreibgeschützter, öffentlich erreichbarer JSON-Endpunkt, der nur die
  * freigegebenen Antwortfelder einer Umfrage ausgibt – optional gefiltert.
  *
- * Aufruf:  /index.php?r=surveydataapi/data&survey=<SID>
+ * Aufruf:  /index.php?r=jglupledgeapi/data&survey=<SID>
  * Antwort: {"survey": <SID>, "fields": [...], "responses": [...]}
  *
  * Einstellungen pro Umfrage (Survey-Einstellungen → Plugin-Einstellungen),
@@ -14,16 +14,16 @@
  *   filterField   – optional: nur Antworten mit diesem Feld …
  *   filterValue   – … = diesem Wert werden ausgegeben (z.B. Q9="A")
  */
-class SurveyDataApi extends PluginBase
+class JgLuPledgeApi extends PluginBase
 {
     protected $storage = 'DbStorage';
-    static protected $name = 'SurveyDataApi';
+    static protected $name = 'JgLuPledgeApi';
     static protected $description = 'Read-only, field-whitelisted public JSON endpoint for survey responses.';
 
     /**
      * Deklariert die Plugin-Einstellungen für das Admin-UI
-     * (global: Configuration → Plugins → SurveyDataApi → Einstellungen;
-     *  pro Umfrage: Survey → Settings → Plugins → SurveyDataApi).
+     * (global: Configuration → Plugins → JgLuPledgeApi → Einstellungen;
+     *  pro Umfrage: Survey → Settings → Plugins → JgLuPledgeApi).
      */
     protected $settings = [
         'allowedFields' => [
@@ -102,7 +102,7 @@ class SurveyDataApi extends PluginBase
     {
         $request = Yii::app()->request;
         $route = (string) $request->getParam('r', '') . ' ' . (string) $request->getPathInfo();
-        if (stripos($route, 'surveydataapi/data') === false) {
+        if (stripos($route, 'jglupledgeapi/data') === false) {
             return;
         }
 
@@ -144,6 +144,30 @@ class SurveyDataApi extends PluginBase
                 $this->jsonResponse(['error' => 'no valid fields configured'], 500);
             }
 
+            // Nur Spalten auswählen, die in der Antwort-Tabelle tatsächlich existieren
+            // (Frage evtl. nach der letzten Aktivierung hinzugekommen).
+            $existing = $db->createCommand("SHOW COLUMNS FROM `lime_responses_" . $sid . "`")->queryAll(true, []);
+            $existingCols = array_map(function ($c) { return $c['Field']; }, $existing);
+            // Q<qid> erweitern auf vorhandene Subquestion-Spalten (Q<qid>_S<n>),
+            // falls die Frage Subquestions hat und keine eigene Spalte existiert.
+            $expanded = [];
+            foreach ($allowed as $col) {
+                if (preg_match('/^Q\d+$/', $col) && !in_array($col, $existingCols, true)) {
+                    foreach ($existingCols as $ec) {
+                        if (strpos($ec, $col . '_S') === 0) {
+                            $expanded[] = $ec;
+                        }
+                    }
+                }
+                if (in_array($col, $existingCols, true)) {
+                    $expanded[] = $col;
+                }
+            }
+            $allowed = array_values(array_unique($expanded));
+            if (!$allowed) {
+                $this->jsonResponse(['error' => 'none of the configured fields exist in the response table'], 500);
+            }
+
             $query = $db->createCommand()
                 ->select(implode(',', $allowed))
                 ->from($table)
@@ -151,9 +175,11 @@ class SurveyDataApi extends PluginBase
 
             // 4. Optionaler Filter: nur Antworten, bei denen filterField = filterValue
             if ($filterField !== '') {
-                $filterField = (string) $this->mapFields([$filterField], $sid)[0] ?? '';
+                $mapped = $this->mapFields([$filterField], $sid);
+                $filterField = $mapped[0] ?? '';
             }
-            if ($filterField !== '' && preg_match('/^[A-Za-z0-9_]+$/', $filterField)) {
+            // Filter nur anwenden, wenn die Spalte in der Antwort-Tabelle existiert
+            if ($filterField !== '' && in_array($filterField, $existingCols, true)) {
                 $query->andWhere($db->quoteColumnName($filterField) . ' = :filterValue')
                       ->bindValue(':filterValue', $filterValue);
             }
@@ -173,15 +199,22 @@ class SurveyDataApi extends PluginBase
      */
     protected function mapFields(array $fields, $sid)
     {
+        // Bekannte Systemspalten der Antwort-Tabelle – alles andere muss ein Fragecode sein.
+        $systemCols = ['id', 'token', 'submitdate', 'lastpage', 'startlanguage', 'seed', 'startdate', 'datestamp', 'quota_exit'];
+
         $map = [];
+        $codes = [];
         foreach ($fields as $f) {
             $f = trim((string) $f);
             if ($f === '' || !preg_match('/^[A-Za-z0-9_]+$/', $f)) {
-                continue;
+                continue; // ungültig -> wird verworfen
             }
-            $map[$f] = $f;
+            if (in_array($f, $systemCols, true)) {
+                $map[$f] = $f;
+            } else {
+                $codes[] = $f; // Fragecode -> wird unten nachgeschlagen
+            }
         }
-        $codes = array_keys($map);
         if ($codes) {
             $db = Yii::app()->db;
             $in = implode(',', array_fill(0, count($codes), '?'));
@@ -197,6 +230,8 @@ class SurveyDataApi extends PluginBase
             if (isset($map[$f])) {
                 $out[] = $map[$f];
             }
+            // Unbekannte Einträge (z.B. "Q00" ohne passende Frage) werden fallengelassen,
+            // damit die Abfrage nicht an einer nicht existierenden Spalte scheitert.
         }
         return array_values(array_unique($out));
     }
