@@ -69,7 +69,7 @@ body {
 
 /* --- Wahl-Abschnitte: Überschrift pro Wahl-Organ, darunter die Karten --- */
 .election-section + .election-section {
-  margin-top: 4.5rem;
+  margin-top: 1rem;
 }
 
 /* --- Karten-Grid --- */
@@ -104,6 +104,7 @@ body {
 /* --- Einzelne Karte --- */
 .card {
   width: 340px;
+  min-height: 560px; /* einheitliche Höhe: %-Position des Hintergrunds bleibt konstant */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -112,10 +113,13 @@ body {
   /* Kein eigenes Karten-Panel: Foto und Text liegen direkt auf dem
      Seitenhintergrund, nur ein sanfter Schatten hebt die Karte ab. */
   padding: 0 0 1.4rem;
-  /* Auf dem Abschnitts-Hintergrund (grün + Karte) kein schwebendes Panel:
+  /* Auf dem Abschnitts-Hintergrund kein schwebendes Panel:
     Foto und Text liegen direkt auf dem Hintergrund. */
   box-shadow: none;
-  background: transparent;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 170%;
 }
 
 .portrait {
@@ -128,24 +132,25 @@ body {
 /* --- Abschnitts-Titel (Wahl-Slogan) --- */
 /* --- Abschnitts-Hintergründe: weisse Karte auf grün, hinter den Kandidat*innen-Bildern --- */
 .election-section {
-  padding: 2.5rem 1.5rem;
+  padding: 1rem 1.5rem;
   /* Kein grünes Panel: nur die Karten-Kontur als Hintergrund, direkt auf dem Seitenhintergrund */
   background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: center center; /* vertikal zentriert */
-  background-size: min(1100px, 95%); /* grössere Kontur */
 }
 
-.election-lucerne_executive {
+.election-lucerne_executive .card {
   background-image: url("images/261204_LuzernKarte.webp");
 }
 
-.election-lucerne_city_legislative {
+.election-lucerne_city_legislative .card {
   background-image: url("images/261025_Karte_LuzernStadt_White.webp");
+  background-position: center -44px;
+  background-size: 115%;
 }
 
-.election-lucerne_country_legislative {
+.election-lucerne_country_legislative .card {
   background-image: url("images/260918_Pixel_LuzernLand_white.webp");
+  background-position: center -77px;
+  background-size: 115%;
 }
 
 .election-heading {
