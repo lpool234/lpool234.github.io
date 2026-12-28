@@ -1,0 +1,68 @@
+/* Bausteine – Kartenübersicht der Design-Elemente */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Mada", sans-serif;
+  background: #f6f8f2;
+  color: #1d2b12;
+  padding: 2rem 1.5rem 4rem;
+}
+
+header {
+  max-width: 72rem;
+  margin: 0 auto 2rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  color: #5a6b4a;
+}
+
+.grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(29, 43, 18, 0.12);
+}
+
+.thumb {
+  background: #82b623; /* kräftiges Grün – weisse Outlines (96% transparent) bleiben sichtbar */
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}

@@ -26,6 +26,12 @@ const IDEAS = [
     title: "Design einer möglichen Integration in Webseite"
   },
   {
+    href: "ideas/bausteine/index.html",
+    section: "jungegruene",
+    title: "Bausteine",
+    description: "Kartenübersicht aller Design-Elemente aus «6 Bausteine» (als WebP)."
+  },
+  {
     href: "ideas/malinezimmermann.ch/index.html",
     section: "malinezimmermann.ch",
     title: "Maline Zimmermann",
