@@ -11,6 +11,13 @@
 
   html { scroll-behavior: smooth; }
 
+  /* nur der Regular-Schnitt ist vorhanden — wird für alle Gewichte registriert */
+  @font-face {
+    font-family: "Bowlby One SC";
+    src: url("fonts/BowlbyOneSC-Regular.ttf") format("truetype");
+    font-weight: 400 900;
+  }
+
   body {
     color: var(--tinte);
     background: var(--papier);
@@ -22,21 +29,15 @@
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
 
-  h1, h2, h3 { line-height: 1.2; font-weight: 800; }
+  h1, h2, h3 {
+    line-height: 1.2;
+    font-weight: 800;
+    font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  }
 
   .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
 
   section { padding: 4.5rem 0; }
-
-  .kicker {
-    display: inline-block;
-    color: var(--magenta);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.85rem;
-    margin-bottom: 0.5rem;
-  }
 
   h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 1.25rem; }
 
@@ -137,6 +138,11 @@
     margin: 0 auto 1rem;
   }
 
+  .hero-title {
+    color: var(--magenta);
+    text-transform: uppercase;
+  }
+
   .hero .lead {
     font-size: 1.05rem;
     max-width: 52ch;
@@ -164,9 +170,10 @@
     aspect-ratio: 3 / 4;
     object-fit: cover;
     margin: 2.5rem auto 0;
-    border: 6px solid var(--weiss);
-    border-radius: 0.5rem;
-    box-shadow: 0 10px 24px rgba(29, 43, 18, 0.22);
+    border: 6px solid #ffffff;
+    outline: 3px solid #000000;
+    border-radius: 0;
+    box-shadow: 6px 6px 0 #000000;
     transform: rotate(-1deg);
   }
 
@@ -180,8 +187,10 @@
 
   .about-grid img {
     width: 100%;
-    border-radius: 1rem;
-    box-shadow: 0 12px 30px rgba(29, 43, 18, 0.25);
+    border: 6px solid #ffffff;
+    outline: 3px solid #000000;
+    border-radius: 0;
+    box-shadow: 6px 6px 0 #000000;
   }
 
   .fakten {
@@ -208,10 +217,11 @@
 
   .thema {
     border: 5px solid var(--gruen);
+    outline: 3px solid #000000; /* schwarze Kontur wie bei den Kandidat*innen-Namen */
     background: var(--weiss);
     border-radius: 0;
     padding: 1.5rem;
-    box-shadow: 0 4px 14px rgba(29, 43, 18, 0.08);
+    box-shadow: 5px 5px 0 #000000;
   }
 
   .thema:nth-child(even) { border-color: var(--magenta); }
@@ -247,7 +257,8 @@
   .thema p + p { margin-top: 0.75rem; }
 
   /* ---------- Zitat ---------- */
-  .zitat { background: var(--gruen); color: var(--weiss); text-align: center; }
+  /* Farbe wird vom Scroll-Hintergrund geerbt (schwarz auf grün, weiss auf pink) */
+  .zitat { background: var(--gruen); text-align: center; }
 
   .zitat blockquote { font-size: clamp(1.4rem, 3.5vw, 2.1rem); font-weight: 700; max-width: 30ch; margin: 0 auto; }
 
@@ -268,8 +279,10 @@
     height: 100%;
     object-fit: cover;
     aspect-ratio: 4 / 5;
-    border-radius: 0.75rem;
-    box-shadow: 0 6px 18px rgba(29, 43, 18, 0.15);
+    border: 6px solid #ffffff;
+    outline: 3px solid #000000;
+    border-radius: 0;
+    box-shadow: 6px 6px 0 #000000;
     transition: transform 0.25s;
   }
 
@@ -385,11 +398,12 @@
   .spende img.qr {
     width: 220px;
     height: auto;
-    border: 1px solid #dfe7d3;
-    border-radius: 0.75rem;
+    border: 6px solid #ffffff;
+    outline: 3px solid #000000;
+    border-radius: 0;
     padding: 0.5rem;
     background: var(--weiss);
-    box-shadow: 0 6px 18px rgba(29, 43, 18, 0.12);
+    box-shadow: 6px 6px 0 #000000;
   }
 
   .spende table { border-collapse: collapse; margin-top: 1rem; }
@@ -489,3 +503,39 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
+/* --- Test: Scroll-Farbverlauf grün → pink (von Kandidat*innen-Karten übernommen) --- */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+.bg-green {
+  background: linear-gradient(180deg, #ffffff 0%, #e7f5df 18%, #b5dc8e 45%, #8bc34a 78%, #74a63a 100%);
+}
+.bg-pink {
+  background: linear-gradient(135deg, #e91e8c 0%, #f0559f 55%, #f472b6 100%);
+  opacity: 0;
+  transition: opacity 0.1s linear;
+}
+/* Riesige Kantons-Kontur als Hintergrund (wie bei den Kandidat*innen-Karten) */
+.bg-map {
+  background-image: url("images/luzern-karte.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.35;
+}
+/* Im Testmodus sind die Sections transparent, damit der Verlauf sichtbar ist */
+body.scrolltest section,
+body.scrolltest .hero {
+  background: transparent !important;
+}
+/* Textfarbe folgt dem Hintergrund: schwarz auf grün, weiss auf pink */
+body.scrolltest { transition: color 0.3s linear; }
+body.scrolltest.on-pink { color: var(--weiss); }
+body.scrolltest.on-pink .fakten li::before,
+body.scrolltest.on-pink .kontakt li::before { color: var(--weiss); }
+body.scrolltest.on-pink .galerie-grid figcaption,
+body.scrolltest.on-pink .spende td:first-child,
+body.scrolltest.on-pink .spende .hinweis { color: rgba(255, 255, 255, 0.85); }

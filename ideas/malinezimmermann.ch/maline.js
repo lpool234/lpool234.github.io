@@ -27,3 +27,21 @@ if (sSearch && sList && sCount) {
     });
   });
 }
+
+// Test: Pink-Verlauf ab #unterstuetzen einblenden (wie Kandidat*innen-Karten)
+const bgPink = document.querySelector(".bg-pink");
+function updateScrollBg() {
+  if (!bgPink) return;
+  const target = document.getElementById("unterstuetzen");
+  if (!target) { bgPink.style.opacity = "0"; return; }
+  const top = target.getBoundingClientRect().top + window.scrollY;
+  const start = top - window.innerHeight * 0.8;
+  const end = top - window.innerHeight * 0.2;
+  const t = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+  bgPink.style.opacity = String(t);
+  // Textfarbe mit dem Hintergrund koppeln: schwarz auf grün, weiss auf pink
+  document.body.classList.toggle("on-pink", t >= 0.5);
+}
+window.addEventListener("scroll", updateScrollBg, { passive: true });
+window.addEventListener("resize", updateScrollBg);
+window.addEventListener("load", updateScrollBg);
