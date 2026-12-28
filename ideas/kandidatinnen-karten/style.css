@@ -139,6 +139,7 @@ body {
 
 .election-lucerne_executive .card {
   background-image: url("images/261204_LuzernKarte.webp");
+  background-position: center 0px;
 }
 
 .election-lucerne_city_legislative .card {
