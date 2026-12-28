@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Konvertiert alle bereitgestellten Fotos in WebP für die Kandidat*innen-Karten.
+"""Konvertiert alle Design-Elemente in WebP für die Bausteine-Galerie.
 
 Quelle:  assets/raw/          (jpg, jpeg, png, bmp, tiff)
 Ziel:    images/<dateiname>.webp
 
 Dateinamen ohne Endung entsprechen dem slug der Person in
-data/kandidaten.json (z.B. billie-maude-schweizer.jpg ->
-images/billie-maude-schweizer.webp).
+<datei>.webp (z.B. 261226_Herz_green.png -> images/261226_Herz_green.webp).
 
 Optionen:
   --quality N     WebP-Qualität 1-100 (Standard: 85)

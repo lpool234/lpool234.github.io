@@ -113,8 +113,6 @@ body {
   /* Kein eigenes Karten-Panel: Foto und Text liegen direkt auf dem
      Seitenhintergrund, nur ein sanfter Schatten hebt die Karte ab. */
   padding: 0 0 1.4rem;
-  /* Auf dem Abschnitts-Hintergrund kein schwebendes Panel:
-    Foto und Text liegen direkt auf dem Hintergrund. */
   box-shadow: none;
   background-color: transparent;
   background-repeat: no-repeat;
@@ -129,29 +127,34 @@ body {
   object-position: top center;
 }
 
-/* --- Abschnitts-Titel (Wahl-Slogan) --- */
-/* --- Abschnitts-Hintergründe: weisse Karte auf grün, hinter den Kandidat*innen-Bildern --- */
+/* --- Abschnitts-Hintergründe: weisse Karten-Kontur hinter den Kandidat*innen-Bildern --- */
 .election-section {
   padding: 1rem 1.5rem;
   /* Kein grünes Panel: nur die Karten-Kontur als Hintergrund, direkt auf dem Seitenhintergrund */
   background-color: transparent;
 }
 
+/* Gemeinsame Basis für alle Abschnitts-Karten, nur Bild und Offset variieren */
+.election-lucerne_executive .card,
+.election-lucerne_city_legislative .card,
+.election-lucerne_country_legislative .card {
+  background-position: center 0;
+  background-size: 115%;
+}
+
 .election-lucerne_executive .card {
   background-image: url("images/261204_LuzernKarte.webp");
-  background-position: center 0px;
+  background-size: 170%;
 }
 
 .election-lucerne_city_legislative .card {
   background-image: url("images/261025_Karte_LuzernStadt_White.webp");
   background-position: center -44px;
-  background-size: 115%;
 }
 
 .election-lucerne_country_legislative .card {
   background-image: url("images/260918_Pixel_LuzernLand_white.webp");
   background-position: center -77px;
-  background-size: 115%;
 }
 
 .election-heading {
