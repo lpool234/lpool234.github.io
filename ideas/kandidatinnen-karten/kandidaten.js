@@ -1,5 +1,5 @@
 const DEFAULT_IMAGE = "images/default.png";
-const PORTRAIT_IMAGE = "images/maline-zimmermann.webp";
+const PORTRAIT_IMAGE = "images/samuel-asal.webp";
 
 // Wahl-Organ -> Abschnitts-Titel (muss zu tools/build_kandidaten.py passen)
 const ELECTION_SLOGANS = {
@@ -58,7 +58,7 @@ fetchJson("data/kandidaten.json")
       if (members.length === 0) continue; // Gruppe ohne Kandidat*innen keinen Abschnitt zeigen
 
       const section = document.createElement("section");
-      section.className = "election-section";
+      section.className = "election-section election-" + election;
 
       const heading = document.createElement("h2");
       heading.className = "election-heading";
