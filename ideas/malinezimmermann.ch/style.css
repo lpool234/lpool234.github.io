@@ -26,10 +26,14 @@
 
   /* one font everywhere — buttons and form fields otherwise use the browser default */
   body, button, input, textarea, select, .btn {
-    font-family: "Bowlby One SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
 
-  h1, h2, h3 { line-height: 1.2; font-weight: 800; }
+  h1, h2, h3 {
+    line-height: 1.2;
+    font-weight: 800;
+    font-family: "Bowlby One SC", "Segoe UI", sans-serif;
+  }
 
   .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
 
@@ -132,6 +136,11 @@
     line-height: 1.18;
     max-width: 22ch;
     margin: 0 auto 1rem;
+  }
+
+  .hero-title {
+    color: var(--magenta);
+    text-transform: uppercase;
   }
 
   .hero .lead {
