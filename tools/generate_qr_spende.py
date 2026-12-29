@@ -10,36 +10,44 @@ Output:  images/malinezimmermann.ch/qr-spende.webp (lossless, EC-Level M,
          Schweizerkreuz 7/46 der Codebreite zentriert)
 """
 
+import hashlib
+import io
 import os
 
 import qrcode
 from PIL import Image, ImageDraw
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTPUT = os.path.join(REPO_ROOT, "images", "malinezimmermann.ch", "qr-spende.webp")
+QR_DIR = os.path.join(REPO_ROOT, "images", "malinezimmermann.ch")
 
 CREDITOR = {
     "iban": "CH2408390038559810005",
     "name": "Junge Grüne Kanton Luzern",
-    "address": "Brügligasse 9",
+    "street": "Brügligasse",   # Typ S: Strasse und Hausnummer getrennt
+    "house": "9",
     "zip": "6004",
     "town": "Luzern",
     "country": "CH",
 }
 
+ADDITIONAL_INFO = "Regierungsrat 2027 JG Luzern"
+
 
 def build_payload() -> str:
-    """SPC-Payload nach SIX IG v2.4, Feldpositionen fix (leere Felder = leere Zeilen)."""
+    """SPC-Payload nach SIX IG v2.4, Feldpositionen fix (leere Felder = leere Zeilen).
+
+    Adresskodierung wie beim SP-QR-Code: Typ S (strukturiert, 7 Creditor-Felder).
+    """
     lines = (
         ["SPC", "0200", "1"]                                   # Header
         + [CREDITOR["iban"]]                                    # Konto
-        + ["K", CREDITOR["name"], CREDITOR["address"],
-           CREDITOR["zip"], CREDITOR["town"], CREDITOR["country"]]  # Creditor (K = kombiniert)
+        + ["S", CREDITOR["name"], CREDITOR["street"], CREDITOR["house"],
+           CREDITOR["zip"], CREDITOR["town"], CREDITOR["country"]]  # Creditor (S = strukturiert)
         + [""] * 7                                             # Ultimate Creditor (leer)
         + ["", "CHF"]                                          # Betrag (leer = offen), Währung
         + [""] * 7                                             # Ultimate Debtor (leer)
         + ["NON", ""]                                          # Referenztyp NON, Referenz leer
-        + ["", ""]                                             # Additional Information
+        + [ADDITIONAL_INFO, ""]                                # Additional Information
         + ["EPD"]                                              # Trailer
     )
     # IG: CR+LF ist der Standard; LF allein ist zwar zulässig, aber einzelne
@@ -70,9 +78,20 @@ def render_qr(payload: str) -> Image.Image:
 
 def main() -> None:
     img = render_qr(build_payload())
-    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
-    img.save(OUTPUT, "WEBP", lossless=True)
-    print(f"geschrieben: {OUTPUT} ({img.size[0]}x{img.size[1]})")
+    os.makedirs(QR_DIR, exist_ok=True)
+    # Inhalt hashen und Dateiname mit Hash versehen: bei neuem Inhalt ändert
+    # sich die URL von selbst — echtes Cache-Busting ohne manuelles ?v=
+    buf = io.BytesIO()
+    img.save(buf, "WEBP", lossless=True)
+    digest = hashlib.sha256(buf.getvalue()).hexdigest()[:12]
+    output = os.path.join(QR_DIR, f"qr-spende-{digest}.webp")
+    with open(output, "wb") as f:
+        f.write(buf.getvalue())
+    for old in os.listdir(QR_DIR):
+        if old.startswith("qr-spende-") and old.endswith(".webp") and old != os.path.basename(output):
+            os.remove(os.path.join(QR_DIR, old))
+            print(f"entfernt: {old}")
+    print(f"geschrieben: {output} ({img.size[0]}x{img.size[1]})")
 
 
 if __name__ == "__main__":
