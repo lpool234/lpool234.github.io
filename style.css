@@ -396,7 +396,7 @@
   @media (max-width: 700px) { .spende-grid { grid-template-columns: 1fr; justify-items: start; } }
 
   .spende img.qr {
-    width: 220px;
+    width: 260px;
     height: auto;
     border: 6px solid #ffffff;
     outline: 3px solid #000000;
@@ -539,3 +539,5 @@ body.scrolltest.on-pink .kontakt li::before { color: var(--weiss); }
 body.scrolltest.on-pink .galerie-grid figcaption,
 body.scrolltest.on-pink .spende td:first-child,
 body.scrolltest.on-pink .spende .hinweis { color: rgba(255, 255, 255, 0.85); }
+/* Code-Chip hat hellen Hintergrund — Text muss dunkel bleiben */
+body.scrolltest.on-pink .spende code { color: var(--tinte); }
