@@ -14,7 +14,7 @@ import hashlib
 import io
 import os
 
-import qrcode
+import segno
 from PIL import Image, ImageDraw
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +30,7 @@ CREDITOR = {
     "country": "CH",
 }
 
-ADDITIONAL_INFO = "Regierungsrat 2027 JG Luzern"
+ADDITIONAL_INFO = "JUNGE GRÜNE LUZERN"
 
 
 def build_payload() -> str:
@@ -47,7 +47,7 @@ def build_payload() -> str:
         + ["", "CHF"]                                          # Betrag (leer = offen), Währung
         + [""] * 7                                             # Ultimate Debtor (leer)
         + ["NON", ""]                                          # Referenztyp NON, Referenz leer
-        + [ADDITIONAL_INFO, ""]                                # Additional Information
+        + [ADDITIONAL_INFO]                                     # Additional Information (1 Zeile; leer = weglassen)
         + ["EPD"]                                              # Trailer
     )
     # IG: CR+LF ist der Standard; LF allein ist zwar zulässig, aber einzelne
@@ -56,13 +56,20 @@ def build_payload() -> str:
 
 
 def render_qr(payload: str) -> Image.Image:
-    """QR-Code mit EC-Level M, Quiet Zone 4 Module und zentriertem Schweizerkreuz."""
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=4)
-    qr.add_data(payload)
-    qr.make(fit=True)
-    img = qr.make_image(fill_color="black", back_color="white").convert("RGB")
+    """QR-Code mit EC-Level M, Quiet Zone 4 Module und zentriertem Schweizerkreuz.
 
-    modules = qr.modules_count
+    Kodierung: SIX IG — Coding Type 1 bedeutet ISO-8859-1 (Latin-1), NICHT UTF-8.
+    Der Payload wird als Latin-1-Bytes ohne ECI-Header kodiert; strikte Scanner
+    (z. B. Scandit) erwarten genau das. (Umlaute wie ü/ä/ö sind in Latin-1
+    als Einzelbyte enthalten.)
+    """
+    qr = segno.make(payload.encode("iso-8859-1"), error="m", encoding="iso-8859-1", eci=False)
+    buf = io.BytesIO()
+    qr.save(buf, kind="png", scale=10, border=4)
+    buf.seek(0)
+    img = Image.open(buf).convert("RGB")
+
+    modules = qr.version * 4 + 17
     scale = img.size[0] // (modules + 8)          # border=4 -> 8 Quiet-Zone-Module
     code_w = modules * scale
     cross = round(code_w * 7 / 46)              # Schweizerkreuz: 7/46 der Codebreite
@@ -70,9 +77,10 @@ def render_qr(payload: str) -> Image.Image:
     ox = (img.size[0] - cross) // 2
     oy = (img.size[1] - cross) // 2
     d = ImageDraw.Draw(img)
-    d.rectangle([ox, oy, ox + cross, oy + cross], fill="white")
-    d.rectangle([ox + (cross - arm) // 2, oy, ox + (cross + arm) // 2, oy + cross], fill="black")
-    d.rectangle([ox, oy + (cross - arm) // 2, ox + cross, oy + (cross + arm) // 2], fill="black")
+    # Wie beim Referenz-QR (SP): weisses Kreuz auf schwarzem Quadrat
+    d.rectangle([ox, oy, ox + cross, oy + cross], fill="black")
+    d.rectangle([ox + (cross - arm) // 2, oy, ox + (cross + arm) // 2, oy + cross], fill="white")
+    d.rectangle([ox, oy + (cross - arm) // 2, ox + cross, oy + (cross + arm) // 2], fill="white")
     return img
 
 

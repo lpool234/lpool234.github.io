@@ -10,13 +10,13 @@
 
 Quelle: SIX, *Swiss Implementation Guidelines for the QR-bill*, Version 2.4: <https://www.six-group.com/dam/download/banking-services/standardization/qr-bill/ig-qr-bill-v2.4-en.pdf> (ältere stabile Version 2.3: <https://www.six-group.com/dam/download/banking-services/standardization/qr-bill/ig-qr-bill-v2.3-en.pdf>); Übersicht: <https://www.paymentstandards.ch/en/standards/qr-bill.html>
 
-Der Payload ist ein **Textblock aus 31–32 Zeilen** (Felder), getrennt durch **CR+LF**; laut IG ist statt CR+LF auch **LF allein** zulässig. Kodierung: **UTF-8** (Coding Type `1` im Header). Leere Felder **müssen als leere Zeilen присутств** sein, damit die Position der Folgefelder stimmt.
+Der Payload ist ein **Textblock aus 31–32 Zeilen** (Felder), getrennt durch **CR+LF**; laut IG ist statt CR+LF auch **LF allein** zulässig. Kodierung: **ISO-8859-1 (Latin-1)** (Coding Type `1` im Header — NICHT UTF-8). Leere Felder **müssen als leere Zeilen присутств** sein, damit die Position der Folgefelder stimmt.
 
 | Zeilen | Block | Feld | Format / Länge |
 | --- | --- | --- | --- |
 | 1 | Header | `SPC` | fix, «Swiss Payments Code» |
 | 2 | Header | Version | `0200` |
-| 3 | Header | Coding Type | `1` = UTF-8 |
+| 3 | Header | Coding Type | `1` = ISO-8859-1 (Latin-1) |
 | 4 | Konto | IBAN des Creditor | 21 Zeichen, CH/LI, ohne Leerzeichen, Checksumme mod-97 |
 | 5–11 | Creditor | Coding Type (`K` oder `S`), Name, Adresszeile 1 (bzw. Strasse), Adresszeile 2 (bzw. Hausnummer), PLZ, Ort, Land | K = kombinierte Adresse (2 Adresszeilen), S = strukturiert (Strasse + Hausnummer getrennt); Name max. 70, Adresse max. 70, Hausnr. max. 16, PLZ max. 16, Ort max. 35, Land 2 Buchstaben (ISO 3166-1 alpha-2, z. B. `CH`) |
 | 12–18 | Ultimate Creditor | 7 Felder wie Creditor | aktuell **immer leer** lassen |
@@ -115,11 +115,11 @@ Beide Beispiele erzeugen einen gültigen QR-bill für den offenen Betrag; das fe
 ## 5. Gotchas
 
 - **QR-IBAN vs. reguläre IBAN:** QR-IBANs haben eine IID im Bereich **30000–31999** und erfordern zwingend Referenztyp **QRR** (27-stellig). Unser Konto **CH24 0839 …** hat die IID 08390 → **reguläre IBAN**, daher ist **QRR nicht zulässig**; Referenztyp **NON** (leer) oder **SCOR** (ISO 11649, «RF…») verwenden. Quelle: IG v2.4, <https://www.six-group.com/dam/download/banking-services/standardization/qr-bill/ig-qr-bill-v2.4-en.pdf>
-- **Kodierung/Zeilenenden:** Payload ist UTF-8; als Zeilentrenner gilt CR+LF, LF allein ist laut IG ebenfalls zulässig. Keine BOM verwenden.
+- **Kodierung/Zeilenenden:** Payload ist ISO-8859-1 (Latin-1); als Zeilentrenner gilt CR+LF, LF allein ist laut IG ebenfalls zulässig. Keine BOM verwenden.
 - **Feldlängen:** Name/Adresszeilen max. 70 Zeichen, Hausnummer max. 16, PLZ max. 16, Ort max. 35, Land exakt 2 Zeichen; IBAN exakt 21 Zeichen **ohne Leerzeichen**; Betrag max. 15 Zeichen (Punkt als Dezimaltrennzeichen, keine Tausendertrennzeichen); Unstructured Message + Billing Information zusammen max. 140 Zeichen; Währung nur `CHF` oder `EUR`.
 - **Großschreibung:** IBAN, Ländercode (z. B. `CH`), Referenztyp (`QRR`/`SCOR`/`NON`) und Header (`SPC`, `EPD`) sind fixed uppercase; QRR-Referenzen sind rein numerisch, SCOR beginnt mit `RF` + 2 Prüfziffern (ISO 11649).
 - **Leere Felder:** Feldpositionen sind fix — leere optionale Felder (Ultimate Creditor, Ultimate Debtor, Referenz bei NON, Betrag bei offenem Betrag) müssen als **leere Zeilen** im Payload stehen; das Abschneiden von End-Leerzeilen kann Validatoren/Scanner stören. Der Payload endet immer mit der Zeile `EPD`.
-- **Erlaubte Zeichen:** laut IG Basic Latin + Latin-1 Supplement + Latin Extended-A (u. a. ȘșȚț, €) — Umlaute (z. B. «Grüne») sind also unproblematisch in UTF-8.
+- **Erlaubte Zeichen:** laut IG Basic Latin + Latin-1 Supplement + Latin Extended-A (u. a. ȘșȚț, €) — Umlaute (z. B. «Grüne») sind in Latin-1 als Einzelbyte enthalten.
 
 ---
 

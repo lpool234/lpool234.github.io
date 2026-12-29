@@ -28,6 +28,32 @@ if (sSearch && sList && sCount) {
   });
 }
 
+// QR-Code: Klick toggelt Vergrösserung (Touch-Geräte ohne Hover)
+const qr = document.querySelector(".spende img.qr");
+if (qr) {
+  qr.addEventListener("click", () => qr.classList.toggle("zoomed"));
+}
+
+// Kopier-Buttons in der Spenden-Tabelle: Zeilentext in die Zwischenablage
+for (const btn of document.querySelectorAll(".copy-btn")) {
+  btn.addEventListener("click", async () => {
+    const text = btn.parentElement.firstChild.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Fallback für nicht-sichere Kontexte
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    btn.classList.add("copied");
+    setTimeout(() => btn.classList.remove("copied"), 1200);
+  });
+}
+
 // Test: Pink-Verlauf ab #unterstuetzen einblenden (wie Kandidat*innen-Karten)
 const bgPink = document.querySelector(".bg-pink");
 function updateScrollBg() {

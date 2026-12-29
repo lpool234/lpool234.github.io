@@ -10,3 +10,4 @@ Thumbs.db
 
 # Rohquellen der Design-Elemente (gross, nicht ins Repo)
 ideas/bausteine/assets/raw/
+tools/__pycache__/
