@@ -3,39 +3,45 @@
 const IDEAS = [
   {
     hidden: true,
-    href: "ideas/kanton-karte/index.html",
+    href: "kanton-karte/index.html",
     section: "jungegruene",
     title: "Kanton-Karte",
     description: "Interaktive Karte «Junge Grüne in deinem Kanton»: Kanton antippen und die Gemeinde-Karte wird automatisch generiert."
   },
   {
-    href: "ideas/kandidatinnen-karten/index.html",
+    href: "kandidatinnen-karten/index.html",
     section: "jungegruene",
     title: "Kandidat*innen-Karten",
     description: "Karten-Layout für Kandidat*innen: Portrait, Name und Kurzvorstellung im Pink-Look."
   },
   {
-    href: "ideas/fab-maline/index.html",
+    href: "fab-maline/index.html",
     section: "jungegruene",
     title: "FAB: Maline Zimmermann",
     description: "Floating Action Button mit Foto: Ein Tipp öffnet Fakten und Themen (natives Popover, ohne JavaScript)."
   },
   {
-    href: "ideas/lu-header-footer/index.html",
+    href: "lu-header-footer/index.html",
     section: "jungegruene",
     title: "Design einer möglichen Integration in Webseite"
   },
   {
-    href: "ideas/bausteine/index.html",
+    href: "bausteine/index.html",
     section: "jungegruene",
     title: "Bausteine",
     description: "Kartenübersicht aller Design-Elemente aus «6 Bausteine» (als WebP)."
   },
   {
-    href: "ideas/malinezimmermann.ch/index.html",
+    href: "limesurvey/index.html",
+    section: "jungegruene",
+    title: "LimeSurvey Test-Clients",
+    description: "Test-Clients für das JgLuPledgeApi-Plugin: Umfrage-Daten per API abrufen (JSON/XLS)."
+  },
+  {
+    href: "../index.html",
     section: "malinezimmermann.ch",
     title: "Maline Zimmermann",
-    description: "Kandidat*innen-Seite: Themen, Über mich, Unterstützen und Kontakt."
+    description: "Kandidat*innen-Seite (Root der Site): Themen, Über mich, Unterstützen und Kontakt."
   }
 ];
 

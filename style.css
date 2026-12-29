@@ -520,7 +520,7 @@
 }
 /* Riesige Kantons-Kontur als Hintergrund (wie bei den Kandidat*innen-Karten) */
 .bg-map {
-  background-image: url("images/luzern-karte.webp");
+  background-image: url("images/malinezimmermann.ch/luzern-karte.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;

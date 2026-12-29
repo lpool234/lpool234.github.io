@@ -38,9 +38,10 @@ python serve.py 8471
 
 Useful URLs:
 
-- Gallery: http://localhost:8471/
+- Maline page (Site-Root): http://localhost:8471/
+- Ideen-Galerie: http://localhost:8471/ideas/
 - Wahlen page: http://localhost:8471/ideas/lu-header-footer/wahlen.html
-- Maline page: http://localhost:8471/ideas/malinezimmermann.ch/
+
 - Kandidat*innen-Karten: http://localhost:8471/ideas/kandidatinnen-karten/
 
 The server was responding with HTTP 200 at the last check.
@@ -77,11 +78,11 @@ Important Wahlen behavior:
 - Fonts: Bowlby One SC for display text, Mada for body text.
 - The Maline FAB is fixed at the bottom right and uses the native Popover API without JavaScript. Its facts/topics are still lorem ipsum placeholders.
 
-#### `ideas/malinezimmermann.ch/`
+#### Site-Root (`index.html`)
 
-Candidate page for Maline Zimmermann.
+Candidate page for Maline Zimmermann (live at the site root).
 
-- `index.html`, `style.css`, `maline.js`, and `images/`.
+- `index.html`, `style.css`, `maline.js`, `images/malinezimmermann.ch/`, `fonts/`.
 - Navigation uses a white sticky 64px bar, logo and section links on the left, Instagram icon on the right, and magenta hover underline at the bottom edge.
 - The **Themen** section contains three real topic cards:
   - Die Klimakrise ist die grösste Krise der Menschheit.
@@ -91,6 +92,10 @@ Candidate page for Maline Zimmermann.
 - They are expandable/collapsible using native `<details>` and `<summary>`, closed by default, with a +/− indicator.
 - The four lorem ipsum Themen cards were removed. Other lorem ipsum content on the page remains placeholder content.
 - The AI note is inside the single page footer.
+
+#### `ideas/limesurvey/`
+
+LimeSurvey test clients (JgLuPledgeApi plugin): `limeSurveyClientTest.html` (API/JSON), `api-demo.html` (XLS demo), plus `vendor/` and `data/`.
 
 #### `ideas/kandidatinnen-karten/`
 
