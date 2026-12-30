@@ -428,3 +428,17 @@ body {
   height: auto;
   margin: 0 auto;
 }
+
+/* v2: Cutout-Galerie */
+.cutout-group { margin: 2rem auto; max-width: 1116px; padding: 0 1rem; }
+.cutout-group h3 { font-family: "Bowlby One SC", "Segoe UI", sans-serif; margin-bottom: 1rem; }
+.cutout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+.cutout-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

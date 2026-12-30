@@ -84,6 +84,7 @@ def main() -> None:
 
     session = new_session(args.model)
     args.out.mkdir(parents=True, exist_ok=True)
+    manifest = {}
 
     for path in files:
         m = re.match(args.pattern, path.name)
@@ -120,6 +121,9 @@ def main() -> None:
             sheet.paste(thumb, ((idx % n_cols) * 200, (idx // n_cols) * 260))
             print(f"  {bezirk}/{name}")
         sheet.save(outdir / "contact-sheet.png")
+        manifest[bezirk] = sorted(p.name for p in outdir.glob("*.webp"))
+    import json
+    (args.out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Fertig -> {args.out}")
 
 
