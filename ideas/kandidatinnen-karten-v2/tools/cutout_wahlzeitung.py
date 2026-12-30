@@ -86,14 +86,15 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = {}
 
+    # 1. Pass: alle Personen-Zellen sammeln, um eine globale einheitliche Zellgrösse zu bestimmen
+    all_cells = []
+    prepared = []
     for path in files:
         m = re.match(args.pattern, path.name)
         bezirk = m.group(1) + (m.group(2) or "")
         img = Image.open(path).convert("RGBA")
         arr = np.array(img).astype(np.int16)
         gray = np.array(img.convert("L"))
-        # Namensschilder sind grün und verbinden sonst die Spalten -> für die
-        # Raster-Erkennung ausblenden
         r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
         green_text = (g > r + 30) & (g > b + 30) & (g > 90)
         mask = (gray < 245) & ~green_text
@@ -101,6 +102,16 @@ def main() -> None:
         if not cells:
             print(f"{path.name}: keine Personen erkannt, übersprungen")
             continue
+        prepared.append((path, bezirk, img, cells))
+        all_cells.extend(cells)
+    if not all_cells:
+        sys.exit("Keine Personen in den Sammelbildern erkannt")
+    widths = sorted(c[2] - c[0] for c in all_cells)
+    cell_w = int(np.median(widths) * 1.35)
+    cell_h = int(cell_w * 1.25)
+    print(f"globale Zellgrösse: {cell_w}x{cell_h}")
+
+    for path, bezirk, img, cells in prepared:
         n_cols = max(1, round(len(cells) ** 0.5))
         print(f"{path.name}: {len(cells)} Personen erkannt -> {bezirk}")
 
@@ -109,12 +120,13 @@ def main() -> None:
         sheet = Image.new("RGB", (n_cols * 200, ((len(cells) + n_cols - 1) // n_cols) * 260), (255, 255, 255))
 
         for idx, (x0, y0, x1, y1) in enumerate(cells):
-            pad = 40  # grosszügig, damit Schultern nicht an der Zellkante abgeschnitten werden
             # Die Sammelbilder sind bereits freigestellt (RGBA, ~82 % transparent):
             # Zelle direkt ausschneiden, KEIN rembg nötig — so bleiben Kanten und
             # Namensschild exakt wie in der Quelle.
-            cut = img.crop((max(0, x0 - pad), max(0, y0 - pad),
-                            min(img.width, x1 + pad), min(img.height, y1 + pad)))
+            cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+            bx0 = max(0, min(img.width - cell_w, cx - cell_w // 2))
+            by0 = max(0, min(img.height - cell_h, cy - int(cell_h * 0.42)))
+            cut = img.crop((bx0, by0, bx0 + cell_w, by0 + cell_h))
             name = f"{idx + 1:02d}.webp"
             cut.save(outdir / name, "WEBP", lossless=True)
             thumb = cut.convert("RGB")
