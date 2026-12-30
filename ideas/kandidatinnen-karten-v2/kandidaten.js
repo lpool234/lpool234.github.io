@@ -11,6 +11,14 @@ const ELECTION_SLOGANS = {
 // Anzeigereihenfolge der Wahl-Gruppen
 const ELECTION_ORDER = ["lucerne_executive", "lucerne_city_legislative", "lucerne_country_legislative", "lucerne_sursee_legislative"];
 
+// v2: Statt einzelner Kandidat*innen-Karten die Sammelbilder (KöpfeNamen) aus den
+// neuen Bausteinen zeigen. Regierungsrat behält die einzelne Karte (Maline).
+const ELECTION_COMPOSITE = {
+  "lucerne_city_legislative": "images/261227_Wahlzeitung_LuzernStadt_K\u00f6pfeNamen.webp",
+  "lucerne_country_legislative": "images/261227_Wahlzeitung_LuzernLand_K\u00f6pfeNamen.webp",
+  "lucerne_sursee_legislative": "images/261227_Wahlzeitung_Sursee_K\u00f6pfeNamen.webp"
+};
+
 // JSON-Inhalte sind selbst generiert, aber escaper schaden nicht (z.B. & in Namen).
 function escapeHtml(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -74,6 +82,19 @@ fetchJson("data/kandidaten.json")
       span.setAttribute("data-text", ELECTION_SLOGANS[election] || election);
       heading.appendChild(span);
       section.appendChild(heading);
+
+      // v2: Sammelbild statt Einzelkarten, falls für die Gruppe eines vorhanden
+      const composite = ELECTION_COMPOSITE[election];
+      if (composite) {
+        const img = document.createElement("img");
+        img.className = "composite";
+        img.src = composite;
+        img.alt = ELECTION_SLOGANS[election] || election;
+        img.loading = "lazy";
+        section.appendChild(img);
+        root.appendChild(section);
+        continue;
+      }
 
       const cards = document.createElement("div");
       cards.className = "cards";

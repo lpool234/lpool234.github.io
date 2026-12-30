@@ -419,3 +419,12 @@ body {
 .ai-note a {
   color: inherit;
 }
+
+/* v2: Sammelbild (KöpfeNamen) statt Einzelkarten */
+.election-section .composite {
+  display: block;
+  max-width: min(680px, 92vw);
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
