@@ -32,36 +32,75 @@ DEFAULT_SRC = Path("D:/Projects/jg/6 Bausteine_New")
 DEFAULT_OUT = BASE / "output"
 
 
-def find_grid(mask: np.ndarray, min_area: int = 2000):
-    """Raster via Connected Components: jede Person = eine Komponente.
+def cluster_1d(values, gap_ratio=0.5):
+    """1D-Clustering: sortierte Werte in Gruppen splitten, wo die Lücke > gap_ratio * Median-Lücke."""
+    vals = sorted(values)
+    if len(vals) < 2:
+        return [vals]
+    gaps = [b - a for a, b in zip(vals, vals[1:])]
+    big = [g for g in gaps if g > 0.3 * max(gaps)]
+    pitch = float(np.median(big)) if big else float(np.median(gaps))
+    thresh = max(60.0, pitch * gap_ratio)
+    groups, cur = [], [vals[0]]
+    for a, b in zip(vals, vals[1:]):
+        if b - a > thresh:
+            groups.append(cur)
+            cur = []
+        cur.append(b)
+    groups.append(cur)
+    return groups
 
-    Liefert Zellen als Liste von (x0, y0, x1, y1), zeilenweise sortiert.
-    """
+
+def find_grid(mask: np.ndarray, label_mask: np.ndarray, min_area: int = 2000):
+    """Pro Person eine Zelle. Funktioniert auch bei unregelmässigem Raster (jede
+    gruppierte PNG hat eigene Spalten-/Zeilen-Abstände): Die Zelle ist die
+    Body-BBox der Komponente, erweitert um das eigene Namensschild.
+    Liefert (cells, body_mask); cells als Liste von (x0, y0, x1, y1), zeilenweise sortiert."""
     import cv2
     n, _, stats, centroids = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
-    cells = []
+    H, W = mask.shape
+    # Body-Maske ohne grüne Labels (für Fremd-Körper-Entfernung nach dem Crop)
+    body_mask = mask & ~label_mask
+
+    comps_boxes = []
     for i in range(1, n):
         x, y, w, h, area = stats[i]
         if area < min_area:
             continue
-        cells.append((int(x), int(y), int(x + w), int(y + h), float(centroids[i][1]), float(centroids[i][0])))
-    if not cells:
-        return []
-    # Zeilen clustern über die Zentroid-Y-Werte
-    cells.sort(key=lambda c: c[4])
-    rows, cur, last_y = [], [], cells[0][4]
-    for c in cells:
-        if c[4] - last_y > 60:
-            rows.append(cur)
-            cur = []
-        cur.append(c)
-        last_y = c[4]
-    rows.append(cur)
-    out = []
-    for row in rows:
-        row.sort(key=lambda c: c[5])
-        out.extend((c[0], c[1], c[2], c[3]) for c in row)
-    return out
+        comps_boxes.append((int(x), int(y), int(x + w), int(y + h), float(centroids[i][0]), float(centroids[i][1])))
+    if not comps_boxes:
+        return [], body_mask
+
+    cells = []
+    for x0, y0, x1, y1, cx, cy in comps_boxes:
+        # Label-Zone: unterhalb des Bodies bis 260px. Den zusammenhängenden Label-Run
+        # um die eigene Spalte herum komplett in die Zelle aufnehmen (sonst abgeschnitten).
+        zone = label_mask[min(H, y1):min(H, y1 + 260), :]
+        if zone.any():
+            col_has = zone.any(axis=0)
+            c_near = int(min(range(W), key=lambda c: abs(c - cx)))
+            if col_has[c_near]:
+                # contiguous run um c_near
+                lo = c_near
+                while lo > 0 and col_has[lo - 1]:
+                    lo -= 1
+                hi = c_near
+                while hi < W - 1 and col_has[hi + 1]:
+                    hi += 1
+                x0 = min(x0, lo)
+                x1 = max(x1, hi + 1)
+            rows_lbl = np.where(zone.any(axis=1))[0]
+            if len(rows_lbl):
+                y1 = min(H, y1 + int(rows_lbl.max()) + 8)
+        # Puffer um Kopf und Label
+        x0 = max(0, x0 - 30)
+        y0 = max(0, y0 - 30)
+        x1 = min(W, x1 + 30)
+        y1 = min(H, y1 + 10)
+        cells.append((x0, y0, x1, y1))
+    # zeilenweise sortiert zurückgeben
+    cells.sort(key=lambda c: (c[1], c[0]))
+    return cells, body_mask, [(c[4], c[5]) for c in comps_boxes]
 
 
 def strip_label(img: Image.Image) -> Image.Image:
@@ -98,7 +137,7 @@ def main() -> None:
         r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
         green_text = (g > r + 30) & (g > b + 30) & (g > 90)
         mask = (gray < 245) & ~green_text
-        cells = find_grid(mask)
+        cells, body_mask, comp_centers = find_grid(mask, green_text)
         if not cells:
             print(f"{path.name}: keine Personen erkannt, übersprungen")
             continue
@@ -119,39 +158,38 @@ def main() -> None:
         outdir.mkdir(parents=True, exist_ok=True)
         sheet = Image.new("RGB", (n_cols * 200, ((len(cells) + n_cols - 1) // n_cols) * 260), (255, 255, 255))
 
-        # Pro Zeile die Mitten zwischen benachbarten Personen -> Zellen greifen nie in die Nachbarzelle
-        row_mates = {}
-        for c in cells:
-            row_mates.setdefault(c[1] // 100, []).append(c)
-        limits = {}  # (x0,y0) -> (min_bx0, max_bx1)
-        for row in row_mates.values():
-            row.sort(key=lambda c: c[0])
-            for a, b in zip(row, row[1:]):
-                mid = (a[2] + b[0]) // 2
-                limits.setdefault((a[0], a[1]), [0, img.width])[1] = min(limits.get((a[0], a[1]), [0, img.width])[1], mid)
-                limits.setdefault((b[0], b[1]), [0, img.width])[0] = max(limits.get((b[0], b[1]), [0, img.width])[0], mid)
-
-        arr_c = np.array(img).astype(np.int16)
-        gr, gg, gb = arr_c[..., 0], arr_c[..., 1], arr_c[..., 2]
-        green = (gg > gr + 30) & (gg > gb + 30) & (gg > 90)
-
         for idx, (x0, y0, x1, y1) in enumerate(cells):
             # Die Sammelbilder sind bereits freigestellt (RGBA, ~82 % transparent):
-            # Zelle direkt ausschneiden, KEIN rembg nötig — so bleiben Kanten und
-            # Namensschild exakt wie in der Quelle.
-            cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
-            # Breite: global einheitlich, aber mindestens so breit wie das Namensschild
-            region = green[max(0, y1 - 10):min(img.height, y1 + 220), max(0, x0 - 80):min(img.width, x1 + 80)]
-            label_w = 0
-            if region.any():
-                cols = np.where(region.any(axis=0))[0]
-                label_w = int(cols.max() - cols.min()) + 60
-            w = max(cell_w, label_w)
-            min_bx0, max_bx1 = limits.get((x0, y0), (0, img.width))
-            bx0 = max(min_bx0, min(max_bx1 - w, cx - w // 2))
-            bx0 = max(0, min(img.width - w, bx0))
-            by0 = max(0, min(img.height - cell_h, cy - int(cell_h * 0.42)))
-            cut = img.crop((bx0, by0, bx0 + w, by0 + cell_h))
+            # Zelle direkt ausschneiden, KEIN rembg nötig. Anschliessend alle fremden
+            # Körper-Pixel (Nachbarn) in der Alpha-Maske entfernen, damit das breite
+            # Namensschild über die Zellgrenze hinausragen kann, ohne Ghost-Bilder.
+            cut = img.crop((x0, y0, x1, y1))
+            a = np.array(cut)
+            sub_body = body_mask[y0:y1, x0:x1]
+            sub_lbl = green_text[y0:y1, x0:x1]
+            import cv2 as _c
+            nn, lbl, st, ce = _c.connectedComponentsWithStats(sub_body.astype(np.uint8), connectivity=8)
+            own = np.zeros(sub_body.shape, dtype=bool)
+            if nn > 1:
+                # eigene Person = grösste Body-Komponente in der Zelle
+                k = 1 + int(np.argmax(st[1:, 4]))
+                own = lbl == k
+            # fremde Körper entfernen
+            a[(sub_body & ~own), 3] = 0
+            # fremde Labels entfernen (Label-Pixel, deren nächste Person nicht die eigene ist)
+            if sub_lbl.any():
+                hsub, wsub = sub_lbl.shape
+                yy, xx = np.mgrid[0:hsub, 0:wsub]
+                # pro Pixel nächste Person bestimmen (2D-Distanz zu den Personen-Zentren)
+                cc = np.array(comp_centers, dtype=float)
+                dx = np.abs(cc[:, 0][:, None] - (xx.ravel() + x0)[None, :])
+                dy = np.abs(cc[:, 1][:, None] - (yy.ravel() + y0)[None, :])
+                nearest = np.argmin(dx + dy, axis=0).reshape(hsub, wsub)
+                own_cx, own_cy = comp_centers[min(range(len(comp_centers)), key=lambda i: abs(comp_centers[i][0] - (x0 + x1) / 2) + abs(comp_centers[i][1] - (y0 + y1) / 2))]
+                own_idx = comp_centers.index((own_cx, own_cy))
+                foreign_lbl = sub_lbl & (nearest != own_idx)
+                a[foreign_lbl, 3] = 0
+            cut = Image.fromarray(a, "RGBA")
             name = f"{idx + 1:02d}.webp"
             cut.save(outdir / name, "WEBP", lossless=True)
             thumb = cut.convert("RGB")
