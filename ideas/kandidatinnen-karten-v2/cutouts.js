@@ -16,7 +16,6 @@ fetch("output/manifest.json", { cache: "no-store" })
         const img = document.createElement("img");
         img.src = "output/" + bezirk + "/" + file;
         img.alt = bezirk + " " + file;
-        img.loading = "lazy";
         grid.appendChild(img);
       }
       group.appendChild(grid);
