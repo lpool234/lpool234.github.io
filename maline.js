@@ -28,6 +28,23 @@ if (sSearch && sList && sCount) {
   });
 }
 
+// Mobiles Overlay-Menü
+const burger = document.getElementById("burger");
+const overlay = document.getElementById("menu-overlay");
+const menuClose = document.getElementById("menu-close");
+if (burger && overlay && menuClose) {
+  const setOpen = (open) => {
+    overlay.hidden = !open;
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Menü schliessen" : "Menü öffnen");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => setOpen(overlay.hidden));
+  menuClose.addEventListener("click", () => setOpen(false));
+  overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+}
+
 // QR-Code: Klick toggelt Vergrösserung (Touch-Geräte ohne Hover)
 const qr = document.querySelector(".spende img.qr");
 if (qr) {

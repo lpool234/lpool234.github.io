@@ -9,7 +9,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
   /* nur der Regular-Schnitt ist vorhanden — wird für alle Gewichte registriert */
   @font-face {
@@ -105,10 +105,81 @@
   .nav-icon svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
   .nav-icon:hover { color: var(--magenta); }
 
+  .burger {
+    display: none;
+    align-self: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--tinte);
+    padding: 0.25rem;
+    margin-left: 0.75rem;
+    line-height: 0;
+  }
+  .burger svg { width: 1.8rem; height: 1.8rem; fill: currentColor; }
+
+  /* --- Mobiles Overlay-Menü (Look wie jungegruene.ch) --- */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #ffffff;
+    overflow-y: auto;
+  }
+  /* gleiches Raster wie die Nav oben, damit Logo/Text nicht springen */
+  .menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 90rem;
+    height: 4rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .menu-overlay .menu-cta,
+  .menu-overlay .menu-list {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  @media (max-width: 700px) {
+    .menu-head, .menu-overlay .menu-cta, .menu-overlay .menu-list { padding: 0 1rem; }
+  }
+  .menu-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--tinte);
+    padding: 0.25rem;
+    line-height: 0;
+  }
+  .menu-close svg { width: 1.8rem; height: 1.8rem; fill: currentColor; }
+  .menu-cta {
+    display: block;
+    color: var(--tinte);
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-decoration: none;
+    padding: 1rem 0;
+    border-bottom: 1px dotted #c9c9c9;
+  }
+  .menu-list { list-style: none; }
+  .menu-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 0;
+    border-bottom: 1px dotted #c9c9c9;
+    color: var(--tinte);
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+
   @media (max-width: 700px) {
     nav .container { padding: 0 1rem; }
-    .brand span { display: none; }
-    nav ul { margin-left: 1rem; gap: 1rem; font-size: 1rem; }
+    nav ul { display: none; }
+    .burger { display: inline-flex; }
   }
 
   .btn {

@@ -34,8 +34,31 @@
     <a class="nav-icon" href="https://www.instagram.com/maline.zimmermann/" target="_blank" rel="noopener" aria-label="Instagram">
       <svg aria-hidden="true"><use href="#i-instagram"/></svg>
     </a>
+    <button class="burger" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu-overlay">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
   </div>
 </nav>
+
+<div class="menu-overlay" id="menu-overlay" hidden>
+  <div class="menu-head">
+    <a class="brand" href="#top">
+      <img src="images/malinezimmermann.ch/logo-green-de.svg" alt="Grünes Logo">
+      <span>Maline Zimmermann</span>
+    </a>
+    <button class="menu-close" id="menu-close" type="button" aria-label="Menü schliessen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4z"/></svg>
+    </button>
+  </div>
+  <a class="menu-cta" href="#unterstuetzen">Unterstützen</a>
+  <ul class="menu-list">
+    <li><a href="#themen">Themen</a></li>
+    <li><a href="#ueber-mich">Über mich</a></li>
+    <li><a href="#impressionen">Impressionen</a></li>
+    <li><a href="#spenden">Spenden</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</div>
 
 <header class="hero" id="top">
   <div class="container">
