@@ -31,6 +31,9 @@ BASE = Path(__file__).resolve().parent.parent
 DEFAULT_SRC = Path("D:/Projects/jg/6 Bausteine_New")
 DEFAULT_OUT = BASE / "output"
 
+# Einheitliche Canvas für alle Cutouts (gleichmässige Grösse/Skalierung im Grid)
+CANVAS_W, CANVAS_H = 400, 500
+
 
 def cluster_1d(values, gap_ratio=0.5):
     """1D-Clustering: sortierte Werte in Gruppen splitten, wo die Lücke > gap_ratio * Median-Lücke."""
@@ -72,20 +75,21 @@ def find_grid(mask: np.ndarray, label_mask: np.ndarray, min_area: int = 2000):
         return [], body_mask
 
     cells = []
-    for x0, y0, x1, y1, cx, cy in comps_boxes:
-        # Label-Zone: unterhalb des Bodies bis 260px. Den zusammenhängenden Label-Run
-        # um die eigene Spalte herum komplett in die Zelle aufnehmen (sonst abgeschnitten).
+    for ci, (x0, y0, x1, y1, cx, cy) in enumerate(comps_boxes):
+        # Label-Zone: unterhalb des Bodies bis 260px. Den Label-Run um die eigene Spalte
+        # aufnehmen, aber an den Mitten zu den Nachbar-Personen kappen (keine Fremdetiketten).
         zone = label_mask[min(H, y1):min(H, y1 + 260), :]
         if zone.any():
             col_has = zone.any(axis=0)
             c_near = int(min(range(W), key=lambda c: abs(c - cx)))
             if col_has[c_near]:
-                # contiguous run um c_near
+                others = sorted(abs(b[4] - cx) for b in comps_boxes if b is not comps_boxes[ci])
+                limit = min(others) / 2 if others else W
                 lo = c_near
-                while lo > 0 and col_has[lo - 1]:
+                while lo > 0 and col_has[lo - 1] and (cx - (lo - 1)) <= limit:
                     lo -= 1
                 hi = c_near
-                while hi < W - 1 and col_has[hi + 1]:
+                while hi < W - 1 and col_has[hi + 1] and ((hi + 1) - cx) <= limit:
                     hi += 1
                 x0 = min(x0, lo)
                 x1 = max(x1, hi + 1)
@@ -97,7 +101,7 @@ def find_grid(mask: np.ndarray, label_mask: np.ndarray, min_area: int = 2000):
         y0 = max(0, y0 - 30)
         x1 = min(W, x1 + 30)
         y1 = min(H, y1 + 10)
-        cells.append((x0, y0, x1, y1))
+        cells.append((x0, y0, x1, y1, ci))
     # zeilenweise sortiert zurückgeben
     cells.sort(key=lambda c: (c[1], c[0]))
     return cells, body_mask, [(c[4], c[5]) for c in comps_boxes]
@@ -141,7 +145,7 @@ def main() -> None:
         if not cells:
             print(f"{path.name}: keine Personen erkannt, übersprungen")
             continue
-        prepared.append((path, bezirk, img, cells))
+        prepared.append((path, bezirk, img, cells, body_mask, comp_centers))
         all_cells.extend(cells)
     if not all_cells:
         sys.exit("Keine Personen in den Sammelbildern erkannt")
@@ -150,7 +154,7 @@ def main() -> None:
     cell_h = int(cell_w * 1.25)
     print(f"globale Zellgrösse: {cell_w}x{cell_h}")
 
-    for path, bezirk, img, cells in prepared:
+    for path, bezirk, img, cells, body_mask, comp_centers in prepared:
         n_cols = max(1, round(len(cells) ** 0.5))
         print(f"{path.name}: {len(cells)} Personen erkannt -> {bezirk}")
 
@@ -158,37 +162,26 @@ def main() -> None:
         outdir.mkdir(parents=True, exist_ok=True)
         sheet = Image.new("RGB", (n_cols * 200, ((len(cells) + n_cols - 1) // n_cols) * 260), (255, 255, 255))
 
-        for idx, (x0, y0, x1, y1) in enumerate(cells):
+        for idx, (x0, y0, x1, y1, ci) in enumerate(cells):
             # Die Sammelbilder sind bereits freigestellt (RGBA, ~82 % transparent):
-            # Zelle direkt ausschneiden, KEIN rembg nötig. Anschliessend alle fremden
-            # Körper-Pixel (Nachbarn) in der Alpha-Maske entfernen, damit das breite
-            # Namensschild über die Zellgrenze hinausragen kann, ohne Ghost-Bilder.
+            # Zelle direkt ausschneiden, KEIN rembg nötig. Anschliessend fremde Körper-Pixel
+            # (Nachbarn) in der Alpha-Maske entfernen, damit breite Labels über die
+            # Zellgrenze hinausragen können, ohne Ghost-Bilder.
             cut = img.crop((x0, y0, x1, y1))
             a = np.array(cut)
             sub_body = body_mask[y0:y1, x0:x1]
-            sub_lbl = green_text[y0:y1, x0:x1]
             import cv2 as _c
             nn, lbl, st, ce = _c.connectedComponentsWithStats(sub_body.astype(np.uint8), connectivity=8)
             own = np.zeros(sub_body.shape, dtype=bool)
-            if nn > 1:
-                # eigene Person = grösste Body-Komponente in der Zelle
-                k = 1 + int(np.argmax(st[1:, 4]))
+            # nur relevante Komponenten (grösser als Rausch) betrachten
+            big = [i for i in range(1, nn) if st[i][4] > 500]
+            if big:
+                ref = comp_centers[ci]
+                k = min(big, key=lambda i: abs(ce[i][0] - (ref[0] - x0)) + abs(ce[i][1] - (ref[1] - y0)))
                 own = lbl == k
-            # fremde Körper entfernen
-            a[(sub_body & ~own), 3] = 0
-            # fremde Labels entfernen (Label-Pixel, deren nächste Person nicht die eigene ist)
-            if sub_lbl.any():
-                hsub, wsub = sub_lbl.shape
-                yy, xx = np.mgrid[0:hsub, 0:wsub]
-                # pro Pixel nächste Person bestimmen (2D-Distanz zu den Personen-Zentren)
-                cc = np.array(comp_centers, dtype=float)
-                dx = np.abs(cc[:, 0][:, None] - (xx.ravel() + x0)[None, :])
-                dy = np.abs(cc[:, 1][:, None] - (yy.ravel() + y0)[None, :])
-                nearest = np.argmin(dx + dy, axis=0).reshape(hsub, wsub)
-                own_cx, own_cy = comp_centers[min(range(len(comp_centers)), key=lambda i: abs(comp_centers[i][0] - (x0 + x1) / 2) + abs(comp_centers[i][1] - (y0 + y1) / 2))]
-                own_idx = comp_centers.index((own_cx, own_cy))
-                foreign_lbl = sub_lbl & (nearest != own_idx)
-                a[foreign_lbl, 3] = 0
+            elif nn == 2:
+                own = lbl == 1  # nur der eigene Körper in der Zelle
+            a[(sub_body & ~own), 3] = 0  # fremde Körper entfernen
             cut = Image.fromarray(a, "RGBA")
             name = f"{idx + 1:02d}.webp"
             cut.save(outdir / name, "WEBP", lossless=True)
