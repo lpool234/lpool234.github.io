@@ -64,7 +64,8 @@ fetchJson("data/kandidaten.json")
 
     for (const election of ELECTION_ORDER) {
       const members = groups[election];
-      if (members.length === 0) continue; // Gruppe ohne Kandidat*innen keinen Abschnitt zeigen
+      // v2: Sammelbild-Abschnitte auch ohne zugeordnete Kandidat*innen zeigen
+      if (members.length === 0 && !ELECTION_COMPOSITE[election]) continue;
 
       const section = document.createElement("section");
       section.className = "election-section election-" + election;
