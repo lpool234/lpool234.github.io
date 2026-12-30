@@ -67,7 +67,7 @@ def main() -> int:
     check(len(lines) >= 31, f"Zeilenanzahl {len(lines)} (IG: 31–32)")
     check(lines[0] == "SPC", f"Zeile 1 = SPC (ist: {lines[0]!r})")
     check(lines[1] == "0200", f"Zeile 2 = 0200 (ist: {lines[1]!r})")
-    check(lines[2] == "1", f"Zeile 3 = Coding Type 1/UTF-8 (ist: {lines[2]!r})")
+    check(lines[2] == "1", f"Zeile 3 = Coding Type 1 = ISO-8859-1/Latin-1 (ist: {lines[2]!r})")
 
     # --- Konto ---
     iban = lines[3] if len(lines) > 3 else ""

@@ -384,6 +384,7 @@
     letter-spacing: 0.01em;
     line-height: 1;
     margin-bottom: 1.5rem;
+    white-space: nowrap; /*UNTER­STÜTZEN immer auf einer Zeile */
   }
 
   .u-lead { font-size: 1.25rem; font-weight: 700; max-width: 34ch; margin-bottom: 1.25rem; }
@@ -469,8 +470,6 @@
 
   @media (max-width: 700px) {
     .spende-grid { grid-template-columns: 1fr; justify-items: center; }
-    /* vergrösserter QR-Code bleibt zentriert und bricht nicht aus dem Viewport */
-    .spende img.qr:hover, .spende img.qr.zoomed { transform: scale(1.25); }
   }
 
   .spende img.qr {
@@ -493,6 +492,11 @@
     cursor: zoom-out;
     position: relative;
     z-index: 5;
+  }
+
+  /* auf Mobile kleiner zoomen, damit der QR zentriert bleibt und nicht aus dem Viewport bricht */
+  @media (max-width: 700px) {
+    .spende img.qr:hover, .spende img.qr.zoomed { transform: scale(1.25); }
   }
 
   .spende table { border-collapse: collapse; margin-top: 1rem; }
@@ -637,6 +641,7 @@ body.scrolltest .hero {
 /* Textfarbe folgt dem Hintergrund: schwarz auf grün, weiss auf pink */
 body.scrolltest { transition: color 0.3s linear; }
 body.scrolltest.on-pink { color: var(--weiss); }
+body.scrolltest.on-pink .hero-title { color: var(--weiss); }
 body.scrolltest.on-pink .fakten li::before,
 body.scrolltest.on-pink .kontakt li::before { color: var(--weiss); }
 body.scrolltest.on-pink .galerie-grid figcaption,
