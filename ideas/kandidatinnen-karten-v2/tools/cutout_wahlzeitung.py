@@ -119,14 +119,39 @@ def main() -> None:
         outdir.mkdir(parents=True, exist_ok=True)
         sheet = Image.new("RGB", (n_cols * 200, ((len(cells) + n_cols - 1) // n_cols) * 260), (255, 255, 255))
 
+        # Pro Zeile die Mitten zwischen benachbarten Personen -> Zellen greifen nie in die Nachbarzelle
+        row_mates = {}
+        for c in cells:
+            row_mates.setdefault(c[1] // 100, []).append(c)
+        limits = {}  # (x0,y0) -> (min_bx0, max_bx1)
+        for row in row_mates.values():
+            row.sort(key=lambda c: c[0])
+            for a, b in zip(row, row[1:]):
+                mid = (a[2] + b[0]) // 2
+                limits.setdefault((a[0], a[1]), [0, img.width])[1] = min(limits.get((a[0], a[1]), [0, img.width])[1], mid)
+                limits.setdefault((b[0], b[1]), [0, img.width])[0] = max(limits.get((b[0], b[1]), [0, img.width])[0], mid)
+
+        arr_c = np.array(img).astype(np.int16)
+        gr, gg, gb = arr_c[..., 0], arr_c[..., 1], arr_c[..., 2]
+        green = (gg > gr + 30) & (gg > gb + 30) & (gg > 90)
+
         for idx, (x0, y0, x1, y1) in enumerate(cells):
             # Die Sammelbilder sind bereits freigestellt (RGBA, ~82 % transparent):
             # Zelle direkt ausschneiden, KEIN rembg nötig — so bleiben Kanten und
             # Namensschild exakt wie in der Quelle.
             cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
-            bx0 = max(0, min(img.width - cell_w, cx - cell_w // 2))
+            # Breite: global einheitlich, aber mindestens so breit wie das Namensschild
+            region = green[max(0, y1 - 10):min(img.height, y1 + 220), max(0, x0 - 80):min(img.width, x1 + 80)]
+            label_w = 0
+            if region.any():
+                cols = np.where(region.any(axis=0))[0]
+                label_w = int(cols.max() - cols.min()) + 60
+            w = max(cell_w, label_w)
+            min_bx0, max_bx1 = limits.get((x0, y0), (0, img.width))
+            bx0 = max(min_bx0, min(max_bx1 - w, cx - w // 2))
+            bx0 = max(0, min(img.width - w, bx0))
             by0 = max(0, min(img.height - cell_h, cy - int(cell_h * 0.42)))
-            cut = img.crop((bx0, by0, bx0 + cell_w, by0 + cell_h))
+            cut = img.crop((bx0, by0, bx0 + w, by0 + cell_h))
             name = f"{idx + 1:02d}.webp"
             cut.save(outdir / name, "WEBP", lossless=True)
             thumb = cut.convert("RGB")
