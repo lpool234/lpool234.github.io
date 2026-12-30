@@ -1,5 +1,5 @@
 const DEFAULT_IMAGE = "images/default.png";
-const PORTRAIT_IMAGE = "images/samuel-asal.webp";
+const PORTRAIT_IMAGE = "images/default.png";
 
 // Wahl-Organ -> Abschnitts-Titel (muss zu tools/build_kandidaten.py passen)
 const ELECTION_SLOGANS = {
