@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Cutouts aus den Wahlzeitung-Sammelbildern (KöpfeNamen) erzeugen.
+
+Die Sammelbilder in "6 Bausteine_New" (261227_Wahlzeitung_*_KöpfeNamen*.png)
+zeigen ein Raster einzelner Headshots mit Namensschild. Dieses Script
+
+1. erkennt das Raster (Projektion der Nicht-Weiss-Werte),
+2. schneidet jede Zelle aus,
+3. entfernt das grüne Namensschild (Farbmaske),
+4. erzeugt pro Person einen transparenten Cutout mit rembg (U^2-Net).
+
+Ausgabe:  output/<bezirk>/<zeile>-<spalte>.webp  (mit Alpha)
+          output/<bezirk>/contact-sheet.png        (Übersicht zum Zuordnen)
+
+Quelle:   D:/Projects/jg/6 Bausteine_New  (oder --src)
+Ausgabe:  ../output/                       (oder --out)
+
+Ausführen:  python tools/cutout_wahlzeitung.py [--src DIR] [--out DIR] [--model u2net]
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from rembg import new_session, remove
+
+BASE = Path(__file__).resolve().parent.parent
+DEFAULT_SRC = Path("D:/Projects/jg/6 Bausteine_New")
+DEFAULT_OUT = BASE / "output"
+
+
+def find_grid(mask: np.ndarray, min_area: int = 2000):
+    """Raster via Connected Components: jede Person = eine Komponente.
+
+    Liefert Zellen als Liste von (x0, y0, x1, y1), zeilenweise sortiert.
+    """
+    import cv2
+    n, _, stats, centroids = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
+    cells = []
+    for i in range(1, n):
+        x, y, w, h, area = stats[i]
+        if area < min_area:
+            continue
+        cells.append((int(x), int(y), int(x + w), int(y + h), float(centroids[i][1]), float(centroids[i][0])))
+    if not cells:
+        return []
+    # Zeilen clustern über die Zentroid-Y-Werte
+    cells.sort(key=lambda c: c[4])
+    rows, cur, last_y = [], [], cells[0][4]
+    for c in cells:
+        if c[4] - last_y > 60:
+            rows.append(cur)
+            cur = []
+        cur.append(c)
+        last_y = c[4]
+    rows.append(cur)
+    out = []
+    for row in rows:
+        row.sort(key=lambda c: c[5])
+        out.extend((c[0], c[1], c[2], c[3]) for c in row)
+    return out
+
+
+def strip_label(img: Image.Image) -> Image.Image:
+    """Schneidet das Namensschild ab: grüne Textzeile unten wird samt weissem
+    Rand gekappt ( die Zeile liegt immer im unteren Zellbereich)."""
+    img = img.convert("RGBA")
+    a = np.array(img).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green_text = (g > r + 20) & (g > b + 20) & (g > 80)
+    row_has_text = green_text.sum(axis=1) > 5
+    text_rows = np.where(row_has_text)[0]
+    if len(text_rows) and text_rows.max() > img.height * 0.5:
+        # ab oberster Textzeile (im unteren Hälfte) kappen
+        cut_y = max(0, int(text_rows.min()) - 6)
+        img = img.crop((0, 0, img.width, cut_y))
+    return img
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--src", type=Path, default=DEFAULT_SRC)
+    p.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    p.add_argument("--model", default="u2net")
+    p.add_argument("--pattern", default=r"261227_Wahlzeitung_(.+?)_KöpfeNamen(\d*)\.png")
+    args = p.parse_args()
+
+    files = sorted(args.src.glob("261227_Wahlzeitung_*_KöpfeNamen*.png"))
+    if not files:
+        sys.exit(f"Keine Wahlzeitung-Bilder in {args.src} gefunden")
+
+    session = new_session(args.model)
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    for path in files:
+        m = re.match(args.pattern, path.name)
+        bezirk = m.group(1) + (m.group(2) or "")
+        img = Image.open(path).convert("RGBA")
+        arr = np.array(img).astype(np.int16)
+        gray = np.array(img.convert("L"))
+        # Namensschilder sind grün und verbinden sonst die Spalten -> für die
+        # Raster-Erkennung ausblenden
+        r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
+        green_text = (g > r + 30) & (g > b + 30) & (g > 90)
+        mask = (gray < 245) & ~green_text
+        cells = find_grid(mask)
+        if not cells:
+            print(f"{path.name}: keine Personen erkannt, übersprungen")
+            continue
+        n_cols = max(1, round(len(cells) ** 0.5))
+        print(f"{path.name}: {len(cells)} Personen erkannt -> {bezirk}")
+
+        outdir = args.out / bezirk
+        outdir.mkdir(parents=True, exist_ok=True)
+        sheet = Image.new("RGB", (n_cols * 200, ((len(cells) + n_cols - 1) // n_cols) * 260), (255, 255, 255))
+
+        for idx, (x0, y0, x1, y1) in enumerate(cells):
+            pad = 10
+            cell = img.crop((max(0, x0 - pad), max(0, y0 - pad),
+                             min(img.width, x1 + pad), min(img.height, y1 + pad)))
+            cell = strip_label(cell)
+            cut = remove(cell, session=session)
+            name = f"{idx + 1:02d}.webp"
+            cut.save(outdir / name, "WEBP", lossless=True)
+            thumb = cut.convert("RGB")
+            thumb.thumbnail((200, 260))
+            sheet.paste(thumb, ((idx % n_cols) * 200, (idx // n_cols) * 260))
+            print(f"  {bezirk}/{name}")
+        sheet.save(outdir / "contact-sheet.png")
+    print(f"Fertig -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()
