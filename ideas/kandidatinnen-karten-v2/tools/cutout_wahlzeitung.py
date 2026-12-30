@@ -65,19 +65,9 @@ def find_grid(mask: np.ndarray, min_area: int = 2000):
 
 
 def strip_label(img: Image.Image) -> Image.Image:
-    """Schneidet das Namensschild ab: grüne Textzeile unten wird samt weissem
-    Rand gekappt ( die Zeile liegt immer im unteren Zellbereich)."""
-    img = img.convert("RGBA")
-    a = np.array(img).astype(np.int16)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    green_text = (g > r + 20) & (g > b + 20) & (g > 80)
-    row_has_text = green_text.sum(axis=1) > 5
-    text_rows = np.where(row_has_text)[0]
-    if len(text_rows) and text_rows.max() > img.height * 0.5:
-        # ab oberster Textzeile (im unteren Hälfte) kappen
-        cut_y = max(0, int(text_rows.min()) - 6)
-        img = img.crop((0, 0, img.width, cut_y))
-    return img
+    """Namensschild BEHALTEN (nur RGBA sicherstellen) — der Name soll im Cutout
+    sichtbar bleiben. (Für die Raster-Erkennung wird das Grün separat maskiert.)"""
+    return img.convert("RGBA")
 
 
 def main() -> None:
