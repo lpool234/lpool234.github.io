@@ -110,17 +110,11 @@ def main() -> None:
 
         for idx, (x0, y0, x1, y1) in enumerate(cells):
             pad = 40  # grosszügig, damit Schultern nicht an der Zellkante abgeschnitten werden
-            cell = img.crop((max(0, x0 - pad), max(0, y0 - pad),
-                             min(img.width, x1 + pad), min(img.height, y1 + pad)))
-            cell = strip_label(cell)
-            cut = remove(cell, session=session)
-            # Alpha binarisieren: halbtransparente Kanten pixels zeigen sonst
-            # den Hintergrund (z. B. Pink) als Saum durch
-            a = np.array(cut)
-            alpha = a[..., 3]
-            alpha = np.where(alpha < 96, 0, 255).astype(np.uint8)
-            a[..., 3] = alpha
-            cut = Image.fromarray(a, "RGBA")
+            # Die Sammelbilder sind bereits freigestellt (RGBA, ~82 % transparent):
+            # Zelle direkt ausschneiden, KEIN rembg nötig — so bleiben Kanten und
+            # Namensschild exakt wie in der Quelle.
+            cut = img.crop((max(0, x0 - pad), max(0, y0 - pad),
+                            min(img.width, x1 + pad), min(img.height, y1 + pad)))
             name = f"{idx + 1:02d}.webp"
             cut.save(outdir / name, "WEBP", lossless=True)
             thumb = cut.convert("RGB")
