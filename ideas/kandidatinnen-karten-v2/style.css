@@ -420,22 +420,15 @@ body {
   color: inherit;
 }
 
-/* v2: Sammelbild (KöpfeNamen) statt Einzelkarten */
-.election-section .composite {
-  display: block;
-  max-width: min(680px, 92vw);
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
 
-/* v2: Cutout-Galerie */
-.cutout-group { margin: 2rem auto; max-width: 1116px; padding: 0 1rem; }
-.cutout-group h3 { font-family: "Bowlby One SC", "Segoe UI", sans-serif; margin-bottom: 1rem; }
+/* v2: Cutout-Raster als Hauptinhalt der Abschnitte */
 .cutout-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 1116px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 .cutout-grid img {
   width: 100%;

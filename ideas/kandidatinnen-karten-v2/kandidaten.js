@@ -11,12 +11,13 @@ const ELECTION_SLOGANS = {
 // Anzeigereihenfolge der Wahl-Gruppen
 const ELECTION_ORDER = ["lucerne_executive", "lucerne_city_legislative", "lucerne_country_legislative", "lucerne_sursee_legislative"];
 
-// v2: Statt einzelner Kandidat*innen-Karten die Sammelbilder (KöpfeNamen) aus den
-// neuen Bausteinen zeigen. Regierungsrat behält die einzelne Karte (Maline).
-const ELECTION_COMPOSITE = {
-  "lucerne_city_legislative": "images/261227_Wahlzeitung_LuzernStadt_K\u00f6pfeNamen.webp",
-  "lucerne_country_legislative": "images/261227_Wahlzeitung_LuzernLand_K\u00f6pfeNamen.webp",
-  "lucerne_sursee_legislative": "images/261227_Wahlzeitung_Sursee_K\u00f6pfeNamen.webp"
+// v2: Die Cutouts aus den Wahlzeitung-Sammelbildern sind der Hauptinhalt.
+// Pro Wahl-Organ das zum Bezirk passende Cutout-Raster aus output/ zeigen
+// (Regierungsrat behält die einzelne Karte von Maline).
+const ELECTION_DISTRICT = {
+  "lucerne_city_legislative": "LuzernStadt",
+  "lucerne_country_legislative": "LuzernLand",
+  "lucerne_sursee_legislative": "Sursee"
 };
 
 // JSON-Inhalte sind selbst generiert, aber escaper schaden nicht (z.B. & in Namen).
@@ -45,8 +46,8 @@ function starBurstPoints(spikes, outerR, innerR) {
 
 /* ---------- Tab 1: Kandidat*innen, gruppiert nach Wahl-Organ ---------- */
 
-fetchJson("data/kandidaten.json")
-  .then((data) => {
+Promise.all([fetchJson("data/kandidaten.json"), fetchJson("output/manifest.json").catch(() => ({}))])
+  .then(([data, manifest]) => {
     const root = document.getElementById("election-sections");
     const groups = Object.create(null);
     for (const election of ELECTION_ORDER) groups[election] = [];
@@ -65,7 +66,7 @@ fetchJson("data/kandidaten.json")
     for (const election of ELECTION_ORDER) {
       const members = groups[election];
       // v2: Sammelbild-Abschnitte auch ohne zugeordnete Kandidat*innen zeigen
-      if (members.length === 0 && !ELECTION_COMPOSITE[election]) continue;
+      if (members.length === 0 && !ELECTION_DISTRICT[election]) continue;
 
       const section = document.createElement("section");
       section.className = "election-section election-" + election;
@@ -84,15 +85,19 @@ fetchJson("data/kandidaten.json")
       heading.appendChild(span);
       section.appendChild(heading);
 
-      // v2: Sammelbild statt Einzelkarten, falls für die Gruppe eines vorhanden
-      const composite = ELECTION_COMPOSITE[election];
-      if (composite) {
-        const img = document.createElement("img");
-        img.className = "composite";
-        img.src = composite;
-        img.alt = ELECTION_SLOGANS[election] || election;
-        img.loading = "lazy";
-        section.appendChild(img);
+      // v2: Cutout-Raster des Bezirks als Hauptinhalt (statt Einzelkarten/Sammelbild)
+      const district = ELECTION_DISTRICT[election];
+      const cutouts = district && manifest[district];
+      if (cutouts && cutouts.length) {
+        const grid = document.createElement("div");
+        grid.className = "cutout-grid";
+        for (const file of cutouts) {
+          const img = document.createElement("img");
+          img.src = "output/" + district + "/" + file;
+          img.alt = ELECTION_SLOGANS[election] || election;
+          grid.appendChild(img);
+        }
+        section.appendChild(grid);
         root.appendChild(section);
         continue;
       }
