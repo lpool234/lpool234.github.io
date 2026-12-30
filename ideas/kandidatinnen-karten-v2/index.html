@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandidat*innen – Junge Grüne Luzern</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="kandidaten.js" defer></script>
+</head>
+<body>
+  <!-- Hintergrund-Ebenen: oben grün (Exekutive), weiter unten pink (Legislative), Crossfade beim Scrollen -->
+  <div class="bg-layer bg-green" aria-hidden="true"></div>
+  <div class="bg-layer bg-pink" aria-hidden="true"></div>
+  <main class="stage">
+    <!-- Tab-Leiste ausgeblendet: nur noch die Kandidat*innen-Ansicht. Zum Wiederanzeigen hidden entfernen. -->
+    <nav class="tabs" role="tablist" hidden>
+      <button class="tab active" id="tab-kandidaten" role="tab"
+              aria-selected="true" aria-controls="panel-kandidaten">Kandidat*innen</button>
+      <!-- Ausgeblendet: Karte Luzern. Zum Wiederanzeigen hidden entfernen. -->
+      <button class="tab" id="tab-karte" role="tab" hidden
+              aria-selected="false" aria-controls="panel-karte">Karte Luzern</button>
+    </nav>
+
+    <section class="panel" id="panel-kandidaten" role="tabpanel" aria-labelledby="tab-kandidaten">
+      <div id="election-sections">
+        <!-- Pro Wahl-Organ ein Abschnitt mit Überschrift und Karten, gerendert aus data/kandidaten.json. -->
+      </div>
+    </section>
+
+    <section class="panel" id="panel-karte" role="tabpanel" aria-labelledby="tab-karte" hidden>
+      <div class="map-card">
+        <svg class="lu-map" id="lu-map" role="group"
+             aria-label="Karte der Gemeinden des Kantons Luzern"></svg>
+        <p class="map-status" id="lu-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+
+<footer class="ai-note">
+  <p>Die Webseite wurde mithilfe von Mistral Vibe erstellt. Dabei wurden bestehende, von Menschen entwickelte Designs übernommen. Die Texte der Kandidat*innen wurden von Menschen geschrieben. Dieser Hinweis folgt den <a href="https://gruene.ch/ki-leitlinien" target="_blank" rel="noopener">Grünen KI-Leitlinien</a>.</p>
+</footer>
+</body>
+</html>

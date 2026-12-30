@@ -15,6 +15,12 @@ const IDEAS = [
     description: "Karten-Layout für Kandidat*innen: Portrait, Name und Kurzvorstellung im Pink-Look."
   },
   {
+    href: "kandidatinnen-karten-v2/index.html",
+    section: "jungegruene",
+    title: "Kandidat*innen-Karten v2",
+    description: "Wie Kandidat*innen-Karten, aber mit den neuen Kontur-PNGs aus «6 Bausteine» (inkl. Sursee). Gleiche Daten, wird später vereinheitlicht."
+  },
+  {
     href: "fab-maline/index.html",
     section: "jungegruene",
     title: "FAB: Maline Zimmermann",

@@ -23,7 +23,13 @@ const ELEMENTS = [
   { src: "images/261226_JUNGE%20GRÜNE%20WÄHLEN!_green.webp", label: "JUNGE GRÜNE WÄHLEN! (green)" },
   { src: "images/261226_JUNGE%20GRÜNE%20WÄHLEN!_pink.webp", label: "JUNGE GRÜNE WÄHLEN! (pink)" },
   { src: "images/261226_Liste13_green.webp", label: "Liste13 (green)" },
-  { src: "images/261226_Liste13_pink.webp", label: "Liste13 (pink)" }
+  { src: "images/261226_Liste13_pink.webp", label: "Liste13 (pink)" },
+  { src: "images/261227_Wahlzeitung_LuzernLand_K%C3%B6pfeNamen.webp", label: "Wahlzeitung LuzernLand KöpfeNamen" },
+  { src: "images/261227_Wahlzeitung_LuzernLand_K%C3%B6pfeNamen2.webp", label: "Wahlzeitung LuzernLand KöpfeNamen2" },
+  { src: "images/261227_Wahlzeitung_LuzernStadt_K%C3%B6pfeNamen.webp", label: "Wahlzeitung LuzernStadt KöpfeNamen" },
+  { src: "images/261227_Wahlzeitung_LuzernStadt_K%C3%B6pfeNamen2.webp", label: "Wahlzeitung LuzernStadt KöpfeNamen2" },
+  { src: "images/261227_Wahlzeitung_Sursee_K%C3%B6pfeNamen.webp", label: "Wahlzeitung Sursee KöpfeNamen" },
+  { src: "images/261227_Wahlzeitung_Sursee_K%C3%B6pfeNamen2.webp", label: "Wahlzeitung Sursee KöpfeNamen2" }
 ];
 
 const grid = document.getElementById("grid");
