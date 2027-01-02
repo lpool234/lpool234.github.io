@@ -33,25 +33,25 @@ const IDEAS = [
   },
   {
     hidden: true,
-    href: "kanton-karte/index.html",
+    href: "ideas/kanton-karte/index.html",
     section: "jungegruene",
     title: "Kanton-Karte",
     description: "Interaktive Karte «Junge Grüne in deinem Kanton»: Kanton antippen und die Gemeinde-Karte wird automatisch generiert."
   },
   {
-    href: "fab-maline/index.html",
+    href: "ideas/fab-maline/index.html",
     section: "jungegruene",
     title: "FAB: Maline Zimmermann",
     description: "Floating Action Button mit Foto: Ein Tipp öffnet Fakten und Themen (natives Popover, ohne JavaScript)."
   },
   {
-    href: "bausteine/index.html",
+    href: "ideas/bausteine/index.html",
     section: "jungegruene",
     title: "Bausteine",
     description: "Kartenübersicht aller Design-Elemente aus «6 Bausteine» (als WebP)."
   },
   {
-    href: "limesurvey/index.html",
+    href: "ideas/limesurvey/index.html",
     section: "jungegruene",
     title: "LimeSurvey Test-Clients",
     description: "Test-Clients für das JgLuPledgeApi-Plugin: Umfrage-Daten per API abrufen (JSON/XLS)."
