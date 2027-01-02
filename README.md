@@ -29,16 +29,18 @@ By default, anybody cannot push directly to `main`. Only collaborators with writ
 
 ### Development server
 
-Start the no-cache development server **from the parent directory** so the sibling repos are reachable via relative links:
+Start the no-cache development server from this repo:
 
 ```bash
-cd /d/Projects/jg
-python jungegrueneluzern.ch/serve.py 8471
+cd /d/Projects/jg/jungegrueneluzern.ch
+python serve.py 8471
 ```
+
+`serve.py` maps the sibling repos onto `/malinezimmermann.ch/` and `/jglu27.ch/`, so the gallery cards work locally.
 
 Useful URLs:
 
-- Ideen-Galerie: http://localhost:8471/jungegrueneluzern.ch/
+- Ideen-Galerie (Site-Root): http://localhost:8471/
 - Maline page: http://localhost:8471/malinezimmermann.ch/
 - Wahlen 2027 ideas: http://localhost:8471/jglu27.ch/
 
@@ -49,7 +51,7 @@ The server was responding with HTTP 200 at the last check.
 - `D:\Projects\jg\malinezimmermann.ch` (GitHub: `lpool234/malinezimmermann.ch`, live: https://lpool234.github.io/malinezimmermann.ch/) — Kandidat*innen-Seite Maline Zimmermann, formerly the site root here.
 - `D:\Projects\jg\jglu27.ch` (GitHub: `lpool234/jglu27.ch`, live: https://lpool234.github.io/jglu27.ch/) — Wahlen 2027 ideas formerly under `ideas/`: `lu-header-footer/` (incl. `wahlen.html`), `kandidatinnen-karten/`, `kandidatinnen-karten-v2/`.
 
-The gallery cards for these repos link relatively to the sibling directories when running locally (server rooted at `D:\Projects\jg`) and to the GitHub Pages URLs above when deployed.
+The gallery cards for these repos link to `/malinezimmermann.ch/` and `/jglu27.ch/` when running locally (`serve.py` serves the sibling directories under those prefixes) and to the GitHub Pages URLs above when deployed.
 
 ### Repository map
 

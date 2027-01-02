@@ -2,15 +2,15 @@
 // hidden: true lässt die Karte aus der Galerie weg, die Seite bleibt per URL erreichbar.
 //
 // Ausgelagerte Ideen (eigene Repos):
-// - lokal (Server läuft auf D:\Projects\jg, siehe README) → relative Links auf die Schwestern-Verzeichnisse
+// - lokal (serve.py mappt die Schwestern-Repos auf /malinezimmermann.ch/ und /jglu27.ch/) → relative Links
 // - auf GitHub Pages → absolute Projekt-URLs der jeweiligen Repos
 const ON_GITHUB_PAGES = location.hostname === "lpool234.github.io";
 const MALINE_BASE = ON_GITHUB_PAGES
   ? "https://lpool234.github.io/malinezimmermann.ch/"
-  : "../malinezimmermann.ch/";
+  : "malinezimmermann.ch/";
 const JGLU27_BASE = ON_GITHUB_PAGES
   ? "https://lpool234.github.io/jglu27.ch/"
-  : "../jglu27.ch/";
+  : "jglu27.ch/";
 
 const IDEAS = [
   {
