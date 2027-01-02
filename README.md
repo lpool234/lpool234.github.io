@@ -69,7 +69,6 @@ LimeSurvey test clients (JgLuPledgeApi plugin): `limeSurveyClientTest.html` (API
 
 - Check `git status` and `git log` for the current branch and commits.
 - Local uncommitted change: `.gitignore` adds `infrastructure.md` to the ignore list.
-- The original PNG source `IMG_3173-min.png` now lives untracked in `jglu27.ch/lu-header-footer/images/` (gitignored there). Do not commit it unless explicitly requested.
 
 ### Explicit user preferences to preserve
 
