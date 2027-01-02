@@ -42,12 +42,6 @@ const IDEAS = [
     section: "jungegruene",
     title: "LimeSurvey Test-Clients",
     description: "Test-Clients für das JgLuPledgeApi-Plugin: Umfrage-Daten per API abrufen (JSON/XLS)."
-  },
-  {
-    href: "../index.html",
-    section: "malinezimmermann.ch",
-    title: "Maline Zimmermann",
-    description: "Kandidat*innen-Seite (Root der Site): Themen, Über mich, Unterstützen und Kontakt."
   }
 ];
 
