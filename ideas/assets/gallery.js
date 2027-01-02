@@ -1,6 +1,36 @@
 // Register every idea here. The folder must contain an index.html.
 // hidden: true lässt die Karte aus der Galerie weg, die Seite bleibt per URL erreichbar.
+//
+// Ausgelagerte Ideen (eigene Repos):
+// - lokal (Server läuft auf D:\Projects\jg, siehe README) → relative Links auf die Schwestern-Verzeichnisse
+// - auf GitHub Pages → absolute Projekt-URLs der jeweiligen Repos
+const ON_GITHUB_PAGES = location.hostname === "lpool234.github.io";
+const MALINE_BASE = ON_GITHUB_PAGES
+  ? "https://lpool234.github.io/malinezimmermann.ch/"
+  : "../malinezimmermann.ch/";
+const JGLU27_BASE = ON_GITHUB_PAGES
+  ? "https://lpool234.github.io/jglu27.ch/"
+  : "../jglu27.ch/";
+
 const IDEAS = [
+  {
+    href: JGLU27_BASE + "lu-header-footer/wahlen.html",
+    section: "jungegruene",
+    title: "Wahlen-Seite (lu-header-footer)",
+    description: "Design einer möglichen Integration in die Webseite: Wahlen-Seite mit Regierungsrat/Kantonsrat-Karten (Repo jglu27.ch)."
+  },
+  {
+    href: JGLU27_BASE + "kandidatinnen-karten/index.html",
+    section: "jungegruene",
+    title: "Kandidat*innen-Karten",
+    description: "Karten-Layout für Kandidat*innen: Portrait, Name und Kurzvorstellung im Pink-Look (Repo jglu27.ch)."
+  },
+  {
+    href: JGLU27_BASE + "kandidatinnen-karten-v2/index.html",
+    section: "jungegruene",
+    title: "Kandidat*innen-Karten v2",
+    description: "Wie Kandidat*innen-Karten, aber mit den neuen Kontur-Cutouts pro Bezirk (Repo jglu27.ch)."
+  },
   {
     hidden: true,
     href: "kanton-karte/index.html",
@@ -25,6 +55,12 @@ const IDEAS = [
     section: "jungegruene",
     title: "LimeSurvey Test-Clients",
     description: "Test-Clients für das JgLuPledgeApi-Plugin: Umfrage-Daten per API abrufen (JSON/XLS)."
+  },
+  {
+    href: MALINE_BASE,
+    section: "malinezimmermann.ch",
+    title: "Maline Zimmermann",
+    description: "Kandidat*innen-Seite: Themen, Über mich, Unterstützen und Kontakt (eigenes Repo malinezimmermann.ch)."
   }
 ];
 
